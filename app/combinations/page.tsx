@@ -1,17 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { SITE_STATS, inWords } from "@/lib/site-stats";
 import { CombinationExplorer } from "./CombinationExplorer";
 
 export const metadata: Metadata = {
   title: "10,000 Combination Explorer — Every Pick 4 Outcome",
   description:
-    "Map every four-digit draw in twelve states onto the fixed universe of 10,000 combinations, 0000 to 9999. Historical hit counts, first and last seen, full occurrence history, and cross-state comparison. Descriptive only — no predictions.",
+    `Map every four-digit draw in ${inWords(SITE_STATS.pick4StateCount)} states onto the fixed universe of 10,000 combinations, 0000 to 9999. Historical hit counts, first and last seen, full occurrence history, and cross-state comparison. Descriptive only — no predictions.`,
   alternates: { canonical: "https://draw-data.com/combinations" },
   openGraph: {
     type: "website",
     title: "10,000 Combination Explorer — DrawData",
     description:
-      "Every four-digit combination from 0000 to 9999, mapped against real draw history across twelve states.",
+      `Every four-digit combination from 0000 to 9999, mapped against real draw history across ${inWords(SITE_STATS.pick4StateCount)} states.`,
     url: "https://draw-data.com/combinations",
     siteName: "DrawData",
   },

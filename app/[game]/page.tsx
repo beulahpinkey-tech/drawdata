@@ -23,6 +23,19 @@ export default function GameOverviewPage({ params }: Props) {
 }
 
 function PickOverview({ game, agg, m }: { game: Game; agg: any; m: any }) {
+  // Counted, not hand-typed: this heading said "Eight views" over a list of ten.
+  const views = ([
+    ["results", "Results archive"],
+    ["frequency", "Frequency"],
+    ["positional", "Positional + sums"],
+    ["pairs", "Pair frequency"],
+    ["gaps", "Gaps & recency"],
+    ["carryover", "Carryover + mirror"],
+    ["streams", "Stream comparison"],
+    ["coverage", "Coverage over time"],
+    ["lookup", "Number lookup"],
+    ["check", "Check your numbers"],
+  ] as [string, string][]).filter(([slug]) => slug !== "streams" || hasStreams(game));
   const combined = agg.combined;
   const counts: number[] = combined.allPositions;
   const positions = game.endsWith("pick3") ? 3 : 4;
@@ -90,10 +103,10 @@ function PickOverview({ game, agg, m }: { game: Game; agg: any; m: any }) {
             <h2 className="font-display text-[22px] mt-1">{positions === 3 ? "Three-digit" : "Four-digit"} patterns</h2>
             <div className="mt-4 space-y-3">
               {[
-                ["all_diff", "All distinct"],
-                ["double", "Has a double"],
-                ["triple", "Has a triple"],
-                ["quad", "Has a quad"],
+    ["all_diff", "All distinct"],
+    ["double", "Has a double"],
+    ["triple", "Has a triple"],
+    ["quad", "Has a quad"],
               ].map(([k, label]) => {
                 const v = shapes[k as keyof typeof shapes] as number;
                 const pct = (v / m.count) * 100;
@@ -114,20 +127,9 @@ function PickOverview({ game, agg, m }: { game: Game; agg: any; m: any }) {
 
           <div className="panel p-6">
             <div className="text-[11px] uppercase tracking-[0.18em] text-dim font-mono">Where to go next</div>
-            <h2 className="font-display text-[22px] mt-1">Eight views, one story</h2>
+            <h2 className="font-display text-[22px] mt-1">{views.length} views, one story</h2>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              {[
-                ["results", "Results archive"],
-                ["frequency", "Frequency"],
-                ["positional", "Positional + sums"],
-                ["pairs", "Pair frequency"],
-                ["gaps", "Gaps & recency"],
-                ["carryover", "Carryover + mirror"],
-                ["streams", "Stream comparison"],
-                ["coverage", "Coverage over time"],
-                ["lookup", "Number lookup"],
-                ["check", "Check your numbers"],
-              ].filter(([slug]) => slug !== "streams" || hasStreams(game)).map(([slug, label]) => (
+              {views.map(([slug, label]) => (
                 <Link
                   key={slug}
                   href={`/${game}/${slug}`}
@@ -215,7 +217,7 @@ function BallGameOverview({ game, agg, m }: { game: Game; agg: any; m: any }) {
         <HonestyNote>
           {isMM
             ? `Mega Millions' matrix changed five times between 1996 and 2025; the current 5/${pool} + 1/${redPool} format began April 8, 2025. With only ~${drawCount} draws in this era, the expected count per ball is just `
-            : `The matrix changed seven times between 1992 and 2015, so cross-number stats here are filtered to the current 5/${pool} + 1/${redPool} era (${drawCount.toLocaleString()} draws since ${agg.earliestCurrent}). With only ~${drawCount} draws and ${pool} white balls, the expected count per ball is just `}
+            : `The matrix changed six times between 1997 and 2015, so cross-number stats here are filtered to the current 5/${pool} + 1/${redPool} era (${drawCount.toLocaleString()} draws since ${agg.earliestCurrent}). With only ~${drawCount} draws and ${pool} white balls, the expected count per ball is just `}
           <strong>{expWhite.toFixed(1)}</strong> — the noise band is wide. Don&rsquo;t over-read the differences.
         </HonestyNote>
 

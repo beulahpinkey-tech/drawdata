@@ -189,7 +189,7 @@ export const GAME_BLURB: Record<Game, string> = {
   "mi-pick4":
     "Four digits, 0–9, drawn twice daily by the Michigan Lottery (Daily 4 — Midday + Evening). Outcome space: 10,000 combinations.",
   "ny-pick3":
-    "Three digits, 0–9, drawn twice daily by the New York Lottery (\"Numbers\" — Midday + Evening) since September 1980, the deepest history on the site. Outcome space: 1,000 combinations.",
+    "Three digits, 0–9, drawn twice daily by the New York Lottery (\"Numbers\" — Midday + Evening) since September 1980. Outcome space: 1,000 combinations.",
   "ny-pick4":
     "Four digits, 0–9, drawn twice daily by the New York Lottery (\"Win 4\" — Midday + Evening) since July 1981. Outcome space: 10,000 combinations.",
   "ca-pick3":
@@ -197,7 +197,7 @@ export const GAME_BLURB: Record<Game, string> = {
   "ca-pick4":
     "Four digits, 0–9, drawn once nightly by the California Lottery (Daily 4, ~6:30 PM PT). Single daily draw — no midday/evening split. Outcome space: 10,000 combinations. History grows forward from our first collection.",
   "ma-pick4":
-    "Four digits, 0–9, drawn by the Massachusetts Lottery (\"The Numbers Game\") since April 1976 — the longest-running series on the site. Evening-only for its first three decades, with a Midday draw added later. Massachusetts runs no 3-digit game. Outcome space: 10,000 combinations.",
+    "Four digits, 0–9, drawn by the Massachusetts Lottery (\"The Numbers Game\") since April 1976. Evening-only for its first three decades, with a Midday draw added later. Massachusetts runs no 3-digit game. Outcome space: 10,000 combinations.",
   "co-pick3":
     "Three digits, 0–9, drawn by the Colorado Lottery since April 2013. Evening-only until December 2016, when a Midday draw was added — so the two streams cover different spans. Colorado runs no 4-digit game. Outcome space: 1,000 combinations.",
   "md-pick3":

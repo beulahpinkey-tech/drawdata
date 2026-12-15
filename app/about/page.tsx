@@ -2,6 +2,7 @@ import { META, GAME_LABELS } from "@/lib/data";
 import { ALL_GAMES } from "@/lib/types";
 import { POWERBALL_ERAS } from "@/lib/ingest/eras";
 import type { Metadata } from "next";
+import { SITE_STATS, drawsPhrase, inWords, listJoin } from "@/lib/site-stats";
 
 export const metadata: Metadata = {
   title: "About & Methodology",
@@ -28,10 +29,8 @@ export default function AboutPage() {
           honest analytics. The point of view is structural: lottery draws are
           independent and random, so every view here describes the past — none claims
           to predict the future. Coverage spans Powerball, Mega Millions, and the
-          daily digit games of fourteen states — California, Colorado, Florida,
-          Georgia, Maryland, Massachusetts, Michigan, New Jersey, New York, North
-          Carolina, Pennsylvania, Texas, Washington and Wisconsin — over 330,000
-          draws in all, the oldest from 1976.
+          daily digit games of {inWords(SITE_STATS.stateCount)} states — {listJoin(SITE_STATS.stateNames)} —{" "}
+          {drawsPhrase()} draws in all, the oldest from {SITE_STATS.earliestYear}.
         </p>
         {(META as any).lastCsvUpdated && (
           <div className="mt-4 inline-flex items-center gap-2 text-caption font-mono text-fg-tertiary panel-inner px-3 py-1.5">
@@ -47,7 +46,7 @@ export default function AboutPage() {
           publications and from <strong className="text-fg-primary">data.ny.gov</strong> Open
           Data (Mega Millions). Winning numbers are public facts, but we want to be
           explicit:{" "}
-          <strong className="text-fg-primary">DrawData is not affiliated with, endorsed by, or sponsored by the Wisconsin, Pennsylvania, New Jersey, Texas, or North Carolina Lotteries, the Multi-State Lottery Association, or any other official lottery.</strong>
+          <strong className="text-fg-primary">DrawData is not affiliated with, endorsed by, or sponsored by any state lottery, the Multi-State Lottery Association, or any other official lottery.</strong>
         </p>
         <p className="mt-3">
           CSVs live under{" "}
@@ -68,12 +67,13 @@ export default function AboutPage() {
         <p className="mt-3 text-fg-secondary text-small">
           Mega Millions and Powerball are national games (same numbers everywhere);
           their start dates here reflect when our chosen feed begins, not when the
-          game launched. Pennsylvania&rsquo;s Pick 3 has the deepest single-state record
-          in the system — back to 1977. Texas runs four draws daily (Morning, Day,
+          game launched. The longest single series in the system is {SITE_STATS.oldestDigit.label} (from{" "}
+          {SITE_STATS.oldestDigit.earliest}); the longest 3-digit series is {SITE_STATS.oldestPick3.label} (from{" "}
+          {SITE_STATS.oldestPick3.earliest}). Texas runs four draws daily (Morning, Day,
           Evening, Night) and all four are included; Texas&rsquo;s Day draw is shown as Midday.
         </p>
         <p className="mt-3 text-fg-secondary">
-          Powerball is multi-state; its drawing matrix has changed seven times since
+          Powerball is multi-state; its drawing matrix has changed six times since
           1992 (see era table below). Mega Millions changed its matrix again in
           April 2025 (now 5/70 + 1/24).
         </p>

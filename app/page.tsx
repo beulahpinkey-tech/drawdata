@@ -8,6 +8,22 @@ import { AnimatedText } from "@/components/motion/AnimatedText";
 import { GameStack, type GameGroup } from "@/components/home/GameStack";
 import { AdSlot } from "@/components/ads/AdSlot";
 import type { Metadata } from "next";
+import { SITE_STATS, drawsPhrase, inWords, listJoin } from "@/lib/site-stats";
+import { POWERBALL_ERAS } from "@/lib/ingest/eras";
+import { CURRENT_MM_ERA } from "@/lib/ingest/megamillions-eras";
+
+const yearOf = (g: Game) => ((META as any)[g]?.earliest ?? "").slice(0, 4);
+const pbEraLine = POWERBALL_ERAS.slice(1)
+  .map((e) => `5/${e.whitePool} + 1/${e.redPool} from ${new Date(`${e.start}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}`)
+  .join(", ");
+/** One line per state: "Pick 3 since 1977, Pick 4 since 1980". */
+const stateLines = Object.entries(STATE_LABEL)
+  .map(([code, name]) => ({
+    name,
+    games: ALL_GAMES.filter((g) => g.startsWith(`${code}-`) && (META as any)[g]?.count),
+  }))
+  .filter((x) => x.games.length)
+  .sort((a, b) => (a.name < b.name ? -1 : 1));
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://draw-data.com" },
@@ -17,13 +33,13 @@ export const metadata: Metadata = {
 const GAMES: { id: Game; label: string; tag: string; blurb: string }[] = [
   { id: "wi-pick3", label: "Wisconsin Pick 3", tag: "3-digit · twice daily", blurb: "Wisconsin Lottery's twice-daily 3-digit game. History since 1992." },
   { id: "wi-pick4", label: "Wisconsin Pick 4", tag: "4-digit · twice daily", blurb: "Wisconsin Lottery's 10,000-outcome game. History since 1997." },
-  { id: "pa-pick3", label: "Pennsylvania Pick 3", tag: "3-digit · twice daily", blurb: "Pennsylvania Pick 3. The deepest record on the site — back to 1977." },
-  { id: "pa-pick4", label: "Pennsylvania Pick 4", tag: "4-digit · twice daily", blurb: "Pennsylvania Pick 4. 23k+ draws since 1980." },
+  { id: "pa-pick3", label: "Pennsylvania Pick 3", tag: "3-digit · twice daily", blurb: "Pennsylvania Pick 3, every draw since the game began in 1977." },
+  { id: "pa-pick4", label: "Pennsylvania Pick 4", tag: "4-digit · twice daily", blurb: "Pennsylvania Pick 4, every draw since 1980." },
   { id: "nj-pick3", label: "New Jersey Pick 3", tag: "3-digit · twice daily", blurb: "New Jersey Pick-3. Midday 12:59 PM / Evening 10:57 PM ET." },
   { id: "nj-pick4", label: "New Jersey Pick 4", tag: "4-digit · twice daily", blurb: "New Jersey Pick-4. Twice-daily 4-digit game." },
   { id: "tx-pick3", label: "Texas Pick 3", tag: "3-digit · four draws daily", blurb: "Texas Lottery Pick 3: Morning, Day, Evening and Night draws, Monday to Saturday, since 1993." },
-  { id: "tx-pick4", label: "Texas Daily 4", tag: "4-digit · four draws daily", blurb: "Texas Lottery Daily 4: all four daily draws, 20k+ draws since 2007." },
-  { id: "nc-pick3", label: "North Carolina Pick 3", tag: "3-digit · twice daily", blurb: "NC Education Lottery Pick 3. Day + Evening draws — 13k+ records back to October 2006." },
+  { id: "tx-pick4", label: "Texas Daily 4", tag: "4-digit · four draws daily", blurb: "Texas Lottery Daily 4: all four daily draws, since 2007." },
+  { id: "nc-pick3", label: "North Carolina Pick 3", tag: "3-digit · twice daily", blurb: "NC Education Lottery Pick 3. Day + Evening draws back to October 2006." },
   { id: "nc-pick4", label: "North Carolina Pick 4", tag: "4-digit · twice daily", blurb: "NC Education Lottery Pick 4. Day + Evening — full history since April 2009." },
   { id: "powerball", label: "Powerball", tag: "5/69 + 1/26", blurb: "Multi-state. Current 5/69+1/26 era began Oct 2015; older eras tagged separately." },
   { id: "megamillions", label: "Mega Millions", tag: "5/70 + 1/24", blurb: "National. Matrix revamped April 2025 to 5/70 + 1/24; earlier eras tagged separately." },
@@ -109,9 +125,9 @@ export default function HomePage() {
           </h1>
           <p className="mt-6 text-fg-secondary text-body max-w-2xl leading-body">
             DrawData turns public lottery history into an interactive, honest data
-            instrument. Powerball winning numbers since 1992. Mega Millions since 2002.
-            Daily digit games from fourteen states, reaching back to 1976 — more
-            than 330,000 draws in all. Watch frequencies
+            instrument. Powerball winning numbers since {yearOf("powerball")}. Mega Millions since {yearOf("megamillions")}.
+            Daily digit games from {inWords(SITE_STATS.stateCount)} states, reaching back to {SITE_STATS.earliestYear} —{" "}
+            {drawsPhrase()} draws in all. Watch frequencies
             converge, gaps wander, sums settle into a bell. Test your favorite
             &ldquo;system&rdquo; in the Formula Lab and see, with your own eyes, why
             randomness is randomness.
@@ -158,8 +174,9 @@ export default function HomePage() {
             <h2 className="font-display text-[22px] mt-2">The Formula Lab.</h2>
             <p className="mt-3 text-[14px] text-dim leading-relaxed">
               Compose a transformation rule from the previous draw — shifts, mirrors, anchors —
-              and backtest it across every consecutive draw. See the empirical hit rate beside
-              the chance baseline, side by side. Spoiler: they match.
+              and backtest it across every consecutive draw. See the observed hit rate beside
+              the chance baseline, with a confidence interval showing how far random samples
+              naturally drift from it.
             </p>
             <Link href="/lab" className="mt-4 inline-flex text-[13px] text-accent hover:underline">Test a theory →</Link>
           </div>
@@ -175,45 +192,41 @@ export default function HomePage() {
       <ScrollReveal>
         <section className="mt-16 panel p-6 sm:p-8">
           <div className="text-[11px] uppercase tracking-[0.18em] text-cool font-mono">What's on this site</div>
-          <h2 className="font-display text-[22px] mt-2">Five states, two national games, every draw on record.</h2>
+          <h2 className="font-display text-[22px] mt-2">
+            {SITE_STATS.stateCount} states, {SITE_STATS.nationalGameCount} national games, {SITE_STATS.totalDraws.toLocaleString("en-US")} draws on record.
+          </h2>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-[14px] text-dim leading-relaxed">
             <p>
-              <strong className="text-text">Powerball winning numbers</strong> back to the
-              game's first 1992 draw, with separate era tagging through every matrix
-              change (5/55 in 2002, 5/59 in 2009, 5/69 + 1/26 since October 2015).
+              <strong className="text-text">Powerball winning numbers</strong> from {yearOf("powerball")}, with
+              each draw tagged to its matrix era ({pbEraLine}).
             </p>
             <p>
-              <strong className="text-text">Mega Millions history</strong> since the
-              game launched in 2002, including the April 2025 matrix change to 5/70 +
-              1/24. National draws, sourced from data.ny.gov.
+              <strong className="text-text">Mega Millions history</strong> from {yearOf("megamillions")}, including
+              the current 5/{CURRENT_MM_ERA.whitePool} + 1/{CURRENT_MM_ERA.redPool} matrix. National draws, sourced
+              from data.ny.gov.
             </p>
-            <p>
-              <strong className="text-text">Pennsylvania Pick 3 and Pick 4</strong> —
-              the deepest record on the site, every draw since the PA Lottery began
-              them in 1977 / 1980. Midday and Evening streams kept separate.
+            <p className="md:col-span-2">
+              <strong className="text-text">Daily Pick 3 and Pick 4 games from {listJoin(SITE_STATS.stateNames)}.</strong>{" "}
+              The longest single series is {SITE_STATS.oldestDigit.label}, from {SITE_STATS.oldestDigit.earliest.slice(0, 4)}.
+              Some states publish only a short rolling window, so their history starts when we began collecting —
+              each game&rsquo;s page shows its exact date range.
             </p>
-            <p>
-              <strong className="text-text">New Jersey Pick-3 and Pick-4</strong>
-              Midday and Evening results since 2015. Pulled directly from
-              njlottery.com.
-            </p>
-            <p>
-              <strong className="text-text">Wisconsin Pick 3 and Pick 4</strong>
-              history from 1992 / 1997 to today. Midday and Evening draws.
-            </p>
-            <p>
-              <strong className="text-text">Texas Pick 3 and Daily 4</strong> — Texas
-              runs four daily draws (Morning, Day, Evening, Night), all included,
-              since 1993 / 2007.
-            </p>
-            <p>
-              <strong className="text-text">North Carolina Pick 3 and Pick 4</strong>
-              Day and Evening winning numbers since the NC Education Lottery's first
-              draws in 2006 / 2009.
-            </p>
-            <p>
+            <ul className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-[13px]">
+              {stateLines.map(({ name, games }) => (
+                <li key={name}>
+                  <span className="text-text">{name}</span> —{" "}
+                  {games.map((g, i) => (
+                    <span key={g}>
+                      {i > 0 && ", "}
+                      <Link href={`/${g}`} className="hover:underline">{GAME_LABELS[g].replace(`${name} `, "")}</Link> since {yearOf(g)}
+                    </span>
+                  ))}
+                </li>
+              ))}
+            </ul>
+            <p className="md:col-span-2">
               Every dataset feeds the same set of analytics: digit frequency, pair
-              and triple co-occurrence, gap distributions, sums, positional bias,
+              and triple co-occurrence, gap distributions, sums, positional counts,
               stream comparisons, and a draw-by-draw backtester in the Formula Lab.
               Nothing predicts the future. Everything describes the past.
             </p>

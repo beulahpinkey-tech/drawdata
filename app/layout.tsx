@@ -3,6 +3,7 @@ import Script from "next/script";
 import "../styles/tokens.css";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_STATS, listJoin } from "@/lib/site-stats";
 import { BallfieldMount } from "@/components/3d/BallfieldMount";
 import { AdScripts } from "@/components/ads/AdScripts";
 
@@ -118,7 +119,7 @@ const organizationJsonLd = {
   logo: "https://draw-data.com/og-image.png",
   sameAs: ["https://github.com/beulahpinkey-tech/drawdata"],
   description:
-    "DrawData publishes descriptive analytics on US lottery draw history — Powerball, Mega Millions, and state Pick 3 / Pick 4 games across Wisconsin, Pennsylvania, New Jersey, Texas, and North Carolina.",
+    `DrawData publishes descriptive analytics on US lottery draw history — Powerball, Mega Millions, and Pick 3 / Pick 4 games from ${SITE_STATS.stateCount} states: ${listJoin(SITE_STATS.stateNames)}.`,
 };
 
 export default function RootLayout({
