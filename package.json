@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "precompute": "tsx scripts/precompute.ts",
-    "ingest": "tsx scripts/precompute.ts",
+    "precompute": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts",
+    "ingest": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts",
     "verify": "tsx scripts/verify.ts && tsx scripts/verify-isolation.ts && tsx scripts/verify-links.ts",
     "verify:links": "tsx scripts/verify-links.ts",
     "verify:isolation": "tsx scripts/verify-isolation.ts",
@@ -38,7 +38,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "quality": "tsx scripts/data-quality.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

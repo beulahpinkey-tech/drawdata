@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { META } from "@/lib/data";
+import { drawsPhrase } from "@/lib/site-stats";
 
 /**
  * SiteFooter — Phase 4 premium footer.
@@ -59,6 +60,7 @@ export function SiteFooter() {
               links={[
                 { href: "/learn", label: "Learn (Q&A)" },
                 { href: "/about", label: "About & methodology" },
+                { href: "/data", label: "Data quality & freshness" },
                 { href: "/contact", label: "Feedback" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/terms", label: "Terms" },
@@ -181,7 +183,7 @@ function CtaBand() {
       <div className="mx-auto max-w-narrow px-4 sm:px-6 py-section flex flex-col items-center text-center gap-6">
         <div className="t-data-label">One last thing</div>
         <h2 className="t-h2 max-w-3xl">
-          Over 330,000 draws.<br />
+          {drawsPhrase().replace(/^more/, "More")} draws.<br />
           <span className="text-brand-500">Pick one and look.</span>
         </h2>
         <p className="text-fg-secondary max-w-prose text-body">

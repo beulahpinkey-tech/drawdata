@@ -8,7 +8,7 @@ const ROUTES = [
   "/md-pick4/coverage", "/tx-pick4/check", "/pa-pick3/pairs", "/nj-pick4/lookup",
   "/mi-pick3/carryover", "/ga-pick3/streams", "/wa-pick3/streams", "/ma-pick4/results",
   "/ny-pick3/results/1980", "/nc-pick4/results/2018/07", "/wi-pick3/number/7",
-  "/powerball/number/special-26", "/lab?game=ny-pick4",
+  "/powerball/number/special-26", "/lab?game=ny-pick4", "/data",
 ];
 
 for (const path of ROUTES) {

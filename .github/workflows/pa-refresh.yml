@@ -328,6 +328,15 @@ jobs:
       - name: Verify aggregates before committing
         run: npm run verify
 
+      # Measured integrity checks (scripts/data-quality.ts): duplicate
+      # (date, stream) copies, wrong digit/ball counts, out-of-era values,
+      # repeated white balls, bad or future dates. Any hard failure stops the
+      # run before commit, so a corrupted fetch is never published.
+      # Review-only items (e.g. two different results on one date) are
+      # reported on /data but do not block.
+      - name: Data-quality gate
+        run: npm run quality -- --strict
+
       # Refuse to commit a dataset that LOST draws.
       #
       # This is the invariant the WI fetcher's merge-only writer was built
