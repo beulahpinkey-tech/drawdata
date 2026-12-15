@@ -2,9 +2,8 @@
  * The same code paths, run against the real shipped datasets.
  *
  * The fixture tests prove the logic; these prove it still holds on
- * 160,000 actual draws — that the index agrees with a brute-force recount,
- * that per-state totals match meta.json, and that a state's projected
- * schedule matches the days it really draws on.
+ * 160,000 actual draws — that the index agrees with a brute-force recount
+ * and that per-state totals match meta.json.
  */
 
 import { test } from "node:test";
@@ -13,8 +12,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeDrawFile } from "@/lib/draw-codec";
 import { buildComboIndex } from "@/lib/combos/index-build";
-import { analyzeWindow, generateExploratorySets } from "@/lib/combos/engine";
-import { deriveCadence, nextDrawSlots, weekdayOf } from "@/lib/combos/schedule";
 import { COMBO_UNIVERSE, comboLabel } from "@/lib/combos/universe";
 import type { Draw, Game } from "@/lib/types";
 
@@ -102,39 +99,6 @@ test("every real draw's digits round-trip through the universe mapping", () => {
     const combo = digits[0] * 1000 + digits[1] * 100 + digits[2] * 10 + digits[3];
     assert.equal(comboLabel(combo), digits.join(""));
   }
-});
-
-test("real cadence projects only days the game actually draws", () => {
-  const game: Game = "ny-pick4";
-  const index = buildComboIndex([{ game, draws: realDraws(game) }], { stream: "all" });
-  const cadence = deriveCadence(index.all());
-  assert.ok(cadence, "New York draws daily — a cadence must be derivable");
-
-  const observed = new Set<string>();
-  for (const d of index.recent(60)) observed.add(`${weekdayOf(d.date)}|${d.stream ?? "other"}`);
-
-  const slots = nextDrawSlots(index.all(), 5, index.latest!);
-  assert.ok(slots);
-  assert.equal(slots!.length, 5);
-  for (const slot of slots!) {
-    assert.ok(
-      observed.has(`${weekdayOf(slot.date)}|${slot.stream ?? "other"}`),
-      `projected ${slot.date} ${slot.stream} is not a slot this game has been drawing`,
-    );
-    assert.ok(slot.date >= index.latest!);
-  }
-});
-
-test("generation over a real dataset is deterministic and distinct", () => {
-  const game: Game = "ny-pick4";
-  const index = buildComboIndex([{ game, draws: realDraws(game) }], { stream: "all" });
-  const window = analyzeWindow(index, 50);
-  assert.equal(window.analysed, 50);
-
-  const first = generateExploratorySets(index, window);
-  const second = generateExploratorySets(index, window);
-  assert.deepEqual(first.picks.map((p) => p.combo), second.picks.map((p) => p.combo));
-  assert.equal(new Set(first.picks.map((p) => p.combo)).size, 5);
 });
 
 test("all-states mode sums the states and nothing else", () => {

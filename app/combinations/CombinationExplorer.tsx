@@ -33,7 +33,6 @@ import {
   scopeStreams,
   type ComboScope,
 } from "@/lib/combos/games";
-import type { SavedAnalysis } from "@/lib/combos/storage";
 import { ComboReel } from "@/components/combinations/ComboReel";
 import { ScopeControls } from "@/components/combinations/ScopeControls";
 import { ComboSearch, DigitReels } from "@/components/combinations/DigitReels";
@@ -140,17 +139,6 @@ export function CombinationExplorer() {
     setParams({ g: next, s: keepStream ? (stream === "all" ? null : stream) : null });
   };
 
-  const onRestore = (entry: SavedAnalysis) => {
-    const target = COMBO_GAMES.find((g) => entry.scopeLabel === `${g.stateLabel} ${g.gameLabel}`);
-    setParams({
-      g: target ? target.game : ALL_STATES,
-      s: entry.stream === "all" ? null : entry.stream,
-      from: entry.from ?? null,
-      to: entry.to ?? null,
-      n: entry.selectedCombo != null ? comboLabel(entry.selectedCombo) : null,
-    });
-  };
-
   const bounds = useMemo(() => {
     const games = scope === ALL_STATES ? COMBO_GAMES : COMBO_GAMES.filter((g) => g.game === scope);
     if (games.length === 0) return null;
@@ -197,11 +185,8 @@ export function CombinationExplorer() {
           >
             <DeepMode
               index={index}
-              scope={scope}
-              filter={filter}
               selected={selected}
               onSelect={selectCombo}
-              onRestore={onRestore}
               onBack={() => setParams({ deep: null })}
             />
           </motion.div>
@@ -288,8 +273,7 @@ export function CombinationExplorer() {
                     Explore the full 10,000-combination universe
                   </span>
                   <span className="mt-1 block text-[12px] text-dim">
-                    Every combination at once, the last 50 draws in detail, and the exploratory
-                    ranking model.
+                    Every combination at once, and the last 50 draws in detail.
                   </span>
                   <span
                     aria-hidden

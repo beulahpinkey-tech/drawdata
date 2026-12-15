@@ -9,4 +9,4 @@ Add one entry per execution batch. Use measured results only.
 - **Statistical calculations audited:** 25+ (see STATISTICAL_AUDIT.md §1). 3 calculation bugs fixed, 2 verdict methods replaced with exact tests, 9 wording issues fixed.
 - **Tests:** `npm test` gives 99 tests: 97 pass, 0 fail, 2 todo (parser-level era validation). End-to-end: see the batch report.
 - **Experiments completed:** none. The experiment framework (seeded synthetic datasets, pre-declared hypotheses) is not built yet.
-- **Next:** owner decisions (Generate 5, Search Console, HSTS); dataset-level provenance manifests; CA/MD/FL/WA source search; per-game draw calendars; chi-square and serial-correlation modules with documented nulls and multiple-testing control; Lighthouse baseline.
+- **Next:** owner decisions (Search Console, HSTS); Generate 5 removed 2026-12-15; dataset-level provenance manifests; CA/MD/FL/WA source search; per-game draw calendars; chi-square and serial-correlation modules with documented nulls and multiple-testing control; Lighthouse baseline.

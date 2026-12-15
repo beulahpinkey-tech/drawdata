@@ -68,3 +68,22 @@ test("data-quality report: no hard failures in what we publish", () => {
   assert.equal(q.totals.hardFailures, 0, JSON.stringify(q.games.filter((g: any) => g.failures.length).map((g: any) => [g.game, g.failures])));
   assert.equal(q.totals.records, SITE_STATS.totalDraws);
 });
+
+test("no combination generator or recommendation UI in the site", () => {
+  const offenders: string[] = [];
+  const walk = (dir: string) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.tsx?$/.test(e.name)) {
+        const src = readFileSync(p, "utf8")
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
+        const bad = src.match(/Generate \d|generateExploratory|model selections?|time since last hit|dormancy/i);
+        if (bad) offenders.push(`${p}: "${bad[0]}"`);
+      }
+    }
+  };
+  for (const d of ["app", "components", "lib"]) walk(join(process.cwd(), d));
+  assert.deepEqual(offenders, []);
+});

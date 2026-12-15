@@ -22,7 +22,7 @@
 
 ## Needs the owner
 
-1. **"Generate 5"** (`/combinations`) ranks combinations by historical frequency and time since last hit. Decide: remove it, or reframe it as an explicitly random sample with no ranking.
+1. ~~"Generate 5"~~ — removed 2026-12-15 at the owner's request, together with the saved-picks feature that pinned picks to upcoming draw dates and graded them.
 2. **Search Console**: click Validate fix on the 5xx issue, and export the URL lists for 404, crawled-not-indexed and duplicates.
 3. **Cloudflare HSTS** (zone setting).
 4. Approve the source search for CA/MD/FL/WA backfill. This includes reviewing each lottery's terms before any bulk redistribution.

@@ -10,8 +10,7 @@
  *
  * Positions are seeded from the combination index itself, so the field
  * looks identical on every load and a given combination is always in the
- * same place. Motion is a slow drift with a soft bounce off the jar wall;
- * "energised" merely raises the drift while a generation runs. Under
+ * same place. Motion is a slow drift with a soft bounce off the jar wall. Under
  * prefers-reduced-motion the field is painted once and never animates.
  *
  * The canvas is never the only way to the data: the parent renders the
@@ -38,16 +37,11 @@ type Hover = { combo: number; count: number; x: number; y: number } | null;
 export function ComboUniverse({
   index,
   selected,
-  highlight,
-  energised,
   onSelect,
   height = 420,
 }: {
   index: ComboIndex | null;
   selected: number;
-  /** Combinations to mark — the generated sets, drawn as they land. */
-  highlight: number[];
-  energised: boolean;
   onSelect: (combo: number) => void;
   height?: number;
 }) {
@@ -153,10 +147,9 @@ export function ComboUniverse({
       ctx.fill();
     };
 
-    for (const combo of highlight) ring(combo, colors.current[4] ?? "#E1664C", 8);
     ring(selected, "#ECE9E0", 6);
     if (hover && hover.combo !== selected) ring(hover.combo, "rgba(236,233,224,0.6)", 5);
-  }, [buckets, field, geometry, highlight, hover, selected, size.h, size.w]);
+  }, [buckets, field, geometry, hover, selected, size.h, size.w]);
 
   // Resize the backing store for the device pixel ratio, then paint.
   useEffect(() => {
@@ -176,7 +169,7 @@ export function ComboUniverse({
     if (reduce || size.w === 0) return;
     let raf = 0;
     let last = performance.now();
-    const speed = energised ? 3.2 : 1;
+    const speed = 1;
     const tick = (now: number) => {
       const dt = Math.min(64, now - last) / 1000;
       last = now;
@@ -202,11 +195,11 @@ export function ComboUniverse({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [draw, energised, field, reduce, size.w]);
+  }, [draw, field, reduce, size.w]);
 
   useEffect(() => {
     if (reduce) draw();
-  }, [reduce, draw, highlight, selected]);
+  }, [reduce, draw, selected]);
 
   /** Nearest point to a pointer position, within a forgiving radius. */
   const pick = (clientX: number, clientY: number): number | null => {

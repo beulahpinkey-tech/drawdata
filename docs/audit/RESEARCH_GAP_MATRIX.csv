@@ -14,7 +14,7 @@ stats,Runs / serial correlation / autocorrelation,absent,,P2,Implement with docu
 stats,Change-point analysis across rule eras,absent,,P3,
 stats,Multiple-testing demonstrations,partial (Bonferroni on Patterns; Lab caveat),,P2,Synthetic-data demo with seeded RNG
 stats,Seeded reproducible simulations,absent (Draw Machine uses crypto RNG by design),STATISTICAL_AUDIT.md,P2,Add seeded PRNG for teaching demos only
-product,Hot/overdue ranking in Generate 5,present,lib/combos/engine.ts,P0 (owner decision),Remove or reframe
+product,Hot/overdue ranking in Generate 5,removed 2026-12-15,components/combinations/DeepMode.tsx,P0,Done (owner decision: remove)
 education,Probability academy modules,partial (/learn Q&A),,P3,
 research,Reproducible research directory / notebooks,absent,,P3,
 research,Zenodo publication series,absent,,P3,Requires owner approval to publish

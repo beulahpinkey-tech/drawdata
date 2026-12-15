@@ -210,7 +210,7 @@ Wording reviewed and judged acceptable (R): `/[game]/frequency` hot/cold note, `
 | "Mirror, then reverse" | **Fixed** | Renamed "Mirror or reverse", which is what the rule does. |
 | Wording: carryover "will match … almost exactly"; number page "ordinary sampling noise"; Lab "Real history will land very close"; Patterns composition branch; Powerball "changed seven times"; box EV "exactly unchanged" | **Fixed** | Reworded to describe, not predict. |
 | F-4 / F-6 parser accepts out-of-era balls and duplicate whites; eras fall back to era 0 | **Mitigated, not fixed** | `scripts/data-quality.ts` now checks every published ball draw against the era in force and for repeated whites. Current data: 0 violations. Parser-level rejection is still open (2 todo tests remain). |
-| "Generate 5" ranks combinations by historical frequency and "time since last hit" | **Open — owner decision** | This is a frequency/dormancy ranking ("hot"/"overdue" in effect), labelled "not predictions". The directive rules out such rankings. Removing or reframing the feature is a product decision. |
+| "Generate 5" ranks combinations by historical frequency and "time since last hit" | **Fixed — removed 2026-12-15 (owner decision)**, with the saved-picks grading | This is a frequency/dormancy ranking ("hot"/"overdue" in effect), labelled "not predictions". The directive rules out such rankings. Removing or reframing the feature is a product decision. |
 | Gap conventions (current gap mean 9 vs gap chart mean 10) | Open (explain on page) | Both are correct. They need one sentence on the page. |
 
 Test run after remediation: `npm test` gives 99 tests: 97 pass, 0 fail, 2 todo.
