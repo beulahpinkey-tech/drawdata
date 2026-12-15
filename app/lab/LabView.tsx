@@ -19,6 +19,11 @@ import { NumberBall } from "@/components/NumberBall";
 import { readActiveGame, writeActiveGame } from "@/lib/clientState";
 import { CountUp } from "@/components/motion/primitives";
 import { ShowmoreInteraction } from "@/components/ShowmoreInteraction";
+import { compareRate, type RateComparison } from "@/lib/stats/binomial";
+
+/** "0.0042" → "0.004"; tiny values in scientific form. */
+const fmtP = (p: number) => (p < 0.0001 ? p.toExponential(1) : p < 0.01 ? p.toFixed(4) : p.toFixed(3));
+const pct = (x: number, d = 3) => `${(x * 100).toFixed(d)}%`;
 
 // Every shipped digit game, derived from the canonical list so a newly added
 // state appears here automatically. This used to be a hardcoded list of the
@@ -306,7 +311,8 @@ function HowToUse({ positions }: { positions: number }) {
         <span className="font-mono uppercase tracking-[0.14em] text-cool">Example</span>{" "}
         — A &ldquo;mirror every digit&rdquo; rule generates exactly one candidate per transition, so its chance
         baseline is <span className="font-mono text-text">1 / {space.toLocaleString()} = {(100 / space).toFixed(2)}%</span>.
-        Real history will land very close to that number, with sample noise.
+        An observed rate on real history will differ from it a little; the result panel shows how much
+        difference is consistent with chance for your sample size.
       </div>
     </div>
   );
@@ -455,8 +461,11 @@ function ResultPanel({
   const space = Math.pow(10, positions);
   const delta = (result.straightRate - result.straightChance) * 100;
   const deltaBox = (result.boxRate - result.boxChance) * 100;
-  const verdict =
-    Math.abs(delta) < 0.5 ? "no edge" : delta > 0 ? "tiny apparent edge (likely noise)" : "underperforming chance (also noise)";
+  // Exact binomial test + Wilson interval, sized to this rule's sample — not a
+  // fixed "±0.5 points is noise" band (see lib/stats/binomial.ts for why).
+  const straightCmp = compareRate(result.straightHits, result.transitions, result.straightChance);
+  const boxCmp = compareRate(result.boxHits, result.transitions, Math.min(1, result.boxChance));
+  const significant = straightCmp.pValue < 0.05;
   return (
     <>
       <div className="panel p-6">
@@ -489,33 +498,55 @@ function ResultPanel({
         <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-[12px] font-mono">
           <Metric label="mean candidate set size" value={result.meanCandidates.toFixed(2)} hint="avg number of outcomes your rule emits per transition" />
           <Metric label="outcome space" value={space.toLocaleString()} hint={`10^${positions} — all possible draws`} />
-          <Metric label="straight delta vs chance" value={`${delta > 0 ? "+" : ""}${delta.toFixed(2)} pts`} tone={Math.abs(delta) < 0.5 ? "neutral" : delta > 0 ? "cool" : "hot"} hint="observed − chance" />
-          <Metric label="box delta vs chance" value={`${deltaBox > 0 ? "+" : ""}${deltaBox.toFixed(2)} pts`} tone={Math.abs(deltaBox) < 0.5 ? "neutral" : deltaBox > 0 ? "cool" : "hot"} hint="observed − chance" />
+          <Metric label="straight delta vs chance" value={`${delta > 0 ? "+" : ""}${delta.toFixed(3)} pts`} tone="neutral" hint={`observed − chance · z = ${straightCmp.z.toFixed(2)}`} />
+          <Metric label="box delta vs chance" value={`${deltaBox > 0 ? "+" : ""}${deltaBox.toFixed(3)} pts`} tone="neutral" hint={`observed − chance · z = ${boxCmp.z.toFixed(2)} (approx. baseline)`} />
         </div>
 
         <div className="mt-6 panel-inner p-4">
-          <div className="text-[11px] uppercase tracking-[0.16em] text-dim font-mono">Verdict</div>
+          <div className="text-[11px] uppercase tracking-[0.16em] text-dim font-mono">What the numbers say</div>
           <div className="mt-1 text-[15px]">
-            {verdict.startsWith("no") ? <span className="text-cool">{verdict}</span> : <span className="text-hot">{verdict}</span>}
-            <span className="text-dim"> — observed {((result.straightRate) * 100).toFixed(2)}% vs chance {(result.straightChance * 100).toFixed(2)}%.</span>
+            {significant ? (
+              <span className="text-hot">Differs from the chance baseline at the 5% level</span>
+            ) : (
+              <span className="text-cool">Consistent with the chance baseline</span>
+            )}
+            <span className="text-dim">
+              {" "}— straight {pct(straightCmp.observed)} observed (95% CI {pct(straightCmp.ci95.lo)}–{pct(straightCmp.ci95.hi)})
+              vs {pct(straightCmp.expected)} expected; exact binomial p = {fmtP(straightCmp.pValue)}.
+            </span>
           </div>
-          <p className="mt-2 text-[12px] text-dim">
-            A difference of less than ±0.5 percentage points is well within the noise band you&rsquo;d
-            expect from any finite history. This rule is <strong className="text-text">not</strong> a
-            recommendation; the candidates above are just the deterministic outputs of your transformation.
-          </p>
+          <ul className="mt-3 space-y-1.5 text-[12px] text-dim list-disc pl-5 max-w-3xl">
+            <li>
+              A finite history never lands exactly on the baseline: random samples fluctuate. The 95%
+              interval shows the range of rates compatible with this sample; the p-value is the chance of a
+              gap at least this large if the rule had no effect.
+            </li>
+            <li>
+              {significant
+                ? "Crossing p < 0.05 is not proof of an edge. Roughly 1 in 20 rules with no effect will cross it by luck, and more often if you tried several rules or games before this one. Check whether both halves of history below agree."
+                : "Not crossing p < 0.05 is not proof the draws are perfectly random — only that this test, on this sample, found no detectable difference."}
+            </li>
+            <li>
+              Model: each transition is treated as an independent trial with the rule&rsquo;s mean chance of a hit
+              (mean candidate-set size ÷ outcome space). The box baseline is an approximation.
+            </li>
+            <li>
+              This is a retrospective result on past draws. It is <strong className="text-text">not</strong> a
+              recommendation, and the candidates above are just the deterministic outputs of your rule.
+            </li>
+          </ul>
         </div>
       </div>
 
       {result.splitTest && (
         <div className="panel p-6">
-          <div className="text-[11px] uppercase tracking-[0.18em] text-dim font-mono">Out-of-sample split test</div>
+          <div className="text-[11px] uppercase tracking-[0.18em] text-dim font-mono">Split-half check</div>
           <h3 className="font-display text-[20px] mt-1">Does the rate hold up on unseen draws?</h3>
           <p className="mt-1 text-[12px] text-dim max-w-3xl">
             Same rule, evaluated separately on the first half and second half of history. If a rule
             had real edge, both halves would agree (and both would beat chance). If it&rsquo;s
-            overfitting, they diverge or collapse to chance. Expected behavior for a real lottery:{" "}
-            <em className="text-text not-italic">both halves match chance</em>.
+            overfitting, they diverge or fall back toward chance. Each half has its own 95% interval;
+            an interval that contains the baseline is consistent with chance.
           </p>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <HalfCard label="First half" half={result.splitTest.firstHalf} chance={result.straightChance} />
@@ -527,7 +558,7 @@ function ResultPanel({
       {result.byYear.length > 0 && (
         <div className="panel p-6">
           <div className="text-[11px] uppercase tracking-[0.18em] text-dim font-mono">Hit rate by year</div>
-          <h3 className="font-display text-[20px] mt-1">A flat line across decades is the signature of chance</h3>
+          <h3 className="font-display text-[20px] mt-1">Year by year, the rate wobbles around the baseline</h3>
           <p className="mt-1 text-[12px] text-dim">
             Chance baseline for straight: <span className="text-cool font-mono">{(result.straightChance * 100).toFixed(2)}%</span>.
             Year-to-year wobble is expected — annual samples are small.
@@ -621,6 +652,7 @@ function HalfCard({
   chance: number;
 }) {
   const delta = (half.straightRate - chance) * 100;
+  const cmp = compareRate(Math.round(half.straightRate * half.transitions), half.transitions, chance);
   return (
     <div className="panel-inner p-4">
       <div className="flex items-baseline justify-between">
@@ -639,10 +671,13 @@ function HalfCard({
       </div>
       <div className="mt-2 text-[11px] text-dim font-mono">
         delta vs chance ({(chance * 100).toFixed(2)}%):{" "}
-        <span className={Math.abs(delta) < 0.5 ? "text-cool" : delta > 0 ? "text-cool" : "text-hot"}>
+        <span className={cmp.pValue < 0.05 ? "text-hot" : "text-cool"}>
           {delta > 0 ? "+" : ""}
-          {delta.toFixed(2)} pts
+          {delta.toFixed(3)} pts
         </span>
+        <div className="mt-1">
+          95% CI {pct(cmp.ci95.lo)}–{pct(cmp.ci95.hi)} · p = {fmtP(cmp.pValue)}
+        </div>
       </div>
     </div>
   );

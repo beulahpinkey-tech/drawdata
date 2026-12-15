@@ -20,8 +20,9 @@ export default function CarryoverPage({ params }: { params: { game: string } }) 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
         <HonestyNote tone="myth">
           &ldquo;Carryover&rdquo; (a digit reappearing in the next draw) and &ldquo;mirror&rdquo; (a +5 sibling appearing)
-          are popular player concepts. They&rsquo;re fun to look at — but the observed rates here will
-          match the chance baseline almost exactly. Past draws don&rsquo;t pull on the next one.
+          are popular player concepts. Each panel below puts the observed rate next to the exact rate a
+          fair, independent draw would produce. Real samples never land exactly on that baseline — some
+          drift is normal — and nothing about a past draw changes the odds of the next one.
         </HonestyNote>
         <CarryoverView game={game} />
       </div>

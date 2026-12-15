@@ -7,13 +7,13 @@ import { LabSuggestionPrompt } from "@/components/LabSuggestionPrompt";
 export const metadata: Metadata = {
   title: "Formula Lab — Backtest a Lottery System",
   description:
-    "Build a transformation rule from the previous draw and backtest it across every consecutive draw in 250,000+ historical Powerball, Mega Millions, Pick 3, and Pick 4 records. Compare the empirical hit rate against the chance baseline. Descriptive, not predictive.",
+    "Build a transformation rule from the previous draw and backtest it across every consecutive Pick 3 or Pick 4 draw on file. See the observed hit rate, its 95% confidence interval and an exact binomial test against the chance baseline. Descriptive, not predictive.",
   alternates: { canonical: "https://draw-data.com/lab" },
   openGraph: {
     type: "website",
     title: "Formula Lab — DrawData",
     description:
-      "Backtest any number-derivation rule against every consecutive draw on file. The chance baseline sits next to the observed rate so you can see, with your own eyes, that they match.",
+      "Backtest any number-derivation rule against every consecutive draw on file, with the chance baseline, a 95% confidence interval and an exact binomial test beside the observed rate.",
     url: "https://draw-data.com/lab",
     siteName: "DrawData",
   },
@@ -52,23 +52,26 @@ export default function LabPage() {
         <div className="mx-auto max-w-narrow px-4 sm:px-6 py-10 sm:py-14">
           <div className="t-data-label">Formula Lab</div>
           <h1 className="mt-2 t-h1 text-fg-primary">
-            Test a theory, <span className="text-brand-500">see the truth.</span>
+            Test a theory, <span className="text-brand-500">measure the noise.</span>
           </h1>
           <p className="mt-4 text-fg-secondary max-w-prose leading-body">
             Build a transformation rule from the previous draw — shifts, mirrors,
             swaps, anchors. We&rsquo;ll run it against every consecutive draw in
             history and show the empirical hit rate beside what pure chance predicts.
-            Both straight and box matches are scored. Out-of-sample split tests show
-            whether any apparent edge holds up — it rarely does.
+            Both straight and box matches are scored, each with a 95% confidence
+            interval and an exact binomial test, and a split-half check shows whether
+            an apparent difference holds up across both halves of history.
           </p>
         </div>
       </div>
       <div className="mx-auto max-w-narrow px-4 sm:px-6 py-8 space-y-6">
         <HonestyNote tone="myth">
           The Lab is not a tipster. It is an honest scoreboard. Every rule is
-          evaluated on its full historical record; the chance baseline sits next to
-          the observed rate so you can see, with your own eyes, that they match. No
-          candidate generated here is a recommendation.
+          evaluated on its full historical record, and the result is reported with
+          its uncertainty — random samples never land exactly on the baseline, and
+          if you try enough rules, some will cross a significance line by luck alone.
+          A past hit rate says nothing about the next draw. No candidate generated
+          here is a recommendation.
         </HonestyNote>
         <Suspense
           fallback={

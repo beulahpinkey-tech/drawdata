@@ -243,24 +243,26 @@ export function mirrorCarryover(draws: Draw[]): {
     }
     if (hit) hits++;
   }
-  // P(a mirror of a specific digit appears in next) = 1 - (9/10)^positions
-  // P(any mirror of |distinct(A)| digits appears in next) ≈ 1 - (9/10)^(positions * E[|distinct(A)|])
-  // Approximate distinct(A) by P=positions for simplicity (close enough; A's distincts ~ 2.7 for pick3).
-  // Compute exact: among 10 candidate mirrors (one per A digit), each is present with prob 1 - (9/10)^positions ≈ 1 - 0.729 = 0.271
-  // Under independence on the # distinct in A, expected fraction with ≥1 mirror = 1 - (1 - p)^|distinct(A)|
-  // Use empirical mean distinct(A):
-  const meanDistinctA = (() => {
+  // Null model: the next draw's digits are independent and uniform on 0–9.
+  // If the previous draw A has k distinct digits, their mirrors are k distinct
+  // digits (mirroring is a bijection), so
+  //   P(next contains at least one of them) = 1 − ((10 − k)/10)^positions  — exactly.
+  // Average that over the transitions actually scored. (The old formula,
+  // 1 − 0.9^(positions·E[k]), treated the k events as independent and
+  // understated the baseline: 0.575 vs the exact 0.6075 for Pick 3.)
+  const expectedRate = (() => {
     let s = 0;
     let n = 0;
-    for (const d of draws) {
-      if (!d.digits) continue;
-      s += new Set(d.digits).size;
+    for (let i = 1; i < draws.length; i++) {
+      const a = draws[i - 1].digits;
+      const b = draws[i].digits;
+      if (!a || !b) continue;
+      const k = new Set(a).size;
+      s += 1 - Math.pow((10 - k) / 10, positions);
       n++;
     }
     return n > 0 ? s / n : 0;
   })();
-  const pPerDigit = 1 - Math.pow(0.9, positions);
-  const expectedRate = 1 - Math.pow(1 - pPerDigit, meanDistinctA);
   return {
     transitions,
     observedRate: transitions > 0 ? hits / transitions : 0,

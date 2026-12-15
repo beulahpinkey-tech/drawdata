@@ -18,6 +18,7 @@
 import { useMemo, useState } from "react";
 import { useGameDraws } from "@/lib/hooks/useGameDraws";
 import { backtestRule, type Rule, type RuleStep } from "@/lib/analytics/formula";
+import { compareRate } from "@/lib/stats/binomial";
 import { GAME_LABELS } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import type { Game } from "@/lib/types";
@@ -76,7 +77,7 @@ const SYSTEMS: System[] = [
   },
   {
     id: "mirror-plus-reverse",
-    name: "Mirror, then reverse",
+    name: "Mirror or reverse",
     claim: "Combine two systems: mirror each digit AND reverse — twice the candidates, surely twice the luck.",
     steps: (P) => [
       { op: "mirror", sources: range(P) },
@@ -99,13 +100,15 @@ export function PatternsView() {
     return SYSTEMS.map((s) => {
       const rule: Rule = { game: game as any, steps: s.steps(positions), target: "straight" };
       const r = backtestRule(draws, rule);
-      // "Edge" = how far observed sits above the chance baseline, in
-      // relative terms. Within ±25% of chance is indistinguishable from
-      // noise at these sample sizes → "no edge."
+      // Exact binomial test against the chance baseline, sized to this
+      // sample. (A fixed ±25% band mislabelled ~13% of fair Pick 3 systems as
+      // "above chance" and was far too loose for Pick 4.) Several systems are
+      // tested at once, so the cut-off is Bonferroni-corrected: 0.05 / count.
       const ratio = r.straightChance > 0 ? r.straightRate / r.straightChance : 0;
-      const verdict =
-        ratio <= 1.25 && ratio >= 0.4 ? "no-edge" : ratio > 1.25 ? "above" : "below";
-      return { system: s, r, ratio, verdict };
+      const p = compareRate(r.straightHits, r.transitions, r.straightChance).pValue;
+      const alpha = 0.05 / SYSTEMS.length;
+      const verdict = p >= alpha ? "no-edge" : ratio > 1 ? "above" : "below";
+      return { system: s, r, ratio, verdict, p };
     });
   }, [draws, game, positions]);
 
@@ -182,7 +185,7 @@ export function PatternsView() {
           </div>
 
           <div className="grid grid-cols-1 gap-4">
-            {results.map(({ system, r, ratio, verdict }) => (
+            {results.map(({ system, r, ratio, verdict, p }) => (
               <div key={system.id} className="panel p-5">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div className="max-w-2xl">
@@ -201,12 +204,13 @@ export function PatternsView() {
 
                 <div className="mt-3 text-[12px] text-dim font-mono">
                   observed ÷ chance ={" "}
-                  <span className={ratio > 1.25 ? "text-hot" : "text-cool"}>
+                  <span className={verdict === "no-edge" ? "text-cool" : "text-hot"}>
                     {ratio.toFixed(2)}×
                   </span>
+                  {"  ·  "}exact binomial p = {p < 0.0001 ? p.toExponential(1) : p.toFixed(4)}
                   {r.splitTest && (
                     <>
-                      {"  ·  "}out-of-sample: 1st half {pct(r.splitTest.firstHalf.straightRate)} /
+                      {"  ·  "}split halves: 1st half {pct(r.splitTest.firstHalf.straightRate)} /
                       2nd half {pct(r.splitTest.secondHalf.straightRate)}
                     </>
                   )}
@@ -251,9 +255,8 @@ export function PatternsView() {
                     after odd-heavy: <span className="text-text">{comp.afterOddHeavy.toFixed(2)}</span>
                   </div>
                   <div className="text-[11px] text-cool mt-1">
-                    {Math.abs(comp.afterEvenHeavy - comp.afterOddHeavy) < 0.15
-                      ? "≈ identical — the previous draw's makeup does not predict the next."
-                      : "difference is within sampling noise."}
+                    difference {(comp.afterEvenHeavy - comp.afterOddHeavy).toFixed(2)} — compare with the
+                    overall baseline of {(comp.P / 2).toFixed(2)}; small differences are expected by chance.
                   </div>
                 </div>
               </div>
@@ -327,18 +330,18 @@ function VerdictBadge({ verdict }: { verdict: string }) {
   if (verdict === "no-edge")
     return (
       <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cool/40 bg-cool/10 text-cool text-[12px] font-mono uppercase tracking-wider">
-        ● Matches chance
+        ● Consistent with chance
       </span>
     );
   if (verdict === "above")
     return (
       <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-hot/40 bg-hot/10 text-hot text-[12px] font-mono uppercase tracking-wider">
-        ● Above chance (noise)
+        ● Above chance (corrected p &lt; 0.05)
       </span>
     );
   return (
     <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-edge text-dim text-[12px] font-mono uppercase tracking-wider">
-      ● Below chance
+      ● Below chance (corrected p &lt; 0.05)
     </span>
   );
 }

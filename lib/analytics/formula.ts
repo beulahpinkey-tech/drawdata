@@ -194,6 +194,14 @@ export function backtestRule(
   let straightHits = 0;
   let boxHits = 0;
   let sumCandidates = 0;
+  // Exact per-transition chance, summed then averaged. Candidates that repeat,
+  // or that are reorderings of one another, cover the same outcomes — so the
+  // chance is (# distinct outcomes covered) / 10^P, never candidates × average
+  // box size (which double-counted and could exceed 100%).
+  let sumStraightChance = 0;
+  let sumBoxChance = 0;
+  let scored = 0;
+  const space = Math.pow(10, P);
 
   const byYearMap = new Map<
     number,
@@ -206,6 +214,18 @@ export function backtestRule(
     if (!prev || !next || prev.length !== P || next.length !== P) continue;
     const cands = generateCandidates(rule, prev);
     sumCandidates += cands.length;
+    scored++;
+    const straightSet = new Set<string>();
+    const boxClasses = new Map<string, number>();
+    for (const c of cands) {
+      straightSet.add(c.join(""));
+      const key = [...c].sort().join("");
+      if (!boxClasses.has(key)) boxClasses.set(key, orderingsOf(c));
+    }
+    sumStraightChance += straightSet.size / space;
+    let covered = 0;
+    for (const n of boxClasses.values()) covered += n;
+    sumBoxChance += covered / space;
     let straight = false;
     let box = false;
     for (const c of cands) {
@@ -231,16 +251,15 @@ export function backtestRule(
     if (box) bucket.box++;
   }
 
-  const meanCandidates = sumCandidates / transitions;
-  const outcomeSpace = Math.pow(10, P);
-  const straightChance = meanCandidates / outcomeSpace;
+  if (scored === 0) return emptyResult(P);
+  const meanCandidates = sumCandidates / scored;
+  const straightChance = sumStraightChance / scored;
 
   // For box chance, use that any specific digit-multiset (e.g., {1,2,3} for pick3) has
   // P! / (counts!) ordered representatives. A reasonable comparable: estimate the
   // average box-equivalent size of a single candidate (≈ P! for all-distinct), then
   // divide by outcomeSpace. We use empirical mean of #permutations per candidate.
-  const boxChance =
-    (meanCandidates * meanBoxMultiplier(P)) / outcomeSpace;
+  const boxChance = sumBoxChance / scored;
 
   const byYear = Array.from(byYearMap.entries())
     .map(([year, b]) => ({ year, ...b }))
@@ -253,11 +272,12 @@ export function backtestRule(
 
   return {
     positions: P,
-    transitions,
+    // Only transitions that were actually scored count (malformed rows skipped).
+    transitions: scored,
     straightHits,
     boxHits,
-    straightRate: straightHits / transitions,
-    boxRate: boxHits / transitions,
+    straightRate: straightHits / scored,
+    boxRate: boxHits / scored,
     meanCandidates,
     straightChance,
     boxChance,
@@ -269,29 +289,13 @@ export function backtestRule(
   };
 }
 
-function meanBoxMultiplier(P: number): number {
-  // Average ordered representatives per multiset of P digits drawn uniformly.
-  // For P=3 ≈ 4.32, P=4 ≈ 12.04 — close enough as a baseline reference.
-  // We compute exactly via direct enumeration.
-  const total = Math.pow(10, P);
-  let sum = 0;
-  const counts = new Array(10).fill(0);
-  const helper = (depth: number) => {
-    if (depth === P) {
-      const usedCounts: number[] = [];
-      for (const c of counts) if (c > 0) usedCounts.push(c);
-      // # ordered representatives = P! / prod(c!)
-      sum += factorial(P) / usedCounts.reduce((a, c) => a * factorial(c), 1);
-      return;
-    }
-    for (let d = 0; d < 10; d++) {
-      counts[d]++;
-      helper(depth + 1);
-      counts[d]--;
-    }
-  };
-  helper(0);
-  return sum / total;
+/** Number of distinct orderings of a digit tuple: P! / ∏(count_d!). */
+function orderingsOf(digits: number[]): number {
+  const counts = new Map<number, number>();
+  for (const d of digits) counts.set(d, (counts.get(d) ?? 0) + 1);
+  let denom = 1;
+  for (const c of counts.values()) denom *= factorial(c);
+  return factorial(digits.length) / denom;
 }
 
 function factorial(n: number): number {

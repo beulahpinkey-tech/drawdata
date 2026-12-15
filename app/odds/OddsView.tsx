@@ -212,8 +212,9 @@ export function OddsView() {
           </div>
           <p className="mt-3 text-[12px] text-dim leading-relaxed">
             Box improves your <em className="not-italic text-text">odds of matching</em> by accepting any order —
-            but the payout drops by exactly the same factor, so the expected value is unchanged. It&rsquo;s a
-            real choice (more frequent, smaller wins vs rarer, bigger ones), not an edge.
+            but the payout drops to compensate, and on most published prize tables by at least as much, so
+            the expected value per dollar is no better (check your state&rsquo;s prize table). It&rsquo;s a
+            trade between frequent smaller wins and rarer bigger ones, not an edge.
           </p>
         </div>
       )}

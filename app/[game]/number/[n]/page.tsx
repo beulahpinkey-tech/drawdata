@@ -112,8 +112,9 @@ export default async function NumberPage({ params }: { params: Params }) {
         <HonestyNote tone="myth">
           A {stat.currentGap}-draw gap doesn&rsquo;t make {thing} &ldquo;due.&rdquo; Draws are independent: its
           chance next time is exactly what it always is ({ball ? "set by the pool size" : "1 in 10 per position"}),
-          regardless of how long it&rsquo;s been. The {pctVsExpected >= 0 ? "above" : "below"}-expected count here is
-          ordinary sampling noise across {stat.poolSize === 10 ? "ten digits" : `${stat.poolSize} numbers`}.
+          regardless of how long it&rsquo;s been. Across {stat.poolSize === 10 ? "ten digits" : `${stat.poolSize} numbers`}, some
+          will always land {pctVsExpected >= 0 ? "above" : "below"} the expected count by chance; a past
+          surplus or shortfall says nothing about the next draw.
         </HonestyNote>
 
         <div className="panel p-6">
