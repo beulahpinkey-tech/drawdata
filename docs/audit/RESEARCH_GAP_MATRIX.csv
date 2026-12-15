@@ -1,0 +1,24 @@
+area,item,state_2026_12_15,evidence,priority,next_step
+data,Per-record provenance (source URL / retrieval time / checksum),absent,ARCHITECTURE_AUDIT.md,P1,Per-fetch manifest written by each fetcher
+data,Draw times and time zones,absent,ARCHITECTURE_AUDIT.md,P1,Record scheduled draw time per game/era from official rules
+data,Historical draw calendars (missing-draw detection),absent,DATA_QUALITY_REPORT.md,P1,Compile per-game day-of-week/holiday schedules
+data,Integrity checks (duplicates/ranges/eras/dates),implemented,scripts/data-quality.ts; CI gate,done,
+data,Public data-quality dashboard,implemented,app/data/page.tsx,done,
+data,Backfill CA/MD/FL/WA,not started,MISSING_DATA_SOURCES.md,P1,Find full-history official sources; check terms
+data,Second-source cross-check,absent,DATA_QUALITY_REPORT.md,P2,Pick one well-documented game (NY via data.ny.gov vs nylottery.ny.gov)
+data,Correction log,absent,ARCHITECTURE_AUDIT.md,P2,Record disagreements the merge-only fetchers abort on
+stats,Baseline correctness audit,done (2 bugs fixed),STATISTICAL_AUDIT.md,done,
+stats,Significance tests with uncertainty (Lab/Patterns),implemented (binomial + Wilson),lib/stats/binomial.ts,done,
+stats,Chi-square goodness-of-fit per position,absent,STATISTICAL_AUDIT.md,P2,Implement with exact df and expected-count checks; multiple-testing correction across positions/games
+stats,Runs / serial correlation / autocorrelation,absent,,P2,Implement with documented null and power
+stats,Change-point analysis across rule eras,absent,,P3,
+stats,Multiple-testing demonstrations,partial (Bonferroni on Patterns; Lab caveat),,P2,Synthetic-data demo with seeded RNG
+stats,Seeded reproducible simulations,absent (Draw Machine uses crypto RNG by design),STATISTICAL_AUDIT.md,P2,Add seeded PRNG for teaching demos only
+product,Hot/overdue ranking in Generate 5,present,lib/combos/engine.ts,P0 (owner decision),Remove or reframe
+education,Probability academy modules,partial (/learn Q&A),,P3,
+research,Reproducible research directory / notebooks,absent,,P3,
+research,Zenodo publication series,absent,,P3,Requires owner approval to publish
+perf,Lighthouse / Core Web Vitals,not measured,PERFORMANCE_BASELINE.md,P1,Run Lighthouse on 5 representative routes
+perf,Chart JS on first load (~140 kB extra),measured,PERFORMANCE_BASELINE.md,P2,Lazy-load charts; measure before/after
+seo,Search Console per-issue URL lists,blocked (owner account),WEBSITE_AUDIT.md,P1,Owner exports 404 / crawled-not-indexed / duplicate lists
+security,HSTS max-age=0 at Cloudflare zone,open (owner action),docs/AUDIT_2026-11.md,P1,Set HSTS in Cloudflare SSL/TLS > Edge Certificates
