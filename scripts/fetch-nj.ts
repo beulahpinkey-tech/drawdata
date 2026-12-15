@@ -197,6 +197,22 @@ async function main() {
     if (a.iso !== b.iso) return a.iso < b.iso ? 1 : -1; // newest first
     return a.stream === "Evening" && b.stream === "Midday" ? -1 : 1;
   };
+  // The per-year endpoint returns Dec 31 in BOTH that year's and the next
+  // year's window (UTC vs ET boundary), so the same draw arrived twice and was
+  // written twice (2016, 2021, 2023, 2024). Collapse exact repeats; if the two
+  // copies ever DISAGREE, abort without writing rather than pick one.
+  for (const game of ["pick3", "pick4"] as const) {
+    const byKey = new Map<string, Row>();
+    for (const r of buckets[game]) {
+      const k = `${r.iso}|${r.stream}`;
+      const have = byKey.get(k);
+      if (have && have.digits.join("") !== r.digits.join("")) {
+        throw new Error(`${game} ${k}: upstream returned ${have.digits.join("")} and ${r.digits.join("")} — refusing to write`);
+      }
+      byKey.set(k, r);
+    }
+    buckets[game] = [...byKey.values()];
+  }
   buckets.pick3.sort(sortFn);
   buckets.pick4.sort(sortFn);
 

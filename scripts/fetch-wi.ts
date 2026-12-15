@@ -133,6 +133,19 @@ async function fetchPage(slug: string, page: number, attempt = 1): Promise<strin
   }
 }
 
+/**
+ * Wisconsin drew Pick 3 / Pick 4 ONCE a day, at 6:15 p.m., until a Midday
+ * (1:30 p.m.) draw was added on 2020-06-14 and the evening draw moved to
+ * 9:00 p.m. (Wisconsin Lottery bulletin, June 2020:
+ * https://content.govdelivery.com/accounts/WILOTTERY/bulletins/28d79a1).
+ * The original history CSV left the stream blank for that single-draw era
+ * and an earlier loader defaulted blanks to "Midday", so 27 years of 6:15 PM
+ * draws were filed under Midday. Every draw before this date is Evening.
+ */
+const TWICE_DAILY_FROM = "2020-06-14";
+const streamFor = (iso: string, label: "Midday" | "Evening"): "Midday" | "Evening" =>
+  iso < TWICE_DAILY_FROM ? "Evening" : label;
+
 type Row = {
   iso: string; // YYYY-MM-DD for sorting
   ddmmyyyy: string;
@@ -166,7 +179,7 @@ function parseHtml(html: string, positions: number): Row[] {
     out.push({
       iso: `${yyyy}-${mm}-${dd}`,
       ddmmyyyy: `${dd}-${mm}-${yyyy}`,
-      stream,
+      stream: streamFor(`${yyyy}-${mm}-${dd}`, stream),
       digits,
     });
   }
@@ -198,7 +211,7 @@ function loadExistingCsv(path: string, positions: 3 | 4): Row[] {
     const dd = dateM[1], mm = dateM[2], yyyy = dateM[3];
     const streamRaw = (cols[1] ?? "").trim();
     const stream: Row["stream"] =
-      streamRaw === "Midday" || streamRaw === "Evening" ? streamRaw : "Midday";
+      streamRaw === "Midday" || streamRaw === "Evening" ? streamRaw : "Evening";
     const digits: number[] = [];
     let ok = true;
     for (let i = 0; i < positions; i++) {
@@ -210,7 +223,7 @@ function loadExistingCsv(path: string, positions: 3 | 4): Row[] {
     out.push({
       iso: `${yyyy}-${mm}-${dd}`,
       ddmmyyyy: `${dd}-${mm}-${yyyy}`,
-      stream,
+      stream: streamFor(`${yyyy}-${mm}-${dd}`, stream),
       digits,
     });
   }

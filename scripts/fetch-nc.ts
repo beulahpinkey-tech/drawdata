@@ -176,6 +176,27 @@ async function main() {
     if (a.iso !== b.iso) return a.iso < b.iso ? 1 : -1;
     return a.stream === "Evening" && b.stream === "Midday" ? -1 : 1;
   };
+  for (const game of ["pick3", "pick4"] as const) {
+    // Upstream occasionally repeats a row verbatim — collapse exact copies.
+    // Two DIFFERENT Evening results on one date are kept: the NC export lists
+    // them on ~95 dates in promotion months (likely "Double Draw" second
+    // drawings). They are official records; scripts/data-quality.ts reports
+    // them as unresolved rather than this script guessing which is regular.
+    const seen = new Set<string>();
+    buckets[game] = buckets[game].filter((r) => {
+      const k = `${r.iso}|${r.stream}|${r.digits.join("")}`;
+      return seen.has(k) ? false : (seen.add(k), true);
+    });
+    // The upstream file is the whole history: if it comes back shorter than
+    // what we already publish, it's truncated — keep last-known-good.
+    const path = join(OUT_DIR, `${game}.csv`);
+    const onDisk = existsSync(path)
+      ? readFileSync(path, "utf8").split(/\r?\n/).filter((l) => /^\d{2}-\d{2}-\d{4},/.test(l)).length
+      : 0;
+    if (buckets[game].length < onDisk) {
+      throw new Error(`${game}: upstream has ${buckets[game].length} draws, ${onDisk} on disk — refusing to shrink history`);
+    }
+  }
   buckets.pick3.sort(sortFn);
   buckets.pick4.sort(sortFn);
 
