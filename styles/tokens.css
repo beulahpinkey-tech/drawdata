@@ -32,7 +32,7 @@
   /* ─── Text */
   --text-primary:   #ECE9E0;                        /* headlines, key copy */
   --text-secondary: rgba(236, 233, 224, 0.64);      /* body */
-  --text-tertiary:  rgba(236, 233, 224, 0.40);      /* meta / captions when muted */
+  --text-tertiary:  rgba(236, 233, 224, 0.56);      /* meta / captions when muted. 0.56 = 5.5:1 on page bg, 5.2:1 on cards (WCAG AA); was 0.40 = 3.3:1 */
   --text-quiet:     rgba(236, 233, 224, 0.12);      /* footer wordmark */
 
   /* ─── Hairlines */

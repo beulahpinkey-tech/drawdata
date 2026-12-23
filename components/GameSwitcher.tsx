@@ -89,7 +89,7 @@ export function GameSwitcher({ currentGame, storedGame, currentView }: Props) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Game switcher — current: ${current?.label ?? "none"}`}
+        aria-label={current ? `${current.label} change game` : "Choose a game"}
         className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-edge bg-white/[0.02] hover:bg-white/[0.05] transition-colors text-sm"
       >
         <span className={`h-2 w-2 rounded-full ${dotColor}`} aria-hidden />
@@ -101,7 +101,7 @@ export function GameSwitcher({ currentGame, storedGame, currentView }: Props) {
             change
           </span>
         )}
-        <svg width="10" height="10" viewBox="0 0 10 10" className="text-dim">
+        <svg width="10" height="10" viewBox="0 0 10 10" className="text-dim" aria-hidden>
           <path d="M2 4l3 3 3-3" stroke="currentColor" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
