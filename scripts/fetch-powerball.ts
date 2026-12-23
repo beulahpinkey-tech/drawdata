@@ -1,271 +1,122 @@
 /**
- * Fetch Powerball draw history from the same Pennsylvania Lottery JSON
- * endpoint we use for PA Pick 3/4. Game id = 12 selects Powerball.
+ * Fetch Powerball draws from the Pennsylvania Lottery's public
+ * winning-numbers API (see scripts/pa-api.ts). Powerball is a national
+ * game, so every member lottery publishes the same results.
  *
- * Powerball is a national multi-state game; the draws are identical no
- * matter which state you query, so PA's endpoint gives authoritative
- * national history. Data goes back to Powerball's launch on 1992-04-22
- * (and is tagged with its matrix era at parse time — 5/45 → 5/49 →
- * 5/53 → 5/55 → 5/59 → 5/69 — by lib/ingest/eras.ts).
+ * data/wi/powerball.csv holds the full history back to the 1992 launch
+ * (eras are applied at parse time by lib/ingest/eras.ts). This script adds
+ * new draws to it and never rewrites history:
  *
- * Response shape per draw:
- *   {
- *     drawingGameID: 12,
- *     drawingNumberDate: "/Date(1779940800000)/",
- *     drawingNumber1..5: white balls (1-69 current era),
- *     drawingNumber6: Powerball (1-26 current era),
- *     drawingNumber7: Power Play multiplier ("2x", "3x", etc.),
- *     drawingNumberPayoutData: XML blob (ignored),
- *   }
+ *   - Each run fetches from 21 days before the newest draw on file up to
+ *     today (Eastern).
+ *   - New dates are added. A date already on file is kept; if the lottery
+ *     now reports different numbers for it, the run warns and leaves the
+ *     committed value for a human to check.
+ *   - Double Play is a separate game ("powerballdoubleplay") and is never
+ *     read here.
  *
- * Output CSV format (matches what data/wi/powerball.csv has used
- * historically so lib/ingest/parsers.ts handles it unchanged):
+ * Until December 2026 this read PastWinningNumbers.ashx?g=12&y=<year>,
+ * which the redesigned palottery.pa.gov no longer serves (HTTP 404).
  *
- *   Wisconsin Lottery - Powerball Winning Numbers - Numerical Order
- *   "Draw Date",,,,,,PB,"Power Play","Est. Jackpot"
- *   DD-MM-YYYY,w1,w2,w3,w4,w5,pb,multiplier,
+ * CSV format (unchanged, so lib/ingest/parsers.ts reads it as before):
  *
- * Run:  npm run fetch:powerball  [-- --from 1992] [-- --force]
+ *   Wisconsin Lottery - Powerball Winning Numbers - Order Drawn,,,,,,
+ *   DD-MM-YYYY,w1,w2,w3,w4,w5,pb
+ *
+ * Run:  npm run fetch:powerball                       # incremental
+ *       npm run fetch:powerball -- --from 2026-11-01  # re-check from a date
  */
 
-import {
-  mkdirSync,
-  existsSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { argDate, isoMinusDays, parsePowerballItems, searchDrawings, todayEastern } from "./pa-api";
 
 const ROOT = process.cwd();
-const CACHE_DIR = join(ROOT, ".cache", "powerball");
 const OUT_DIR = join(ROOT, "data", "wi");
-mkdirSync(CACHE_DIR, { recursive: true });
 mkdirSync(OUT_DIR, { recursive: true });
+const OUT_PATH = join(OUT_DIR, "powerball.csv");
 
-const BASE =
-  "https://www.palottery.pa.gov/Custom/uploadedfiles/winning-numbers-history/PastWinningNumbers.ashx";
+const LOOKBACK_DAYS = 21;
+const FROM_ARG = argDate(process.argv.slice(2), "--from");
 
-const POWERBALL_GAME_ID = 12;
-const DEFAULT_START = 1992; // Powerball launched 1992-04-22
-const args = process.argv.slice(2);
-function argInt(flag: string, fallback: number): number {
-  const i = args.indexOf(flag);
-  if (i === -1) return fallback;
-  const n = parseInt(args[i + 1] ?? "", 10);
-  return Number.isFinite(n) ? n : fallback;
-}
-const START_YEAR = argInt("--from", DEFAULT_START);
-const END_YEAR = argInt("--to", new Date().getUTCFullYear());
-const FORCE = args.includes("--force");
-const CURRENT_YEAR = new Date().getUTCFullYear();
-
-type RawDraw = {
-  drawingGameID: number; // 12 = Powerball, 36 = Double Play
-  drawingNumberDate: string;
-  drawingNumber1: number | null;
-  drawingNumber2: number | null;
-  drawingNumber3: number | null;
-  drawingNumber4: number | null;
-  drawingNumber5: number | null;
-  drawingNumber6: number | string | null; // PB
-  drawingNumber7: number | string | null; // Power Play (e.g. "2x")
-};
-
-function parseDotNetDate(s: string): { iso: string; ddmmyyyy: string } | null {
-  const m = s.match(/\/Date\((-?\d+)\)\//);
-  if (!m) return null;
-  const d = new Date(parseInt(m[1], 10));
-  const yyyy = d.getUTCFullYear();
-  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(d.getUTCDate()).padStart(2, "0");
-  return { iso: `${yyyy}-${mm}-${dd}`, ddmmyyyy: `${dd}-${mm}-${yyyy}` };
-}
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function fetchYear(year: number, attempt = 1): Promise<RawDraw[]> {
-  const cachePath = join(CACHE_DIR, `${POWERBALL_GAME_ID}-${year}.json`);
-  const isCurrentYear = year === CURRENT_YEAR;
-  // Same lesson as fetch-pa.ts — past years are immutable, current year
-  // changes every few days, so never cache the current year.
-  if (!FORCE && !isCurrentYear && existsSync(cachePath)) {
-    return JSON.parse(readFileSync(cachePath, "utf8"));
-  }
-  const url = `${BASE}?g=${POWERBALL_GAME_ID}&y=${year}`;
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "user-agent":
-          "DrawData/1.0 (Wisconsin-Pennsylvania-lottery-analytics; +https://draw-data.com)",
-        accept: "application/json",
-      },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error("response is not a JSON array");
-    if (!isCurrentYear) writeFileSync(cachePath, JSON.stringify(data));
-    return data;
-  } catch (err: any) {
-    if (attempt < 3) {
-      await sleep(500 * attempt);
-      return fetchYear(year, attempt + 1);
-    }
-    throw err;
-  }
-}
-
-type Row = {
-  iso: string;
-  ddmmyyyy: string;
-  whites: number[];
-  pb: number;
-};
-
-function parseInt1to99(v: number | string | null | undefined): number | null {
-  if (v === null || v === undefined) return null;
-  const s = String(v).trim();
-  if (!/^\d+$/.test(s)) return null;
-  const n = parseInt(s, 10);
-  if (n < 1 || n > 99) return null;
-  return n;
-}
-
-/**
- * Read existing powerball.csv (if any) so we preserve rows the API
- * doesn't have. PA's endpoint with g=12 only goes back to 2002 (when PA
- * started selling Powerball) — but the historical record goes back to
- * 1992. Without merging, we'd silently lose 10 years of pre-PA history
- * every time the bot runs.
- *
- * Returns a Map<DD-MM-YYYY, raw CSV line>. Skips title / header / blank
- * rows automatically (anything whose first column isn't a date).
- */
+/** Existing rows keyed by ISO date, each kept as its original CSV line. */
 function readExisting(path: string): Map<string, string> {
   const out = new Map<string, string>();
   if (!existsSync(path)) return out;
-  const text = readFileSync(path, "utf8");
-  for (const raw of text.split(/\r?\n/)) {
+  for (const raw of readFileSync(path, "utf8").split(/\r?\n/)) {
     const line = raw.trim();
-    if (!line) continue;
-    const first = line.split(",")[0].trim();
-    // DD-MM-YYYY or YYYY-MM-DD
-    if (!/^\d{1,2}-\d{1,2}-\d{4}$|^\d{4}-\d{1,2}-\d{1,2}$/.test(first)) continue;
-    // Normalize to DD-MM-YYYY for the merge key
-    let key: string;
-    if (/^\d{4}-/.test(first)) {
-      const [y, m, d] = first.split("-");
-      key = `${d.padStart(2, "0")}-${m.padStart(2, "0")}-${y}`;
-    } else {
-      const [d, m, y] = first.split("-");
-      key = `${d.padStart(2, "0")}-${m.padStart(2, "0")}-${y}`;
-    }
-    // Re-emit in canonical DD-MM-YYYY shape so the merged file is uniform
+    const first = line.split(",")[0]?.trim() ?? "";
+    let iso: string;
+    let m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(first);
+    if (m) iso = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(first))) iso = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    else continue;
+    // Re-emit with a canonical DD-MM-YYYY date so the file stays uniform.
     const rest = line.substring(line.indexOf(",") + 1);
-    out.set(key, `${key},${rest}`);
+    if (!out.has(iso)) out.set(iso, `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)},${rest}`);
   }
   return out;
 }
 
-function isoFromDdmmyyyy(s: string): string {
-  const [d, m, y] = s.split("-");
-  return `${y}-${m}-${d}`;
-}
-
-function csvFor(lines: string[]): string {
-  const out = [
-    "Wisconsin Lottery - Powerball Winning Numbers - Order Drawn,,,,,,",
-    ...lines,
-  ];
-  return out.join("\n") + "\n";
+/** Order-insensitive fingerprint of a CSV line's five whites + Powerball. */
+function fingerprint(line: string): string {
+  const cols = line.split(",").slice(1, 7).map((c) => parseInt(c.trim(), 10));
+  return `${cols.slice(0, 5).sort((a, b) => a - b).join("-")}+${cols[5]}`;
 }
 
 async function main() {
-  console.log(`Fetching Powerball history (${START_YEAR}…${END_YEAR})${FORCE ? " [FORCE]" : ""}`);
-  console.log(`Cache: ${CACHE_DIR}`);
-  const rows: Row[] = [];
-  let yearCount = 0;
+  const existing = readExisting(OUT_PATH);
+  const startCount = existing.size;
+  const latest = [...existing.keys()].reduce((m, k) => (k > m ? k : m), "");
+  const from = FROM_ARG ?? (latest ? isoMinusDays(latest, LOOKBACK_DAYS) : "1992-04-01");
+  const to = todayEastern();
 
-  process.stdout.write(`  powerball  `);
-  for (let year = END_YEAR; year >= START_YEAR; year--) {
-    let draws: RawDraw[] = [];
-    try {
-      draws = await fetchYear(year);
-    } catch {
-      process.stdout.write("x");
+  let items;
+  try {
+    items = await searchDrawings("powerball", from, to);
+  } catch (err: any) {
+    console.error(`::error::Powerball: API request failed (${err?.message ?? err}). Keeping committed CSV.`);
+    process.exit(1);
+  }
+  const { draws, rejected } = parsePowerballItems(items);
+  for (const r of rejected) console.warn(`::warning::Powerball: rejected ${r}`);
+
+  const merged = new Map(existing);
+  const seen = new Set<string>();
+  let added = 0;
+  for (const d of draws) {
+    if (seen.has(d.iso)) {
+      console.warn(`::warning::Powerball: API lists ${d.iso} more than once; keeping the first`);
       continue;
     }
-    let added = 0;
-    const seen = new Set<string>();
-    for (const d of draws) {
-      // Since Double Play launched on 2021-08-23 the g=12 response also
-      // carries the Double Play drawing (drawingGameID 36) under the same
-      // date, listed after the main draw. Without this filter the Double
-      // Play row overwrote the main draw in the merge below.
-      if (d.drawingGameID !== POWERBALL_GAME_ID) continue;
-      const date = parseDotNetDate(d.drawingNumberDate);
-      if (!date) continue;
-      const w1 = parseInt1to99(d.drawingNumber1);
-      const w2 = parseInt1to99(d.drawingNumber2);
-      const w3 = parseInt1to99(d.drawingNumber3);
-      const w4 = parseInt1to99(d.drawingNumber4);
-      const w5 = parseInt1to99(d.drawingNumber5);
-      const pb = parseInt1to99(d.drawingNumber6);
-      if (!w1 || !w2 || !w3 || !w4 || !w5 || !pb) continue;
-      if (seen.has(date.iso)) {
-        throw new Error(`duplicate main Powerball draw for ${date.iso}`);
+    seen.add(d.iso);
+    const line = `${d.iso.slice(8, 10)}-${d.iso.slice(5, 7)}-${d.iso.slice(0, 4)},${d.whites.join(",")},${d.pb}`;
+    const prev = merged.get(d.iso);
+    if (prev) {
+      if (fingerprint(prev) !== fingerprint(line)) {
+        console.warn(
+          `::warning::Powerball ${d.iso}: on file ${fingerprint(prev)}, lottery now reports ${fingerprint(line)}. ` +
+            `Keeping the committed value; check and correct by hand if the lottery's is right.`,
+        );
       }
-      seen.add(date.iso);
-      // Keep "Order Drawn" — don't sort the whites. The downstream
-      // parser sorts internally for analytics; the CSV preserves the
-      // raw draw sequence to match the existing file convention.
-      rows.push({
-        iso: date.iso,
-        ddmmyyyy: date.ddmmyyyy,
-        whites: [w1, w2, w3, w4, w5],
-        pb,
-      });
-      added++;
+      continue;
     }
-    if (added > 0) {
-      process.stdout.write(".");
-      yearCount++;
-    } else {
-      process.stdout.write("·");
-    }
-    if (
-      !FORCE &&
-      !existsSync(join(CACHE_DIR, `${POWERBALL_GAME_ID}-${year}.json`))
-    ) {
-      await sleep(150);
-    }
-  }
-  process.stdout.write(`  ${rows.length.toLocaleString().padStart(7)} draws over ${yearCount} years\n`);
-
-  // Merge with existing file so pre-2002 draws (PA didn't sell PB until
-  // 2002) aren't silently dropped. Fetched data wins for any date the
-  // API covers; existing rows preserve everything older.
-  const outPath = join(OUT_DIR, "powerball.csv");
-  const existing = readExisting(outPath);
-  const merged = new Map<string, string>(existing);
-  for (const r of rows) {
-    merged.set(r.ddmmyyyy, `${r.ddmmyyyy},${r.whites.join(",")},${r.pb}`);
+    merged.set(d.iso, line);
+    added++;
   }
 
-  // Newest first by ISO date.
-  const lines = Array.from(merged.entries())
-    .map(([key, line]) => ({ iso: isoFromDdmmyyyy(key), line }))
-    .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0))
-    .map((x) => x.line);
-
-  writeFileSync(outPath, csvFor(lines));
-  const fetchedCount = rows.length;
-  const preservedCount = merged.size - rows.length;
-  const first = lines[lines.length - 1]?.split(",")[0] ?? "—";
-  const last = lines[0]?.split(",")[0] ?? "—";
+  if (merged.size < startCount) {
+    console.error(`::error::Powerball: merge would shrink ${startCount} → ${merged.size}; not writing.`);
+    process.exit(1);
+  }
+  const keys = [...merged.keys()].sort().reverse(); // newest first
+  if (added > 0 || !existsSync(OUT_PATH)) {
+    const lines = ["Wisconsin Lottery - Powerball Winning Numbers - Order Drawn,,,,,,", ...keys.map((k) => merged.get(k)!)];
+    writeFileSync(OUT_PATH, lines.join("\n") + "\n");
+  }
   console.log(
-    `\nWrote ${outPath}  (${merged.size.toLocaleString()} total — ` +
-      `${fetchedCount.toLocaleString()} from API, ${Math.max(0, preservedCount).toLocaleString()} preserved from existing CSV, ` +
-      `${last} → ${first})`,
+    `Powerball: searched ${from} → ${to}, ${draws.length} draws returned, ${added} new; ` +
+      `file now ${merged.size.toLocaleString()} draws, ${keys[keys.length - 1]} → ${keys[0]}`,
   );
 }
 

@@ -1,28 +1,28 @@
 game,kind,records,first_draw,latest_draw,age_days,streams,stream_records,hard_failures,conflicting_same_key,long_gap_runs,stale,raw_file,raw_sha256_16,source_host,source_limitation
-wi-pick3,digit,14859,1992-09-21,2026-12-14,0,evening|midday,evening:12484|midday:2375,0,0,0,no,data/wi/pick3.csv,efa8cf6cf279b228,wilottery.com,"Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
-wi-pick4,digit,13032,1997-09-15,2026-12-14,0,evening|midday,evening:10658|midday:2374,0,0,0,no,data/wi/pick4.csv,0bf763ef3840990f,wilottery.com,"Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
-pa-pick3,digit,26258,1977-03-01,2026-12-13,1,evening|midday,evening:17531|midday:8727,0,0,1,no,data/pa/pick3.csv,fd561aadf119740b,palottery.pa.gov,
-pa-pick4,digit,23747,1980-11-22,2026-12-13,1,evening|midday,evening:15021|midday:8726,0,0,1,no,data/pa/pick4.csv,d6e9e7f7e3ec3e5b,palottery.pa.gov,
-nj-pick3,digit,8575,2015-03-09,2026-12-14,0,midday|evening,midday:4288|evening:4287,0,0,0,no,data/nj/pick3.csv,d1f633f33620ff9c,njlottery.com,Archive starts March 2015.
-nj-pick4,digit,8575,2015-03-09,2026-12-14,0,midday|evening,midday:4288|evening:4287,0,0,0,no,data/nj/pick4.csv,fa21c60b584e6361,njlottery.com,Archive starts March 2015.
-tx-pick3,digit,26390,1993-10-25,2026-12-14,0,night|midday|morning|evening,night:10374|midday:7711|morning:4153|evening:4152,0,0,0,no,data/tx/pick3.csv,4e94059963b3349c,texaslottery.com,
-tx-pick4,digit,20330,2007-10-01,2026-12-14,0,midday|night|morning|evening,midday:6013|night:6012|morning:4153|evening:4152,0,0,0,no,data/tx/pick4.csv,53d2649e12b62cc8,texaslottery.com,
-nc-pick3,digit,14150,2006-10-06,2026-12-14,0,evening|midday,evening:7468|midday:6682,0,94,0,no,data/nc/pick3.csv,31abe8001cc3f5ab,nclottery.com,Lists two different Evening Pick 3 results on ~94 dates in promotion months; the regular draw is not identified in the file.
-nc-pick4,digit,12220,2009-04-17,2026-12-14,0,evening|midday,evening:6450|midday:5770,0,0,0,no,data/nc/pick4.csv,f571b6b7d74d02e4,nclottery.com,
-fl-pick3,digit,2157,2024-01-01,2026-12-14,0,midday|evening,midday:1079|evening:1078,0,0,0,no,data/fl/pick3.csv,26f533deca5dab04,floridalottery.com,Two-year rolling window; earlier history not yet sourced.
-fl-pick4,digit,2157,2024-01-01,2026-12-14,0,midday|evening,midday:1079|evening:1078,0,0,0,no,data/fl/pick4.csv,29ac7bad3a02d953,floridalottery.com,Two-year rolling window; earlier history not yet sourced.
-wa-pick3,digit,358,2025-12-21,2026-12-13,1,evening,evening:358,0,0,0,no,data/wa/pick3.csv,940ab3d752f1028d,walottery.com,About 180 days available; history grows forward from Dec 2025.
-ga-pick3,digit,25748,1993-08-10,2026-12-14,0,evening|midday|night,evening:12179|midday:9977|night:3592,0,0,0,no,data/ga/pick3.csv,e026650b499fb093,galottery.com,
-ga-pick4,digit,23453,1997-04-06,2026-12-14,0,evening|midday|night,evening:10844|midday:9017|night:3592,0,0,0,no,data/ga/pick4.csv,e308d2ee2332f69f,galottery.com,
-mi-pick3,digit,20623,1998-01-01,2026-12-14,0,midday|evening,midday:10312|evening:10311,0,0,0,no,data/mi/pick3.csv,9c85d2de3c1e34e9,michiganlottery.com,
-mi-pick4,digit,20623,1998-01-01,2026-12-14,0,midday|evening,midday:10312|evening:10311,0,0,0,no,data/mi/pick4.csv,54cd2169caa5b165,michiganlottery.com,
-ny-pick3,digit,25959,1980-09-02,2026-12-13,1,evening|midday,evening:16826|midday:9133,0,0,0,no,data/ny/pick3.csv,0b53336a3c2fcd41,data.ny.gov,
-ny-pick4,digit,25136,1981-07-21,2026-12-13,1,evening|midday,evening:16003|midday:9133,0,0,0,no,data/ny/pick4.csv,db830fea966fcf27,data.ny.gov,
-ca-pick3,digit,603,2026-02-16,2026-12-14,0,midday|evening,midday:301|evening:302,0,0,0,no,data/ca/pick3.csv,3aab6a9ab757a146,calottery.com,Serves roughly the last six months only; history grows forward from our first collection (Feb 2026).
-ca-pick4,digit,302,2026-02-15,2026-12-13,1,evening,evening:302,0,0,0,no,data/ca/pick4.csv,38ec66bd6920b0fb,calottery.com,Serves roughly the last six months only; history grows forward from our first collection (Feb 2026).
-ma-pick4,digit,24555,1976-04-10,2026-12-14,0,evening|midday,evening:17792|midday:6763,0,0,0,no,data/ma/pick4.csv,85c145dc44a96d9e,masslottery.com,
-co-pick3,digit,8655,2013-04-28,2026-12-14,0,evening|midday,evening:4966|midday:3689,0,0,0,no,data/co/pick3.csv,bdb77200ada2dfc8,coloradolottery.com,
-md-pick3,digit,607,2026-02-14,2026-12-14,0,midday|evening,midday:304|evening:303,0,0,0,no,data/md/pick3.csv,0782d0280e8108d8,mdlottery.com,Roughly seven-month rolling window; history grows forward from Feb 2026.
-md-pick4,digit,607,2026-02-14,2026-12-14,0,midday|evening,midday:304|evening:303,0,0,0,no,data/md/pick4.csv,4cba31ef43d1ccb3,mdlottery.com,Roughly seven-month rolling window; history grows forward from Feb 2026.
-powerball,ball,3893,1992-04-22,2026-12-12,2,draw,draw:3893,0,0,0,no,data/wi/powerball.csv,3d9cc361f67f63db,palottery.pa.gov,
-megamillions,ball,2565,2002-05-17,2026-12-11,3,draw,draw:2565,0,0,0,no,data/wi/megamillions.csv,157b13d613232d52,data.ny.gov,"Feed begins May 2002, after the game's 1996 launch as The Big Game."
+wi-pick3,digit,14874,1992-09-21,2026-12-21,1,evening|midday,evening:12492|midday:2382,0,0,0,no,data/wi/pick3.csv,51ca85d2c354ac84,wilottery.com,"Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
+wi-pick4,digit,13047,1997-09-15,2026-12-21,1,evening|midday,evening:10666|midday:2381,0,0,0,no,data/wi/pick4.csv,be5bb12b702e6e48,wilottery.com,"Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
+pa-pick3,digit,26277,1977-03-01,2026-12-22,0,evening|midday,evening:17541|midday:8736,0,0,1,no,data/pa/pick3.csv,20733d3cb9511003,palottery.pa.gov,
+pa-pick4,digit,23766,1980-11-22,2026-12-22,0,evening|midday,evening:15031|midday:8735,0,0,1,no,data/pa/pick4.csv,37073ecd0a13e44a,palottery.pa.gov,
+nj-pick3,digit,8591,2015-03-09,2026-12-22,0,midday|evening,midday:4296|evening:4295,0,0,0,no,data/nj/pick3.csv,3bade7300a457055,njlottery.com,Archive starts March 2015.
+nj-pick4,digit,8591,2015-03-09,2026-12-22,0,midday|evening,midday:4296|evening:4295,0,0,0,no,data/nj/pick4.csv,1f4377e5c43e4c30,njlottery.com,Archive starts March 2015.
+tx-pick3,digit,26418,1993-10-25,2026-12-22,0,night|midday|morning|evening,night:10381|midday:7718|morning:4160|evening:4159,0,0,0,no,data/tx/pick3.csv,fbe738dc72af986b,texaslottery.com,
+tx-pick4,digit,20358,2007-10-01,2026-12-22,0,midday|night|morning|evening,midday:6020|night:6019|morning:4160|evening:4159,0,0,0,no,data/tx/pick4.csv,3b0e8171e67a71ad,texaslottery.com,
+nc-pick3,digit,14166,2006-10-06,2026-12-22,0,evening|midday,evening:7476|midday:6690,0,94,0,no,data/nc/pick3.csv,16ff3c8f492e67e0,nclottery.com,Lists two different Evening Pick 3 results on ~94 dates in promotion months; the regular draw is not identified in the file.
+nc-pick4,digit,12236,2009-04-17,2026-12-22,0,evening|midday,evening:6458|midday:5778,0,0,0,no,data/nc/pick4.csv,a83dae6d2815759d,nclottery.com,
+fl-pick3,digit,2173,2024-01-01,2026-12-22,0,midday|evening,midday:1087|evening:1086,0,0,0,no,data/fl/pick3.csv,512516f051d390d4,floridalottery.com,Two-year rolling window; earlier history not yet sourced.
+fl-pick4,digit,2173,2024-01-01,2026-12-22,0,midday|evening,midday:1087|evening:1086,0,0,0,no,data/fl/pick4.csv,e145a4d20be72787,floridalottery.com,Two-year rolling window; earlier history not yet sourced.
+wa-pick3,digit,366,2025-12-21,2026-12-21,1,evening,evening:366,0,0,0,no,data/wa/pick3.csv,4615b353337e8ce8,walottery.com,About 180 days available; history grows forward from Dec 2025.
+ga-pick3,digit,25772,1993-08-10,2026-12-22,0,evening|midday|night,evening:12187|midday:9985|night:3600,0,0,0,no,data/ga/pick3.csv,f77a2a9d62bc833b,galottery.com,
+ga-pick4,digit,23477,1997-04-06,2026-12-22,0,evening|midday|night,evening:10852|midday:9025|night:3600,0,0,0,no,data/ga/pick4.csv,7a45e45e69e8c008,galottery.com,
+mi-pick3,digit,20639,1998-01-01,2026-12-22,0,midday|evening,midday:10320|evening:10319,0,0,0,no,data/mi/pick3.csv,7334ad612e6ead20,michiganlottery.com,
+mi-pick4,digit,20639,1998-01-01,2026-12-22,0,midday|evening,midday:10320|evening:10319,0,0,0,no,data/mi/pick4.csv,eba26ab22d443bb9,michiganlottery.com,
+ny-pick3,digit,25975,1980-09-02,2026-12-21,1,evening|midday,evening:16834|midday:9141,0,0,0,no,data/ny/pick3.csv,236e6e1075779fac,data.ny.gov,
+ny-pick4,digit,25152,1981-07-21,2026-12-21,1,evening|midday,evening:16011|midday:9141,0,0,0,no,data/ny/pick4.csv,f265da4ccf2d20b4,data.ny.gov,
+ca-pick3,digit,619,2026-02-16,2026-12-22,0,midday|evening,midday:309|evening:310,0,0,0,no,data/ca/pick3.csv,5fade5401ab566e0,calottery.com,Serves roughly the last six months only; history grows forward from our first collection (Feb 2026).
+ca-pick4,digit,310,2026-02-15,2026-12-21,1,evening,evening:310,0,0,0,no,data/ca/pick4.csv,1f0e1ab496354cfc,calottery.com,Serves roughly the last six months only; history grows forward from our first collection (Feb 2026).
+ma-pick4,digit,24571,1976-04-10,2026-12-22,0,evening|midday,evening:17800|midday:6771,0,0,0,no,data/ma/pick4.csv,19bc1bdf7d5d520f,masslottery.com,
+co-pick3,digit,8671,2013-04-28,2026-12-22,0,evening|midday,evening:4974|midday:3697,0,0,0,no,data/co/pick3.csv,c57ae2fcb6401bf0,coloradolottery.com,
+md-pick3,digit,623,2026-02-14,2026-12-22,0,midday|evening,midday:312|evening:311,0,0,0,no,data/md/pick3.csv,70d929c8d1b9a1f8,mdlottery.com,Roughly seven-month rolling window; history grows forward from Feb 2026.
+md-pick4,digit,623,2026-02-14,2026-12-22,0,midday|evening,midday:312|evening:311,0,0,0,no,data/md/pick4.csv,7265c6c6788168a4,mdlottery.com,Roughly seven-month rolling window; history grows forward from Feb 2026.
+powerball,ball,3897,1992-04-22,2026-12-21,1,draw,draw:3897,0,0,0,no,data/wi/powerball.csv,cf57d34502eb932e,palottery.pa.gov,
+megamillions,ball,2567,2002-05-17,2026-12-18,4,draw,draw:2567,0,0,0,no,data/wi/megamillions.csv,3d8b2bc48d226c3d,data.ny.gov,"Feed begins May 2002, after the game's 1996 launch as The Big Game."

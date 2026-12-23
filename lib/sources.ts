@@ -28,11 +28,11 @@ export const SOURCES: SourceInfo[] = [
   { key: "nc", publisher: "North Carolina Education Lottery", host: "nclottery.com", method: "Official CSV download", limitation: "Lists two different Evening Pick 3 results on ~94 dates in promotion months; the regular draw is not identified in the file.", limitationGames: ["nc-pick3"], script: "scripts/fetch-nc.ts" },
   { key: "nj", publisher: "New Jersey Lottery", host: "njlottery.com", method: "Public draw-history API (per year)", limitation: "Archive starts March 2015.", script: "scripts/fetch-nj.ts" },
   { key: "ny", publisher: "New York Lottery (via NY Open Data)", host: "data.ny.gov", method: "Socrata open-data API", script: "scripts/fetch-ny.ts" },
-  { key: "pa", publisher: "Pennsylvania Lottery", host: "palottery.pa.gov", method: "Official winning-numbers history files", script: "scripts/fetch-pa.ts" },
+  { key: "pa", publisher: "Pennsylvania Lottery", host: "palottery.pa.gov", method: "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files", script: "scripts/fetch-pa.ts" },
   { key: "tx", publisher: "Texas Lottery Commission", host: "texaslottery.com", method: "Official CSV exports, one per daily draw", script: "scripts/fetch-tx.ts" },
   { key: "wa", publisher: "Washington's Lottery", host: "walottery.com", method: "Past-drawings page", limitation: "About 180 days available; history grows forward from Dec 2025.", script: "scripts/fetch-wa.ts" },
   { key: "wi", publisher: "Wisconsin Lottery", host: "wilottery.com", method: "Draw-history pages; pre-2026 history from the lottery's downloadable file", limitation: "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening.", script: "scripts/fetch-wi.ts" },
-  { key: "powerball", publisher: "Multi-State Lottery Association (published by the Pennsylvania Lottery)", host: "palottery.pa.gov", method: "Official winning-numbers history file", script: "scripts/fetch-powerball.ts" },
+  { key: "powerball", publisher: "Multi-State Lottery Association (published by the Pennsylvania Lottery)", host: "palottery.pa.gov", method: "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files", script: "scripts/fetch-powerball.ts" },
   { key: "megamillions", publisher: "Mega Millions (via NY Open Data)", host: "data.ny.gov", method: "Socrata open-data API", limitation: "Feed begins May 2002, after the game's 1996 launch as The Big Game.", script: "scripts/fetch-mm.ts" },
 ];
 

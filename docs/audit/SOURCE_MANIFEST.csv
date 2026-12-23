@@ -9,9 +9,9 @@ mi,Michigan Lottery,michiganlottery.com,Public results API (monthly chunks),scri
 nc,North Carolina Education Lottery,nclottery.com,Official CSV download,scripts/fetch-nc.ts,Lists two different Evening Pick 3 results on ~94 dates in promotion months; the regular draw is not identified in the file.
 nj,New Jersey Lottery,njlottery.com,Public draw-history API (per year),scripts/fetch-nj.ts,Archive starts March 2015.
 ny,New York Lottery (via NY Open Data),data.ny.gov,Socrata open-data API,scripts/fetch-ny.ts,
-pa,Pennsylvania Lottery,palottery.pa.gov,Official winning-numbers history files,scripts/fetch-pa.ts,
+pa,Pennsylvania Lottery,palottery.pa.gov,"Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",scripts/fetch-pa.ts,
 tx,Texas Lottery Commission,texaslottery.com,"Official CSV exports, one per daily draw",scripts/fetch-tx.ts,
 wa,Washington's Lottery,walottery.com,Past-drawings page,scripts/fetch-wa.ts,About 180 days available; history grows forward from Dec 2025.
 wi,Wisconsin Lottery,wilottery.com,Draw-history pages; pre-2026 history from the lottery's downloadable file,scripts/fetch-wi.ts,"Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
-powerball,Multi-State Lottery Association (published by the Pennsylvania Lottery),palottery.pa.gov,Official winning-numbers history file,scripts/fetch-powerball.ts,
+powerball,Multi-State Lottery Association (published by the Pennsylvania Lottery),palottery.pa.gov,"Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",scripts/fetch-powerball.ts,
 megamillions,Mega Millions (via NY Open Data),data.ny.gov,Socrata open-data API,scripts/fetch-mm.ts,"Feed begins May 2002, after the game's 1996 launch as The Big Game."

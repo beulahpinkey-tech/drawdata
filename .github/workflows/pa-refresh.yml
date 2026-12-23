@@ -3,7 +3,8 @@ name: Lottery daily refresh
 # Single workflow, fires twice a day, refreshing every data source in one
 # run:
 #
-#    1. fetch:pa         — PA Pick 3 / Pick 4 from palottery.pa.gov JSON
+#    1. fetch:pa         — PA Pick 3 / Pick 4 from palottery.pa.gov API
+#                          (incremental, merge-only)
 #    2. fetch:nj         — NJ Pick 3 / Pick 4 from njlottery.com JSON
 #    3. fetch:wi         — WI Pick 3 / Pick 4 scraped from wilottery.com
 #                          (merge-only writer — never overwrites shrunk)
@@ -33,8 +34,8 @@ name: Lottery daily refresh
 #                          month back to 2013-04; completed months cached
 #   14. fetch:md         — MD Pick 3 / Pick 4 from mdlottery.com in a single
 #                          request (~7-month rolling window, merge-only)
-#   15. fetch:powerball  — Powerball from PA endpoint (g=12), merges
-#                          with existing CSV to preserve 1992-2002 history
+#   15. fetch:powerball  — Powerball from the palottery.pa.gov API
+#                          (incremental, merge-only)
 #   16. fetch:mm         — Mega Millions from data.ny.gov Open Data
 #
 # After fetching, npm run ingest regenerates JSON aggregates and runs
@@ -112,17 +113,6 @@ jobs:
           node-version: "22"  # current LTS
           cache: "npm"
 
-      # Persist .cache/pa across runs. First run = full history fetch
-      # (~200 API calls, ~1 min). Every subsequent run hits the cache
-      # for old years and only fetches the current year (~4 calls, ~2s).
-      - name: Restore PA year cache
-        uses: actions/cache@v5
-        with:
-          path: .cache/pa
-          key: pa-fetch-cache-${{ github.run_id }}
-          restore-keys: |
-            pa-fetch-cache-
-
       - name: Restore NJ year cache
         uses: actions/cache@v5
         with:
@@ -192,14 +182,6 @@ jobs:
           restore-keys: |
             co-fetch-cache-
 
-      - name: Restore Powerball year cache
-        uses: actions/cache@v5
-        with:
-          path: .cache/powerball
-          key: powerball-fetch-cache-${{ github.run_id }}
-          restore-keys: |
-            powerball-fetch-cache-
-
       - name: Install deps
         run: npm ci --no-audit --no-fund
 
@@ -241,7 +223,7 @@ jobs:
       # still visible in the Actions UI. Real corruption is caught separately
       # by the verify gate before the commit.
 
-      - name: Fetch latest PA draws
+      - name: Fetch latest PA draws (palottery.pa.gov API, incremental, merge-only)
         continue-on-error: true
         run: npm run fetch:pa
 
@@ -304,7 +286,7 @@ jobs:
         continue-on-error: true
         run: npm run fetch:md
 
-      - name: Fetch latest Powerball (PA Lottery JSON, g=12)
+      - name: Fetch latest Powerball (palottery.pa.gov API, incremental, merge-only)
         continue-on-error: true
         run: npm run fetch:powerball
 
