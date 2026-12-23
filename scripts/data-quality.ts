@@ -6,11 +6,11 @@
  *   npm run quality -- --strict → also exits 1 on any hard failure
  *
  * Everything here is a MEASUREMENT. Nothing is estimated, interpolated or
- * assumed. In particular we do not yet model each game's historical draw
- * schedule, so "calendar days with no record" is reported as exactly that —
- * NOT as "missing draws". A 6-days-a-week game legitimately has ~52 such days
- * a year; a long run of them may be a schedule change, a suspension, or a hole
- * in our archive, and is listed for human review rather than classified.
+ * filled in. Missing draws are reported against a schedule INFERRED from each
+ * stream's own record (lib/quality/calendar.ts): a scheduled day with no
+ * record is a "candidate missing draw" — it may be a hole in our archive, a
+ * holiday with no draw, or a suspension, and is listed for review, never
+ * classified as a missing draw without an official calendar.
  *
  * Hard failures (would mean corrupted data):
  *   duplicate (date, stream) keys · wrong digit/ball counts · out-of-range
@@ -24,6 +24,7 @@ import { decodeDrawFile } from "../lib/draw-codec";
 import { ALL_GAMES, type Draw } from "../lib/types";
 import { eraFor } from "../lib/ingest/eras";
 import { mmEraFor } from "../lib/ingest/megamillions-eras";
+import { candidateRuns, inferCalendar, recurringMonthDays, type CandidateRun } from "../lib/quality/calendar";
 
 const ROOT = process.cwd();
 const DATA = join(ROOT, "lib", "data");
@@ -46,6 +47,24 @@ export type StreamQuality = {
   daysWithoutRecord: number;
   /** Runs longer than GAP_REVIEW_DAYS, longest first (max 10). */
   longGaps: GapRun[];
+  /** Inferred-schedule check (see lib/quality/calendar.ts). */
+  calendar: {
+    scheduledDays: number;
+    scheduledWithRecord: number;
+    candidateMissing: number;
+    /** Candidates on a month-day that recurs in 3+ years (e.g. 12-25): likely no-draw holidays. */
+    onRecurringDates: number;
+    /** Candidates not explained by a recurring date: the ones worth checking against official records. */
+    unexplained: number;
+    offScheduleRecords: number;
+    candidatesByYear: Record<string, number>;
+    /** Longest runs of consecutive candidates (max 5). */
+    topRuns: CandidateRun[];
+    /** Month-days that recur among candidates in 3+ years (likely holidays), max 5. */
+    recurring: { monthDay: string; count: number }[];
+    /** Most recent candidates (max 10), newest first. */
+    recent: string[];
+  };
 };
 export type GameQuality = {
   game: string;
@@ -140,7 +159,32 @@ function analyse(game: string): GameQuality {
   const dates = draws.map((d) => d.date).sort();
   const streams: StreamQuality[] = [...byStream.entries()].map(([stream, ds]) => {
     const sorted = [...ds].sort();
-    return { stream, records: ds.length, first: sorted[0], last: sorted[sorted.length - 1], ...gapsFor(sorted) };
+    const cal = inferCalendar(sorted);
+    const recurring = recurringMonthDays(cal.candidates);
+    const recurringSet = new Set(recurring.map((r) => r.monthDay));
+    const onRecurring = cal.candidates.filter((c) => recurringSet.has(c.slice(5))).length;
+    const unexplainedList = cal.candidates.filter((c) => !recurringSet.has(c.slice(5)));
+    const candidatesByYear: Record<string, number> = {};
+    for (const c of cal.candidates) candidatesByYear[c.slice(0, 4)] = (candidatesByYear[c.slice(0, 4)] ?? 0) + 1;
+    return {
+      stream,
+      records: ds.length,
+      first: sorted[0],
+      last: sorted[sorted.length - 1],
+      ...gapsFor(sorted),
+      calendar: {
+        scheduledDays: cal.scheduledDays,
+        scheduledWithRecord: cal.scheduledWithRecord,
+        candidateMissing: cal.candidates.length,
+        onRecurringDates: onRecurring,
+        unexplained: unexplainedList.length,
+        offScheduleRecords: cal.offScheduleRecords,
+        candidatesByYear,
+        topRuns: candidateRuns(unexplainedList, sorted).slice(0, 5),
+        recurring: recurring.slice(0, 5),
+        recent: unexplainedList.slice(-10).reverse(),
+      },
+    };
   });
   const last = dates[dates.length - 1] ?? "";
   return {
@@ -173,6 +217,9 @@ function main() {
       unlabelledStream: games.reduce((a, g) => a + g.checks.unlabelledStream, 0),
       conflictingSameKey: games.reduce((a, g) => a + g.checks.conflictingSameKey, 0),
       longGapRuns: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.longGaps.length, 0), 0),
+      candidateMissing: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.candidateMissing, 0), 0),
+      candidateUnexplained: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.unexplained, 0), 0),
+      scheduledDays: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.scheduledDays, 0), 0),
     },
     games,
   };
@@ -185,13 +232,16 @@ function main() {
       `  ${g.game.padEnd(13)} ${String(g.records).padStart(6)}  ${g.first} → ${g.last}  hard=${hard(g)}` +
         (g.checks.conflictingSameKey ? `  conflicting-same-key=${g.checks.conflictingSameKey}` : "") +
         (g.checks.unlabelledStream ? `  unlabelled=${g.checks.unlabelledStream}` : "") +
+        `  candidate-missing=${g.streams.reduce((a, s) => a + s.calendar.candidateMissing, 0)}` +
         (gaps.length ? `  long gaps: ${gaps.slice(0, 3).join("; ")}${gaps.length > 3 ? ` (+${gaps.length - 3})` : ""}` : ""),
     );
     for (const f of g.failures) console.log(`      ✗ ${f}`);
   }
   console.log(
     `Hard failures: ${report.totals.hardFailures}. Review items: ${report.totals.conflictingSameKey} conflicting same-key records, ` +
-      `${report.totals.longGapRuns} long gaps, ${report.totals.unlabelledStream} unlabelled-stream records.`,
+      `${report.totals.longGapRuns} long gaps, ${report.totals.unlabelledStream} unlabelled-stream records, ` +
+      `${report.totals.candidateMissing} candidate missing draws on ${report.totals.scheduledDays} inferred scheduled days ` +
+      `(${report.totals.candidateUnexplained} not on a recurring holiday date).`,
   );
   if (STRICT && report.totals.hardFailures > 0) process.exit(1);
 }
