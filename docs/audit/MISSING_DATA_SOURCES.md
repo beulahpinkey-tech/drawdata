@@ -1,21 +1,29 @@
-# Missing-data and source register — prioritized (2026-12-15)
+# Missing-data and source register — prioritized (updated 2026-12-23)
 
 Each priority weighs research value, historical depth gained, and how likely a legitimate public source is. "Investigated" means checked in this project. Anything not marked investigated is a lead, not a finding. Do not interpolate or invent draws. A range with no source stays marked unavailable.
 
 | Pri | Dataset | Gap | Status | Lead / next step |
 |---|---|---|---|---|
-| 1 | CA Daily 3 / Daily 4 | Everything before 2026-02 (CA Daily 3 dates to 1989) | The current API serves about 6 months only (investigated) | Look for a full-history download on calottery.com, a California open-data portal, or California State Lottery annual reports. Check redistribution terms. |
-| 1 | MD Pick 3 / Pick 4 | Everything before 2026-02 | The site shows about 7 months (investigated) | Look for an archive or search form on mdlottery.com, a Maryland open-data portal, or a public records request. |
-| 1 | FL Pick 3 / Pick 4 | Everything before 2024-01 | The results API window is 2 years (investigated) | Look for floridalottery.com past-results files (historically offered as text downloads) and Florida's open-data portal. |
-| 1 | WA Pick 3 | Everything before 2025-12 | The past-drawings page covers about 180 days (investigated) | Look for a walottery.com archive download or a Washington open-data portal. |
+| 1 | FL Pick 3 / Pick 4 | Everything before 2024-01 | **Official full history found (2026-12-23):** `files.floridalottery.com/exptkt/p3.pdf` (first draw 1988-04-29) and `p4.pdf` (1991-07-04), updated daily. Midday from 2008-05-19; Fireball from 2021-01-18. The `.htm` versions stopped in Aug 2025. | **Blocked on terms:** floridalottery.com/terms-of-use requires prior written consent to publish or distribute site content, with no exemption for winning numbers. Owner decision: request consent, or get legal advice on public-records status (Fla. Ch. 119). Then cross-check against our 2024+ rows and backfill. |
+| 1 | WA Pick 3 (Daily Game) | Everything before 2025-12 | **Official full history found (2026-12-23):** `walottery.com/WinningNumbers/PastDrawings.aspx?gamename=dailygame&unittype=year&unitcount=YYYY`, years 1984–2026 (first draw 1984-01-18, as Triple Choice). HTML, about 42 requests. | **Blocked on terms:** the site's "Use of Site" terms (inside /Privacy/) say personal, non-commercial use only, and prohibit use of the materials on other websites. Owner decision as for Florida. |
+| 1 | CA Daily 3 / Daily 4 | Everything before 2026-02 | **No official archive found (2026-12-23).** calottery.com returns HTTP 403 to automated clients, so its terms could not be read. data.ca.gov has no lottery dataset. | Not reachable by automation. Next: a person checks the site in a browser, or the owner files a California Public Records Act request for the full draw history. Launch dates are not verified (Daily 4: 2008-05-19 per an uncited Wikipedia entry). |
+| 1 | MD Pick 3 / Pick 4 | Everything before 2026-02 | **No official archive found (2026-12-23).** mdlottery.com returns HTTP 403 to automated clients. opendata.maryland.gov has no lottery dataset. | Next: the owner files a Maryland Public Information Act request to MLGCA. Official milestones (mdgaming.com/?p=37243): Pick 3 first draw 1976-07-29; Pick 4 1983-04-08; midday draws added 1995-05-01; Sunday midday added 2004-05-23; Smartplay digital drawing system from 2022-12-19. |
 | 2 | NC Pick 3 "Double Draw" dates | 94 dates with two Evening results | Unresolved (see DATA_QUALITY_REPORT.md) | Look for NC Education Lottery promotion announcements, to tag the promotional draw as its own stream. |
 | 2 | PA midday 1997–2003 | No Midday records 1997-03-01 → 2003-02-10 | Unverified | Check PA Lottery game history and press releases for when the midday draw ran. |
 | 3 | Illinois Pick 3 / Pick 4 | Not covered | `scripts/fetch-il.ts` exists but is not wired into precompute or CI | Review the fetcher, check source terms, wire it in. |
 | 3 | Ohio, Virginia and other waitlist states | Not covered | Not investigated | Survey official sources for each (`lib/states.ts` lists the waitlist). |
 | 3 | Mega Millions (The Big Game) 1996-09 → 2002-05 | Pre-2002 draws | The data.ny.gov feed starts 2002-05-17 (investigated) | The era table already defines 1996 to 2002. Needs a source for The Big Game's draws. |
 | 4 | Draw times and time zones | Not stored for any game | Schema gap (see ARCHITECTURE_AUDIT.md) | Record each game's scheduled draw time and history from official game rules. |
-| 4 | Historical draw calendars | Needed to count genuinely missing draws | Not compiled | Days of the week and holiday rules per game and era, from game rules and annual reports. |
+| 4 | Historical draw calendars | Needed to confirm missing draws | **Inferred calendar in place (2026-12-23):** each stream's schedule is read from its own record per quarter. 408 candidate missing draws, 191 of them not on recurring holiday dates (`/data`). | Official calendars per game and era, from game rules and annual reports, would turn candidates into confirmed gaps. Leads among the candidates: WI evening Jun–Aug 2019; MA 1978-02-08 → 14 (the week of the Feb 1978 blizzard). |
 
 ## Licensing
 
-None of the 16 sources has been reviewed for redistribution terms in this batch. Winning numbers are generally treated as public facts, but each lottery's site terms should be checked before publishing bulk downloads or a public API.
+Reviewed so far (2026-12-23), from the backfill research:
+
+- **Florida:** written consent required to "publish… distribute" site content.
+- **Washington:** personal, non-commercial use only; use "on any other website… is prohibited".
+- **California and Maryland:** terms unreadable (HTTP 403 to automated clients); not verified.
+
+None of these terms carves out draw results, which are arguably facts and public records. The other 12 sources have not been reviewed. Before any backfill from these archives, bulk download or public API, the owner should get legal advice or written permission from each lottery.
+
+Unofficial aggregators (for example lottery.net, lotteryusa.com) are cross-check candidates only and are never used as a source of published data.

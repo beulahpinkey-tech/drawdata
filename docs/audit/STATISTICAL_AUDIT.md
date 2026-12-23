@@ -214,3 +214,41 @@ Wording reviewed and judged acceptable (R): `/[game]/frequency` hot/cold note, `
 | Gap conventions (current gap mean 9 vs gap chart mean 10) | Open (explain on page) | Both are correct. They need one sentence on the page. |
 
 Test run after remediation: `npm test` gives 99 tests: 97 pass, 0 fail, 2 todo.
+
+---
+
+## Randomness observatory (added 2026-12-23)
+
+Code: `lib/stats/chisq.ts`, `lib/stats/randomness.ts`, `scripts/randomness.ts` → `lib/data/randomness.json` → `/randomness`. It runs on every ingest. Method version `randomness-v1`.
+
+| Test | Applies to | Statistic and null distribution | Validity rule | Notes |
+|---|---|---|---|---|
+| Digit uniformity | Each position of each digit stream | Pearson X², χ²(9) | Expected count ≥ 5 | Ordered digit games, drawn with replacement across positions |
+| Draw-to-draw independence | Each position, consecutive draws of one stream | 10×10 contingency X², χ²(81) | Fitted expected counts ≥ 5 | Pairs more than 3 days apart are skipped (a draw is missing between them) |
+| Within-draw independence | Adjacent positions of one draw | 10×10 contingency X², χ²(81) | Same | |
+| White-ball frequency | Powerball and Mega Millions, per rule era | Pearson X² against n·5/N; **Monte Carlo null**, 2,000 reps, seeded | Expected count ≥ 5 | Drawn without replacement, so the counts are negatively correlated and X² is not χ²(N−1). Its null mean is N−5 |
+| Special-ball frequency | Per rule era | Pearson X², χ²(N−1) | Expected count ≥ 5 | One ball per draw from its own pool |
+
+- **Effect size:** bias-corrected Cohen's w, ŵ = √(max(0, X² − E₀[X²]) / n). The raw √(X²/n) averages about √(df/n) under the null, which is about 0.14 for a 10×10 table at n = 4,000. Reporting the raw value would make noise look like an effect.
+- **Power:** for each test, the smallest w detectable with 80% power at α = 0.05, from the noncentral chi-square (λ = n·w²). For the Monte Carlo test this is an approximation that treats the n·5 balls as independent.
+- **Multiple testing:** Holm (family-wise error) and Benjamini–Hochberg (false discovery rate) across every test that ran. The page shows the p-value histogram against its uniform expectation.
+- **Excluded observations:** every record on a date where one stream has two different results (the NC Pick 3 double draws), and serial pairs that span a gap.
+- **Verification** (`tests/stats.chisq.test.ts`):
+  - The chi-square tail matches the closed form for even df on a grid of df and x, to a relative error of 1e-9.
+  - The six published critical values match to within 1e-8.
+  - The noncentral chi-square with df = 1 matches two-sided z-test power.
+  - Holm and BH match hand-worked values.
+  - Uniformity on fair synthetic data rejects at about the nominal 5% rate (400 seeded trials).
+  - Planted biases and dependencies are detected.
+  - The Monte Carlo test is reproducible from its seed and calibrated on fair draws.
+- **First run (data as of 2026-12-22):** 534 tests, 488 run (46 lacked the sample: CA, MD, WA serial and within-draw tests). 25 had p < 0.05, against 24.4 expected if every null is true. After Holm: 0. After BH: 0. The p-value histogram is roughly flat.
+- **Interpretation limits** (also on the page):
+  - A non-significant result rules out only deviations larger than the test's detectable effect.
+  - A significant result has alternative explanations to rule out first: chance, data errors, and documented changes of machine or procedure.
+  - The tests are recomputed on every refresh, so this is monitoring, not a confirmatory study (optional stopping).
+
+### Inferred draw calendars (data quality)
+
+`lib/quality/calendar.ts` treats a weekday as scheduled in a calendar quarter if the stream drew on at least 50% of those weekdays (with at least 4 of them in the quarter). A scheduled day with no record is a *candidate* missing draw. Month-days that recur in 3 or more years are reported separately as likely no-draw holidays.
+
+First run: 408 candidates on 356,634 inferred scheduled days. 217 of them fall on recurring dates, almost all 25 December; 191 are unexplained. Tests are in `tests/calendar.test.ts`: synthetic daily, Mon/Wed/Sat, mid-year schedule-change and holiday schedules.
