@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "precompute": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts",
-    "ingest": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts",
+    "precompute": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts && tsx scripts/randomness.ts && tsx scripts/provenance.ts",
+    "ingest": "tsx scripts/precompute.ts && tsx scripts/data-quality.ts && tsx scripts/randomness.ts && tsx scripts/provenance.ts",
     "verify": "tsx scripts/verify.ts && tsx scripts/verify-isolation.ts && tsx scripts/verify-links.ts",
     "verify:links": "tsx scripts/verify-links.ts",
     "verify:isolation": "tsx scripts/verify-isolation.ts",

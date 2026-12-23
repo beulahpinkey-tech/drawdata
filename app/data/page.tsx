@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import quality from "@/lib/data/quality.json";
+import provenance from "@/lib/data/provenance.json";
 import { META, GAME_LABELS } from "@/lib/data";
 import type { Game } from "@/lib/types";
 import { sourceFor, limitationFor } from "@/lib/sources";
@@ -40,12 +41,13 @@ export default function DataQualityPage() {
         </p>
       </header>
 
-      <section aria-labelledby="totals" className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section aria-labelledby="totals" className="grid grid-cols-2 md:grid-cols-5 gap-3">
         <h2 id="totals" className="sr-only">Totals</h2>
         <Stat label="Records" value={fmt(q.totals.records)} />
         <Stat label="Datasets" value={String(q.totals.games)} />
         <Stat label="Integrity failures" value={String(q.totals.hardFailures)} tone={q.totals.hardFailures ? "hot" : "cool"} />
         <Stat label="Open review items" value={String(q.totals.conflictingSameKey + q.totals.longGapRuns + q.totals.unlabelledStream)} />
+        <Stat label="Unexplained candidate missing draws" value={fmt(q.totals.candidateUnexplained)} />
       </section>
 
       <section aria-labelledby="per-source">
@@ -134,6 +136,90 @@ export default function DataQualityPage() {
         )}
       </section>
 
+      <section aria-labelledby="calendar">
+        <h2 id="calendar" className="t-h2">Scheduled days with no record</h2>
+        <p className="mt-2 text-small text-fg-secondary max-w-3xl leading-body">
+          Each draw stream&rsquo;s schedule is inferred from its own record, one calendar quarter at a time: a weekday
+          counts as scheduled in a quarter if the stream drew on at least half of those weekdays. A scheduled day with
+          no record is a <em>candidate</em> missing draw. Dates that recur year after year (such as 25 December) are
+          almost always days the lottery does not draw, so they are counted separately. Across all datasets,{" "}
+          {fmt(q.totals.candidateMissing)} of {fmt(q.totals.scheduledDays)} inferred scheduled days have no record;{" "}
+          {fmt(q.totals.candidateUnexplained)} of those fall on non-recurring dates. Nothing is filled in.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-[13px] tabular-nums">
+            <caption className="sr-only">Inferred scheduled days, days with records, and candidate missing draws per stream</caption>
+            <thead className="text-fg-tertiary text-left font-mono text-[11px] uppercase tracking-[0.12em]">
+              <tr className="border-b border-hairline">
+                <th scope="col" className="py-2 pr-3 font-normal">Dataset · stream</th>
+                <th scope="col" className="py-2 px-3 font-normal text-right">Scheduled days</th>
+                <th scope="col" className="py-2 px-3 font-normal text-right">On recurring dates</th>
+                <th scope="col" className="py-2 px-3 font-normal text-right">Unexplained</th>
+                <th scope="col" className="py-2 pl-3 font-normal">Longest unexplained runs (no record in between)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {q.games.flatMap((g) =>
+                g.streams
+                  .filter((s) => s.calendar.candidateMissing > 0)
+                  .map((s) => (
+                    <tr key={`${g.game}${s.stream}`} className="border-b border-hairline/60 align-top">
+                      <th scope="row" className="py-2 pr-3 text-left font-normal">
+                        {GAME_LABELS[g.game as Game]} <span className="text-fg-tertiary">· {s.stream}</span>
+                      </th>
+                      <td className="py-2 px-3 text-right">{fmt(s.calendar.scheduledDays)}</td>
+                      <td className="py-2 px-3 text-right">
+                        {s.calendar.onRecurringDates}
+                        {s.calendar.recurring.length > 0 && (
+                          <div className="text-[11px] text-fg-tertiary font-mono">
+                            {s.calendar.recurring.map((r) => `${r.monthDay} ×${r.count}`).join(", ")}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-2 px-3 text-right">{s.calendar.unexplained}</td>
+                      <td className="py-2 pl-3 font-mono text-[12px] text-fg-secondary">
+                        {s.calendar.topRuns.slice(0, 3).map((r) => (r.days > 1 ? `${r.from} → ${r.to} (${r.days} scheduled days)` : r.from)).join("; ") || "—"}
+                      </td>
+                    </tr>
+                  )),
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="provenance">
+        <h2 id="provenance" className="t-h2">Raw-file provenance</h2>
+        <p className="mt-2 text-small text-fg-secondary max-w-3xl leading-body">
+          Each of the {Object.keys(provenance.files).length} raw source files is checksummed (SHA-256) on every refresh
+          and compared row by row with its previous committed version. Our fetchers only ever add draws, so a draw that
+          is removed or changes its numbers is flagged as a possible correction and must be explained.{" "}
+          {(() => {
+            const flagged = Object.entries(provenance.files).flatMap(([path, f]) =>
+              f.history.filter((h) => h.removed || h.changed).map((h) => ({ path, ...h })),
+            );
+            return flagged.length === 0 ? (
+              <>No removed or changed draws have been recorded since tracking began.</>
+            ) : (
+              <>
+                Recorded corrections:{" "}
+                {flagged.slice(0, 5).map((f) => `${f.path} on ${f.at.slice(0, 10)} (${f.removed} removed, ${f.changed} changed)`).join("; ")}.
+              </>
+            );
+          })()}
+        </p>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-small text-fg-secondary">Checksums and last change per file</summary>
+          <ul className="mt-2 font-mono text-[11px] text-fg-tertiary space-y-0.5">
+            {Object.entries(provenance.files).map(([path, f]) => (
+              <li key={path}>
+                {path} · {fmt(f.rows)} rows · {f.first} → {f.last} · last changed {f.lastChangedAt.slice(0, 10)} · {f.sha256}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
       <section aria-labelledby="method">
         <h2 id="method" className="t-h2">What is checked, and what isn&rsquo;t yet</h2>
         <div className="mt-3 grid md:grid-cols-2 gap-6 text-small text-fg-secondary leading-body">
@@ -146,14 +232,20 @@ export default function DataQualityPage() {
               <li>Repeated white balls in one draw</li>
               <li>Unparseable or future dates</li>
             </ul>
+            <h3 className="mt-4 text-fg-primary">Measured and listed for review</h3>
+            <ul className="mt-2 list-disc pl-5 space-y-1">
+              <li>Scheduled days with no record, against each stream&rsquo;s inferred schedule (above)</li>
+              <li>Dates with two different results for one draw</li>
+              <li>Runs of more than {q.gapReviewDays} days without a record</li>
+            </ul>
           </div>
           <div>
             <h3 className="text-fg-primary">Not yet measured</h3>
             <ul className="mt-2 list-disc pl-5 space-y-1">
               <li>
-                Missing scheduled draws. That needs each game&rsquo;s historical draw calendar (days of week, holidays,
-                schedule changes), which we have not yet compiled. Until then we only list runs of more than{" "}
-                {q.gapReviewDays} days without a record.
+                Official draw calendars. Missing draws are judged against a schedule inferred from the data, so a
+                suspension that covers most of a quarter, or a schedule change part-way through one, can be under- or
+                mis-counted until each game&rsquo;s official calendar is compiled.
               </li>
               <li>Cross-checks against a second independent source.</li>
               <li>Historical corrections issued by lotteries after publication.</li>

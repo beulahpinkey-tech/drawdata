@@ -61,6 +61,7 @@ export function SiteFooter() {
                 { href: "/learn", label: "Learn (Q&A)" },
                 { href: "/about", label: "About & methodology" },
                 { href: "/data", label: "Data quality & freshness" },
+                { href: "/randomness", label: "Randomness observatory" },
                 { href: "/contact", label: "Feedback" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/terms", label: "Terms" },
