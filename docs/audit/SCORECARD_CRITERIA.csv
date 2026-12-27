@@ -1,0 +1,25 @@
+id,area,weight,criterion,evidence_required
+A1,Data integrity,5,Every canonical record validated by two separately written implementations,Python validator and TypeScript quality engine both cover 100% of records and agree
+A2,Data integrity,5,Zero known invalid or exact-duplicate canonical records,Both validators report 0; every known wrong value corrected
+A3,Data integrity,4,Every correction has written evidence and a test that keeps it applied,corrections register plus test
+A4,Data integrity,5,Every scheduled day with no record is classified,No candidate left without a stated reason or an explicit 'unresolved' entry; full marks only if none is unresolved
+A5,Data integrity,6,Records cross-checked against a second source,Share of records cross-checked (weight x share)
+B1,Ingestion,5,A partial or wrong source response cannot delete or alter committed draws,Failure-mode tests on the publication guard; guard runs in CI before commit
+B2,Ingestion,3,Atomic publication of raw files,Temp-file-and-rename write used for every published raw file
+B3,Ingestion,3,Every fetcher has retry with backoff and a request timeout,Static audit of all wired fetchers
+B4,Ingestion,3,Source schema changes are detected and stop publication,Tests with changed or malformed responses
+B5,Ingestion,3,Source disagreements and corrections are tracked publicly,Quarantine and corrections shown on /data
+B6,Ingestion,3,Per-source freshness is public and monitored,/data freshness per source; CI fails when stale
+C1,Mathematics,8,Analytical functions verified against an established library or independent fixtures,Share of analytics functions covered (weight x share); 0 unexplained mismatches
+C2,Mathematics,4,Intervals; effect sizes and multiple-testing correction on inferential pages,Lab; Patterns; Observatory
+C3,Mathematics,4,Observatory tests calibrated and reproducible,Calibration on fair synthetic data; seeds recorded; SciPy agreement
+C4,Mathematics,4,Ordered; unordered; replacement and rule-era distinctions respected,Tests per game type and era
+D1,Formula Lab,8,Seeded demonstrations of random variation; overfitting; selection bias; clustering illusion; gambler's fallacy; false discoveries,Share of the six demonstrated live (weight x share)
+E1,Research,3,Stable public URLs for methodology and findings,Routes in sitemap returning 200
+E2,Research,3,Public data dictionary; source manifest and dataset version,Machine-readable files at stable URLs
+E3,Research,3,Dataset structured data makes only supportable claims,Licence and rights statements match source terms
+E4,Research,3,Sitemap; robots; canonical; crawler access; Search Console and Bing verified,Search Console and Bing need the owner: max 2 of 3 without them
+F1,Publication,5,One complete reproducible volume with code; checksums; uncertainty and limitations,Re-running the code reproduces every number in the text
+G1,Performance,3,Lighthouse mobile performance 95+ on measured routes,Share of measured routes at 95+ (weight x share)
+G2,Performance,3,Lighthouse accessibility 95+ on measured routes,Share of measured routes at 95+ (weight x share)
+H1,Archive,4,CA; MD; WA and FL archives researched with rights and inaccessible periods documented,Register entries for all four
