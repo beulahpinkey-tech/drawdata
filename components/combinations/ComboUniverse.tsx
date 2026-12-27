@@ -18,7 +18,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { COMBO_UNIVERSE, comboLabel } from "@/lib/combos/universe";
 import { tierOf, type ComboIndex, type Tier } from "@/lib/combos/index-build";
 import { TIER_VAR } from "./tiers";

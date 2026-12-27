@@ -13,13 +13,8 @@
  */
 
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 export function AnimatedText({
   text,
@@ -48,7 +43,8 @@ export function AnimatedText({
   let cursor = 0;
 
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((word, wi) => {
         const start = cursor;
         cursor += word.length + 1; // +1 for the following space

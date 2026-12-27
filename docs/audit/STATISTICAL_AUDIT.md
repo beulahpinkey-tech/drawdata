@@ -209,7 +209,7 @@ Wording reviewed and judged acceptable (R): `/[game]/frequency` hot/cold note, `
 | "Out-of-sample" label | **Fixed** | Renamed "split-half check" (Lab) and "split halves" (Patterns). Nothing is fitted, so nothing is out of sample. |
 | "Mirror, then reverse" | **Fixed** | Renamed "Mirror or reverse", which is what the rule does. |
 | Wording: carryover "will match … almost exactly"; number page "ordinary sampling noise"; Lab "Real history will land very close"; Patterns composition branch; Powerball "changed seven times"; box EV "exactly unchanged" | **Fixed** | Reworded to describe, not predict. |
-| F-4 / F-6 parser accepts out-of-era balls and duplicate whites; eras fall back to era 0 | **Mitigated, not fixed** | `scripts/data-quality.ts` now checks every published ball draw against the era in force and for repeated whites. Current data: 0 violations. Parser-level rejection is still open (2 todo tests remain). |
+| F-4 / F-6 parser accepts out-of-era balls and duplicate whites; eras fall back to era 0 | **Fixed 2026-12-27** | The parser now rejects balls outside the rules in force, repeated main balls and dates before the first era, and records the reason. Both todo tests pass as normal tests; every draw file is byte-identical after the change. |
 | "Generate 5" ranks combinations by historical frequency and "time since last hit" | **Fixed — removed 2026-12-15 (owner decision)**, with the saved-picks grading | This is a frequency/dormancy ranking ("hot"/"overdue" in effect), labelled "not predictions". The directive rules out such rankings. Removing or reframing the feature is a product decision. |
 | Gap conventions (current gap mean 9 vs gap chart mean 10) | Open (explain on page) | Both are correct. They need one sentence on the page. |
 
@@ -252,3 +252,10 @@ Code: `lib/stats/chisq.ts`, `lib/stats/randomness.ts`, `scripts/randomness.ts` �
 `lib/quality/calendar.ts` treats a weekday as scheduled in a calendar quarter if the stream drew on at least 50% of those weekdays (with at least 4 of them in the quarter). A scheduled day with no record is a *candidate* missing draw. Month-days that recur in 3 or more years are reported separately as likely no-draw holidays.
 
 First run: 408 candidates on 356,634 inferred scheduled days. 217 of them fall on recurring dates, almost all 25 December; 191 are unexplained. Tests are in `tests/calendar.test.ts`: synthetic daily, Mon/Wed/Sat, mid-year schedule-change and holiday schedules.
+
+### Batch 3 (2026-12-27)
+
+- **Independent check:** `research/validation/crosscheck.py` recomputes the site's statistics with SciPy, statsmodels and NumPy: 83 checks, 3,443 values, 0 mismatches.
+- **Formula Lab:** the verdict now applies a Bonferroni correction for the number of different rules tried on the visit. Two stale notes that called the box baseline an approximation were corrected; it has been exact per transition since batch 1.
+- **Experiments:** `lib/lab/experiments.ts` has seven seeded demonstrations. `tests/lab.experiments.test.ts` checks each against theory over many seeds.
+- **Volume VI:** `research/volume-06`. One 95% interval in its simulations missed the true value (9.92% to 9.99% for a true 10%). A repeat on 400 fresh seeds, fixed beforehand, gave 9.99% to 10.02%. Both are reported.

@@ -146,7 +146,8 @@ function analyse(game: string): GameQuality {
       if (!Array.isArray(w) || w.length !== 5 || typeof s !== "number") { c.invalidShape++; fail(`${d.date}: expected 5 whites + 1 special`); }
       else {
         if (new Set(w).size !== 5) { c.repeatedWhiteBall++; fail(`${d.date}: repeated white ball ${w.join(" ")}`); }
-        if (w.some((x) => !Number.isInteger(x) || x < 1 || x > era.whitePool) || !Number.isInteger(s) || s < 1 || s > era.redPool) {
+        if (!era) { c.outOfRange++; fail(`${d.date}: before the first rule era`); }
+        else if (w.some((x) => !Number.isInteger(x) || x < 1 || x > era.whitePool) || !Number.isInteger(s) || s < 1 || s > era.redPool) {
           c.outOfRange++; fail(`${d.date}: ${w.join(" ")} + ${s} outside era ${era.label}`);
         }
       }

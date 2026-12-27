@@ -19,12 +19,8 @@
  */
 
 import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 const SPRING = { stiffness: 320, damping: 22, mass: 0.9 };
 const HOVER_TILT = 3.5; // degrees while the cursor glides over the chart

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useId } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 
 /**

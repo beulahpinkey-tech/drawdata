@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import { useMemo, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import * as THREE from "three";
 
 function OrbitCamera({ radius = 5, speed = 0.05 }: { radius?: number; speed?: number }) {

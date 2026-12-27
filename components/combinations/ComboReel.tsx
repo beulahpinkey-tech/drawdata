@@ -19,7 +19,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { COMBO_UNIVERSE, comboLabel } from "@/lib/combos/universe";
 import type { ComboIndex } from "@/lib/combos/index-build";
 import { comboAnnouncement, tierColor } from "./tiers";

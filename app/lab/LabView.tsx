@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   backtestRule,
@@ -87,6 +87,8 @@ export function LabView() {
 
   const [result, setResult] = useState<BacktestResult | null>(null);
   const [running, startRun] = useTransition();
+  // Every different rule-and-game pair tested on this visit, for the multiple-testing correction.
+  const tried = useRef(new Set<string>());
 
   const rule: Rule = useMemo(() => ({ game, steps, target: "straight" }), [game, steps]);
 
@@ -100,6 +102,7 @@ export function LabView() {
     if (!draws) return;
     startRun(() => {
       const r = backtestRule(draws, rule);
+      tried.current.add(JSON.stringify([game, steps]));
       setResult(r);
     });
   };
@@ -243,7 +246,7 @@ export function LabView() {
         </div>
       )}
 
-      {result && <ResultPanel result={result} positions={positions} rule={rule} />}
+      {result && <ResultPanel result={result} positions={positions} rule={rule} rulesTried={Math.max(1, tried.current.size)} />}
 
       {!result && !loading && (
         <div className="panel-inner p-4 text-[12px] text-dim text-center">
@@ -302,7 +305,7 @@ function HowToUse({ positions }: { positions: number }) {
             <>
               We score <span className="text-text">straight</span> (exact position match) and{" "}
               <span className="text-text">box</span> (any-order match). The chance baseline is shown
-              beside the observed rate. Chance = mean candidate-set size ÷ {space.toLocaleString()} outcomes.
+              beside the observed rate. Chance = average number of different outcomes the rule covers ÷ {space.toLocaleString()}.
             </>
           }
         />
@@ -351,6 +354,7 @@ function StepEditor({
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-[11px] uppercase tracking-[0.16em] text-dim font-mono">variant {index + 1}</span>
           <select
+            aria-label={`Variant ${index + 1} operation`}
             value={step.op}
             onChange={(e) => {
               const op = e.target.value as OpKind;
@@ -373,6 +377,7 @@ function StepEditor({
               <span className="text-[12px] text-dim font-mono">k =</span>
               <input
                 type="number"
+                aria-label={`Variant ${index + 1} shift amount`}
                 value={step.k ?? 0}
                 onChange={(e) => onChange({ ...step, k: parseInt(e.target.value, 10) || 0 })}
                 className="w-14 h-8 text-center font-mono text-[13px] rounded-md border border-edge bg-panel2 focus:outline-none focus:border-accent"
@@ -453,10 +458,12 @@ function ResultPanel({
   result,
   positions,
   rule,
+  rulesTried,
 }: {
   result: BacktestResult;
   positions: number;
   rule: Rule;
+  rulesTried: number;
 }) {
   const space = Math.pow(10, positions);
   const delta = (result.straightRate - result.straightChance) * 100;
@@ -465,7 +472,8 @@ function ResultPanel({
   // fixed "±0.5 points is noise" band (see lib/stats/binomial.ts for why).
   const straightCmp = compareRate(result.straightHits, result.transitions, result.straightChance);
   const boxCmp = compareRate(result.boxHits, result.transitions, Math.min(1, result.boxChance));
-  const significant = straightCmp.pValue < 0.05;
+  const adjustedP = Math.min(1, straightCmp.pValue * rulesTried); // Bonferroni
+  const significant = adjustedP < 0.05;
   return (
     <>
       <div className="panel p-6">
@@ -491,7 +499,7 @@ function ResultPanel({
             label="Box hit rate (any-order match)"
             observed={result.boxRate}
             expected={result.boxChance}
-            formula={`mean(|candidates|) × box-mult / ${space.toLocaleString()}`}
+            formula={`mean(outcomes that reorder a candidate) / ${space.toLocaleString()}`}
           />
         </div>
 
@@ -499,7 +507,7 @@ function ResultPanel({
           <Metric label="mean candidate set size" value={result.meanCandidates.toFixed(2)} hint="avg number of outcomes your rule emits per transition" />
           <Metric label="outcome space" value={space.toLocaleString()} hint={`10^${positions} — all possible draws`} />
           <Metric label="straight delta vs chance" value={`${delta > 0 ? "+" : ""}${delta.toFixed(3)} pts`} tone="neutral" hint={`observed − chance · z = ${straightCmp.z.toFixed(2)}`} />
-          <Metric label="box delta vs chance" value={`${deltaBox > 0 ? "+" : ""}${deltaBox.toFixed(3)} pts`} tone="neutral" hint={`observed − chance · z = ${boxCmp.z.toFixed(2)} (approx. baseline)`} />
+          <Metric label="box delta vs chance" value={`${deltaBox > 0 ? "+" : ""}${deltaBox.toFixed(3)} pts`} tone="neutral" hint={`observed − chance · z = ${boxCmp.z.toFixed(2)}`} />
         </div>
 
         <div className="mt-6 panel-inner p-4">
@@ -512,7 +520,8 @@ function ResultPanel({
             )}
             <span className="text-dim">
               {" "}— straight {pct(straightCmp.observed)} observed (95% CI {pct(straightCmp.ci95.lo)}–{pct(straightCmp.ci95.hi)})
-              vs {pct(straightCmp.expected)} expected; exact binomial p = {fmtP(straightCmp.pValue)}.
+              vs {pct(straightCmp.expected)} expected; exact binomial p = {fmtP(straightCmp.pValue)}
+              {rulesTried > 1 && <>, or {fmtP(adjustedP)} after correcting for the {rulesTried} rules you&rsquo;ve tried on this visit</>}.
             </span>
           </div>
           <ul className="mt-3 space-y-1.5 text-[12px] text-dim list-disc pl-5 max-w-3xl">
@@ -523,12 +532,12 @@ function ResultPanel({
             </li>
             <li>
               {significant
-                ? "Crossing p < 0.05 is not proof of an edge. Roughly 1 in 20 rules with no effect will cross it by luck, and more often if you tried several rules or games before this one. Check whether both halves of history below agree."
+                ? "Crossing p < 0.05 is not proof of an edge. Roughly 1 in 20 rules with no effect will cross it by luck. The count of rules you've tried restarts when you reload the page. Check whether both halves of history below agree."
                 : "Not crossing p < 0.05 is not proof the draws are perfectly random — only that this test, on this sample, found no detectable difference."}
             </li>
             <li>
               Model: each transition is treated as an independent trial with the rule&rsquo;s mean chance of a hit
-              (mean candidate-set size ÷ outcome space). The box baseline is an approximation.
+              (the share of all possible draws that would count as a hit).
             </li>
             <li>
               This is a retrospective result on past draws. It is <strong className="text-text">not</strong> a

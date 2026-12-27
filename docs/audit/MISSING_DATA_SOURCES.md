@@ -1,4 +1,4 @@
-# Missing-data and source register — prioritized (updated 2026-12-23)
+# Missing-data and source register — prioritized (updated 2026-12-27)
 
 Each priority weighs research value, historical depth gained, and how likely a legitimate public source is. "Investigated" means checked in this project. Anything not marked investigated is a lead, not a finding. Do not interpolate or invent draws. A range with no source stays marked unavailable.
 
@@ -9,12 +9,14 @@ Each priority weighs research value, historical depth gained, and how likely a l
 | 1 | CA Daily 3 / Daily 4 | Everything before 2026-02 | **No official archive found (2026-12-23).** calottery.com returns HTTP 403 to automated clients, so its terms could not be read. data.ca.gov has no lottery dataset. | Not reachable by automation. Next: a person checks the site in a browser, or the owner files a California Public Records Act request for the full draw history. Launch dates are not verified (Daily 4: 2008-05-19 per an uncited Wikipedia entry). |
 | 1 | MD Pick 3 / Pick 4 | Everything before 2026-02 | **No official archive found (2026-12-23).** mdlottery.com returns HTTP 403 to automated clients. opendata.maryland.gov has no lottery dataset. | Next: the owner files a Maryland Public Information Act request to MLGCA. Official milestones (mdgaming.com/?p=37243): Pick 3 first draw 1976-07-29; Pick 4 1983-04-08; midday draws added 1995-05-01; Sunday midday added 2004-05-23; Smartplay digital drawing system from 2022-12-19. |
 | 2 | NC Pick 3 "Double Draw" dates | 94 dates with two Evening results | Unresolved (see DATA_QUALITY_REPORT.md) | Look for NC Education Lottery promotion announcements, to tag the promotional draw as its own stream. |
-| 2 | PA midday 1997–2003 | No Midday records 1997-03-01 → 2003-02-10 | Unverified | Check PA Lottery game history and press releases for when the midday draw ran. |
+| – | PA midday 1997–2003 | No Midday records 1997-03-01 → 2003-02-10 | **Settled 2026-12-27:** the lottery's own API lists none either. It does not say whether draws were held. | Registered in `data/gap-register.json`. |
+| 2 | WI 19 June dates (2009, 2010, 2013) | Two results per date in the official export | Unresolved. lottery.net lists the same two. The first is kept; the second is not published. | Ask the Wisconsin Lottery which was the regular draw. |
+| 3 | MA Numbers Game evening 2010-10-21 | Draw 12766 has no result in the official archive | **Confirmed missing 2026-12-27** (12765 and 12767 are listed) | Ask the Massachusetts Lottery for the result. |
 | 3 | Illinois Pick 3 / Pick 4 | Not covered | `scripts/fetch-il.ts` exists but is not wired into precompute or CI | Review the fetcher, check source terms, wire it in. |
 | 3 | Ohio, Virginia and other waitlist states | Not covered | Not investigated | Survey official sources for each (`lib/states.ts` lists the waitlist). |
 | 3 | Mega Millions (The Big Game) 1996-09 → 2002-05 | Pre-2002 draws | The data.ny.gov feed starts 2002-05-17 (investigated) | The era table already defines 1996 to 2002. Needs a source for The Big Game's draws. |
-| 4 | Draw times and time zones | Not stored for any game | Schema gap (see ARCHITECTURE_AUDIT.md) | Record each game's scheduled draw time and history from official game rules. |
-| 4 | Historical draw calendars | Needed to confirm missing draws | **Inferred calendar in place (2026-12-23):** each stream's schedule is read from its own record per quarter. 408 candidate missing draws, 191 of them not on recurring holiday dates (`/data`). | Official calendars per game and era, from game rules and annual reports, would turn candidates into confirmed gaps. Leads among the candidates: WI evening Jun–Aug 2019; MA 1978-02-08 → 14 (the week of the Feb 1978 blizzard). |
+| 4 | Draw times | Not stored for any game | Dates are local to the lottery, as published. The site checks freshness against US Eastern time, which is never earlier than any covered state's date. | Record each game's scheduled draw time and history from official game rules. |
+| 4 | Historical draw calendars | Needed to confirm missing draws | **Inferred calendar in place (2026-12-23):** each stream's schedule is read from its own record per quarter. 368 candidates remain. 220 fall on recurring holidays. The other 148 were each checked at the source on 2026-12-27: 27 no draw due, 120 not in the lottery's archive either, 1 confirmed missing, 0 unexplained (`data/gap-register.json`). | Holiday dates are classed by recurrence, not by a published calendar. The WI summer-2019 gap was a parsing fault (zeros left blank in the export); 43 draws were recovered. |
 
 ## Licensing
 

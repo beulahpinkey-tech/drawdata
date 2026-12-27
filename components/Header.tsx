@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { GameSwitcher } from "./GameSwitcher";
 import { readActiveGame, writeActiveGame, type ActiveGame } from "@/lib/clientState";
 import { ALL_GAMES, isPickSlug } from "@/lib/types";

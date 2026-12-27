@@ -1,7 +1,7 @@
 {
  "name": "DrawData historical draw archive",
- "version": "2026-12-26-6826f6da",
- "checked": "2026-12-26",
+ "version": "2026-12-26-8c9e1e3e",
+ "checked": "2026-12-27",
  "records": 356825,
  "rights": "Each lottery publishes its results under its own terms. DrawData grants no licence to the underlying results. See https://draw-data.com/research#rights",
  "checksum": "SHA-256 of the normalized dataset file the site serves from",
@@ -597,15 +597,15 @@
    "streams": [
     {
      "stream": "midday",
-     "records": 313,
-     "first": "2026-02-16",
-     "last": "2026-12-25"
-    },
-    {
-     "stream": "evening",
      "records": 314,
      "first": "2026-02-16",
      "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 313,
+     "first": "2026-02-16",
+     "last": "2026-12-25"
     }
    ],
    "source": {
@@ -614,7 +614,7 @@
     "method": "Public results API",
     "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
    },
-   "sha256": "668a872254ad287f61772aece5b30333d4e3db44ad7cadb21447a887bfa9b2f6"
+   "sha256": "de65c04b05c3c986f8e17dc5f6cb45fa81f640a31d3325ef78d5368eda835b14"
   },
   {
    "id": "ca-pick4",

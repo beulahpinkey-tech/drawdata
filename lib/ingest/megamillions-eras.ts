@@ -57,9 +57,10 @@ export const MEGAMILLIONS_ERAS: PowerballEra[] = [
 
 export const CURRENT_MM_ERA = MEGAMILLIONS_ERAS[MEGAMILLIONS_ERAS.length - 1];
 
-export function mmEraFor(dateIso: string): PowerballEra {
+/** The rules in force on a date, or null before the first era on record. */
+export function mmEraFor(dateIso: string): PowerballEra | null {
   for (const e of MEGAMILLIONS_ERAS) {
     if (dateIso >= e.start && (e.end === null || dateIso < e.end)) return e;
   }
-  return MEGAMILLIONS_ERAS[0];
+  return null;
 }

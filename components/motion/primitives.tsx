@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import type { Transition, Variants } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";

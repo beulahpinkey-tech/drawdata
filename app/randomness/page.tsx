@@ -229,7 +229,7 @@ export default function RandomnessPage() {
                     </thead>
                     <tbody>
                       {tests.map((t) => (
-                        <tr key={t.id} className="border-b border-hairline/50">
+                        <tr key={t.id} className="border-b border-hairline">
                           <td>{t.stream}</td>
                           <td>{`${FAMILY_LABEL[t.family]} · ${t.scope}`}</td>
                           <td className="font-mono text-[11px] whitespace-nowrap">{`${t.from} → ${t.to}`}</td>

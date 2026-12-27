@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { comboDigits, comboFromDigits, comboLabel, parseCombo } from "@/lib/combos/universe";
 
 const DIGIT_H = 46;

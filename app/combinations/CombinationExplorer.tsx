@@ -17,7 +17,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { HonestyNote } from "@/components/HonestyNote";
 import { track } from "@/lib/analytics";
 import { COMBO_UNIVERSE, comboLabel, parseCombo } from "@/lib/combos/universe";

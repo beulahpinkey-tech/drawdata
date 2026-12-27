@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Multiple Testing and False Discoveries in Lottery Draw Histories"
+type: software
+version: 1.0.0
+date-released: 2026-12-27
+authors:
+  - name: DrawData
+    website: https://draw-data.com
+url: https://draw-data.com/research
+keywords: [multiple testing, false discovery rate, lottery, reproducibility]

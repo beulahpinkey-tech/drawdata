@@ -65,9 +65,10 @@ export const POWERBALL_ERAS: PowerballEra[] = [
 
 export const CURRENT_PB_ERA = POWERBALL_ERAS[POWERBALL_ERAS.length - 1];
 
-export function eraFor(dateIso: string): PowerballEra {
+/** The rules in force on a date, or null before the first era on record. */
+export function eraFor(dateIso: string): PowerballEra | null {
   for (const e of POWERBALL_ERAS) {
     if (dateIso >= e.start && (e.end === null || dateIso < e.end)) return e;
   }
-  return POWERBALL_ERAS[0];
+  return null;
 }

@@ -19,7 +19,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { track } from "@/lib/analytics";
 
 type Mode = "pick3" | "pick4" | "powerball" | "megamillions";

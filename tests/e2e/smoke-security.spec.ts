@@ -8,7 +8,7 @@ const ROUTES = [
   "/md-pick4/coverage", "/tx-pick4/check", "/pa-pick3/pairs", "/nj-pick4/lookup",
   "/mi-pick3/carryover", "/ga-pick3/streams", "/wa-pick3/streams", "/ma-pick4/results",
   "/ny-pick3/results/1980", "/nc-pick4/results/2018/07", "/wi-pick3/number/7",
-  "/powerball/number/special-26", "/lab?game=ny-pick4", "/data", "/randomness",
+  "/powerball/number/special-26", "/lab?game=ny-pick4", "/data", "/randomness", "/lab/experiments", "/research",
 ];
 
 for (const path of ROUTES) {
@@ -66,3 +66,17 @@ test("no source, config or build artefacts are exposed", async ({ request }) => 
     expect((await request.get(p)).status(), p).toBe(404);
   }
 });
+
+// Regression: framer-motion's hook broke hydration for these visitors on every page.
+for (const path of ["/", "/lab/experiments", "/data", "/powerball"]) {
+  test(`reduced motion renders without script errors: ${path}`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce", baseURL });
+    const page = await ctx.newPage();
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(path, { waitUntil: "load" });
+    await page.waitForTimeout(1500);
+    await ctx.close();
+    expect(errors).toEqual([]);
+  });
+}

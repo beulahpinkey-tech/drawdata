@@ -36,7 +36,7 @@
  */
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import powerballAgg from "@/lib/data/powerball.agg.json";
 
 type Point = { x: number; y: number; ball: number; count: number };

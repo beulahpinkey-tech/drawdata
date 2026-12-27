@@ -50,6 +50,7 @@ export function SiteFooter() {
               heading="Tools"
               links={[
                 { href: "/lab", label: "Formula Lab" },
+                { href: "/lab/experiments", label: "Probability experiments" },
                 { href: "/powerball/frequency", label: "Frequency" },
                 { href: "/powerball/gaps", label: "Gaps" },
                 { href: "/powerball/coverage", label: "Coverage" },
@@ -62,6 +63,7 @@ export function SiteFooter() {
                 { href: "/about", label: "About & methodology" },
                 { href: "/data", label: "Data quality & freshness" },
                 { href: "/randomness", label: "Randomness observatory" },
+                { href: "/research", label: "Research & methods" },
                 { href: "/contact", label: "Feedback" },
                 { href: "/privacy", label: "Privacy" },
                 { href: "/terms", label: "Terms" },
@@ -86,7 +88,7 @@ export function SiteFooter() {
         <div className="relative overflow-hidden">
           <div
             aria-hidden
-            className="font-display select-none leading-none text-center pointer-events-none"
+            className="font-display select-none leading-none text-center pointer-events-none before:content-['DrawData']"
             style={{
               fontSize: "clamp(4rem, 14vw, 12rem)",
               fontWeight: 600,
@@ -97,9 +99,7 @@ export function SiteFooter() {
               lineHeight: 0.85,
               padding: "0.4em 0 0.2em",
             }}
-          >
-            DrawData
-          </div>
+          />
         </div>
 
         {/* ── 4. Legal line ── */}

@@ -21,3 +21,15 @@ Add one entry per execution batch. Use measured results only.
 - **Performance:** first Lighthouse baseline, in PERFORMANCE_BASELINE.md. Mobile performance is 35–46 on every page measured; the main cause is the site-wide 3D background. Accessibility fixes: text contrast token and the game-switcher name.
 - **Tests:** see the batch report.
 - **Next:** owner decisions (FL/WA terms, 3D background on phones, Search Console exports, HSTS, Bing verification); official per-game calendars; runs test and longer lags; seeded synthetic demonstrations (multiple comparisons, optional stopping).
+
+## 2026-12-27 — Batch 3 (data integrity, ingestion guard, experiments, Volume VI)
+
+- **Records:** 356,782 → 356,825 (+43 Wisconsin draws recovered from the official export). All 356,825 pass two separately written validators; 0 hard failures; 0 exact duplicates.
+- **Corrections:** 70, each with evidence in `data/corrections.json`: 43 WI recovered, 25 PA replaced (the file held the promotional Double Draw), 2 Mega Millions replaced (2011-09-23, 2022-05-10).
+- **Known open data issues:** 94 NC Pick 3 dates with two unexplained evening results; 19 WI June dates with an unpublished second result; 1 confirmed missing MA draw; one CA Pick 3 row (2026-12-26) that the old fetcher mislabelled Evening, which clears at the next successful CA fetch.
+- **Second-source checks:** PA full history, Powerball since 2010, Mega Millions since December 2003, and WI Pick 3 / Pick 4 for selected years. NY Pick 3 / Pick 4 were checked against the source's own digit sums, which is not a second source.
+- **Ingestion:** publication guard, atomic writes, timeouts and retries in every wired fetcher. California draws are labelled by draw number.
+- **Mathematics:** 83 checks over 3,443 values against SciPy, statsmodels and NumPy: 0 mismatches.
+- **Experiments:** seven seeded demonstrations at `/lab/experiments`.
+- **Publication:** `research/volume-06`. Not uploaded, no DOI.
+- **Fixed on the way:** a hydration error on every page for visitors who ask for reduced motion (already live before this batch); unsupported CC0 / public-domain claims.

@@ -207,6 +207,10 @@ export function parseMegaMillions(raw: string): {
     }
     const sortedWhites = (whites as number[]).slice().sort((a, b) => a - b);
     const era = mmEraFor(iso);
+    if (!era || new Set(whites).size !== 5 || (whites as number[]).some((w) => w > era.whitePool) || special > era.redPool) {
+      bump(skippedReasons, era ? "outside-rules" : "before-first-era");
+      continue;
+    }
     draws.push({
       game: "megamillions",
       date: iso,
@@ -263,6 +267,10 @@ export function parsePowerball(raw: string): {
     }
     const sortedWhites = (whites as number[]).slice().sort((a, b) => a - b);
     const era = eraFor(iso);
+    if (!era || new Set(whites).size !== 5 || (whites as number[]).some((w) => w > era.whitePool) || special > era.redPool) {
+      bump(skippedReasons, era ? "outside-rules" : "before-first-era");
+      continue;
+    }
     draws.push({
       game: "powerball",
       date: iso,

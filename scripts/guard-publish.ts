@@ -30,10 +30,9 @@ const baseRef = args.includes("--base") ? args[args.indexOf("--base") + 1] : "HE
 const git = (...a: string[]) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 
 export function kindOf(file: string): FileKind {
-  const pools = (e: { start: string; whitePool: number; redPool: number }, iso: string) =>
-    iso < e.start ? null : { white: e.whitePool, special: e.redPool };
-  if (file.endsWith("powerball.csv")) return { type: "balls", pad: false, poolsFor: (iso) => pools(eraFor(iso), iso) };
-  if (file.endsWith("megamillions.csv")) return { type: "balls", pad: true, poolsFor: (iso) => pools(mmEraFor(iso), iso) };
+  const pools = (e: { whitePool: number; redPool: number } | null) => e && { white: e.whitePool, special: e.redPool };
+  if (file.endsWith("powerball.csv")) return { type: "balls", pad: false, poolsFor: (iso) => pools(eraFor(iso)) };
+  if (file.endsWith("megamillions.csv")) return { type: "balls", pad: true, poolsFor: (iso) => pools(mmEraFor(iso)) };
   return { type: "digits", positions: file.endsWith("pick4.csv") ? 4 : 3 };
 }
 

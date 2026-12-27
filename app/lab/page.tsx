@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { HonestyNote } from "@/components/HonestyNote";
 import { LabView } from "./LabView";
@@ -61,6 +62,10 @@ export default function LabPage() {
             Both straight and box matches are scored, each with a 95% confidence
             interval and an exact binomial test, and a split-half check shows whether
             an apparent difference holds up across both halves of history.
+          </p>
+          <p className="mt-3 text-fg-secondary max-w-prose leading-body">
+            New to this? <Link href="/lab/experiments" className="underline">Seven short experiments</Link> on
+            simulated fair draws show how chance alone produces convincing patterns.
           </p>
         </div>
       </div>

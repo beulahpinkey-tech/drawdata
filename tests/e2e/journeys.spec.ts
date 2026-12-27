@@ -42,6 +42,14 @@ test("formula lab backtests a later-added state", async ({ page }) => {
   const res = page.getByText(/[\d,]+\s+transitions/i).first();
   await expect(res).toBeVisible({ timeout: 45_000 });
   expect(int((await res.innerText()).match(/([\d,]+)\s+transitions/i)![1])).toBeGreaterThan(1000);
+
+  // A second, different rule is judged with a correction for both; the same rule again isn't counted twice.
+  await expect(page.getByText(/after correcting for/i)).toHaveCount(0);
+  await page.getByLabel("Variant 1 shift amount").fill("3");
+  await run.click();
+  await expect(page.getByText(/after correcting for the 2 rules/i)).toBeVisible({ timeout: 45_000 });
+  await run.click();
+  await expect(page.getByText(/after correcting for the 2 rules/i)).toBeVisible();
 });
 
 /* ── Explore / Patterns offer every digit game ─────────────────────────── */

@@ -1,4 +1,22 @@
-# DrawData — project status (2026-12-15)
+# DrawData — project status
+
+## 2026-12-27
+
+- **Branch:** `observatory/batch-1`. Batches 2 and 3 are committed there and **not deployed**.
+- **Records:** 356,825 in 27 datasets, 0 known invalid, 0 duplicates.
+- **Scorecard** (`SCORECARD.csv`, graded by the same agent that did the work against criteria frozen beforehand): local 89.95, validated 88.45, production 20.75, out of 100. **The 90% target is not met.** The largest gaps are mobile performance (3 points) and second-source coverage (5 points).
+
+**Needs the owner**
+
+1. Approve the deploy.
+2. 3D background and hero video on phones: the main cause of low mobile scores.
+3. Florida and Washington: written permission before importing their full histories. California and Maryland: public-records requests.
+4. Search Console exports and Validate fix, Bing Webmaster Tools verification, Cloudflare HSTS.
+5. Volume VI: choose a licence and creator name before any deposit.
+
+---
+
+# Status of 2026-12-15
 
 **Positioning, unchanged:** "Decades of draws. No predictions." A historical data and randomness observatory. No recommendations, no betting functionality.
 

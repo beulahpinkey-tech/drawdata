@@ -130,19 +130,20 @@ test("eras: tables are contiguous and boundaries are half-open [start, end)", ()
     for (let i = 1; i < table.length; i++) assert.equal(table[i - 1].end, table[i].start);
     assert.equal(table[table.length - 1].end, null);
   }
-  assert.equal(eraFor("2015-10-06").whitePool, 59);
-  assert.equal(eraFor("2015-10-07").whitePool, 69);
-  assert.equal(eraFor("2012-01-14").redPool, 39);
-  assert.equal(eraFor("2012-01-15").redPool, 35);
-  assert.equal(mmEraFor("2025-04-07").redPool, 25);
-  assert.equal(mmEraFor("2025-04-08").redPool, 24);
-  assert.equal(mmEraFor("2017-10-30").whitePool, 75);
-  assert.equal(mmEraFor("2017-10-31").whitePool, 70);
+  assert.equal(eraFor("2015-10-06")!.whitePool, 59);
+  assert.equal(eraFor("2015-10-07")!.whitePool, 69);
+  assert.equal(eraFor("2012-01-14")!.redPool, 39);
+  assert.equal(eraFor("2012-01-15")!.redPool, 35);
+  assert.equal(mmEraFor("2025-04-07")!.redPool, 25);
+  assert.equal(mmEraFor("2025-04-08")!.redPool, 24);
+  assert.equal(mmEraFor("2017-10-30")!.whitePool, 75);
+  assert.equal(mmEraFor("2017-10-31")!.whitePool, 70);
 });
 
-test("eras: a date before the first era is NOT silently assigned to era 0", { todo: "BUG (low): eraFor/mmEraFor fall back to the first era for out-of-range dates instead of signalling an error" }, () => {
+test("eras: a date before the first era is NOT silently assigned to era 0", () => {
   // 1990 predates Powerball; returning the 1992 5/45 era hides a data error.
-  assert.notEqual(eraFor("1990-01-01").id, POWERBALL_ERAS[0].id);
+  assert.equal(eraFor("1990-01-01"), null);
+  assert.equal(mmEraFor("1990-01-01"), null);
 });
 
 test("combo universe: index ⇄ digits ⇄ label is a bijection over all 10,000", () => {
@@ -504,7 +505,6 @@ test("parsers: pick rows sorted midday before evening on the same day", () => {
 
 test(
   "parsers: a white ball outside the era's pool (or a duplicate white) is rejected",
-  { todo: "BUG (low, data validation): parsers.ts only checks 1..99; out-of-era values are later dropped silently by whiteFrequency" },
   () => {
     const csv = "07-10-2015,70,5,1,40,22,26\n07-10-2016,5,5,1,40,22,26\n";
     const { draws } = parsePowerball(csv);

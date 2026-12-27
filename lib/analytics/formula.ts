@@ -9,8 +9,8 @@ import type { Draw, Game } from "../types";
  * both "straight" (exact positions) and "box" (any-order match).
  *
  * We always report the chance baseline beside the hit rate. For a fair rule:
- *   E[straight hit] = E[|candidate set|] / 10^positions   (digit games)
- * Box baseline is reported using the empirical box-equivalent.
+ *   E[straight hit] = E[# distinct candidates] / 10^positions   (digit games)
+ *   E[box hit]      = E[# outcomes that reorder a candidate] / 10^positions
  */
 
 export type OpKind =
@@ -170,7 +170,7 @@ export type BacktestResult = {
   boxRate: number; // empirical
   meanCandidates: number;
   straightChance: number; // expected straight rate if independent
-  boxChance: number; // expected box rate using observed candidate sizes (approx)
+  boxChance: number; // expected box rate if independent
   byYear: { year: number; transitions: number; straight: number; box: number }[];
   splitTest?: {
     firstHalf: { straightRate: number; boxRate: number; transitions: number };
@@ -255,10 +255,7 @@ export function backtestRule(
   const meanCandidates = sumCandidates / scored;
   const straightChance = sumStraightChance / scored;
 
-  // For box chance, use that any specific digit-multiset (e.g., {1,2,3} for pick3) has
-  // P! / (counts!) ordered representatives. A reasonable comparable: estimate the
-  // average box-equivalent size of a single candidate (≈ P! for all-distinct), then
-  // divide by outcomeSpace. We use empirical mean of #permutations per candidate.
+  // Share of all outcomes that are a reordering of some candidate, averaged over transitions.
   const boxChance = sumBoxChance / scored;
 
   const byYear = Array.from(byYearMap.entries())

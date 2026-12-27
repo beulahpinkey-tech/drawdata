@@ -19,13 +19,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 export type GameCard = {
   id: string;
@@ -112,11 +107,11 @@ function GroupPanel({ group }: { group: GameGroup }) {
       <div className="flex items-baseline justify-between mb-5">
         <div>
           <div className="t-data-label">{group.title}</div>
-          <h3 className="t-h3 mt-1 text-fg-primary">
+          <h2 className="t-h3 mt-1 text-fg-primary">
             {group.games.length === 2
               ? `${group.games[0].label.split(" ").slice(-2).join(" ")} · ${group.games[1].label.split(" ").slice(-2).join(" ")}`
               : group.title}
-          </h3>
+          </h2>
         </div>
         <div className="t-caption text-fg-tertiary hidden sm:block">
           {group.games

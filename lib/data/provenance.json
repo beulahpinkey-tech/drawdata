@@ -2,13 +2,24 @@
  "schema": 1,
  "files": {
   "data/ca/pick3.csv": {
-   "sha256": "76cb54af14c7596d1c8fe339bd51f4848dcbfffc391171caac7af1751811f4e7",
-   "bytes": 15425,
+   "sha256": "64709128a785a29c42027159dfcbe24be2b8e5242cc89ee776a3ba238152942a",
+   "bytes": 15424,
    "rows": 627,
    "first": "2026-02-16",
    "last": "2026-12-26",
-   "lastChangedAt": "2026-12-23T04:17:57.105Z",
+   "lastChangedAt": "2026-12-27T05:04:25.092Z",
    "history": [
+    {
+     "at": "2026-12-27T05:04:25.092Z",
+     "sha256": "64709128a785a29c",
+     "rows": 627,
+     "added": 1,
+     "removed": 1,
+     "changed": 0,
+     "examples": [
+      "removed 2026-12-26|Evening: 2 4 2"
+     ]
+    },
     {
      "at": "2026-12-23T04:17:57.105Z",
      "sha256": "abe66f62c0205e90",

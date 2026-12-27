@@ -96,7 +96,7 @@ export default function DataQualityPage() {
                 const m = (META as any)[g.game];
                 const src = sourceFor(g.game);
                 return (
-                  <tr key={g.game} className="border-b border-hairline/60 align-top">
+                  <tr key={g.game} className="border-b border-hairline align-top">
                     <th scope="row" className="py-2 pr-3 text-left font-normal">
                       <Link href={`/${g.game}`} className="text-fg-primary hover:underline">{GAME_LABELS[g.game as Game]}</Link>
                       {m?.stale && <span className="ml-2 text-hot font-mono text-[11px]">STALE</span>}
@@ -189,7 +189,7 @@ export default function DataQualityPage() {
                 g.streams
                   .filter((s) => s.calendar.candidateMissing > 0)
                   .map((s) => (
-                    <tr key={`${g.game}${s.stream}`} className="border-b border-hairline/60 align-top">
+                    <tr key={`${g.game}${s.stream}`} className="border-b border-hairline align-top">
                       <th scope="row" className="py-2 pr-3 text-left font-normal">
                         {GAME_LABELS[g.game as Game]} <span className="text-fg-tertiary">· {s.stream}</span>
                       </th>

@@ -1,0 +1,11 @@
+{
+  "title": "Multiple Testing and False Discoveries in Lottery Draw Histories (DrawData Research Series, Volume VI)",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "Observed and simulated evidence on false positives when many lottery statistics are tested. Working paper, not peer reviewed.",
+  "creators": [{ "name": "DrawData" }],
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": ["multiple testing", "false discovery rate", "lottery", "reproducibility"],
+  "notes": "Draft metadata. Not uploaded, no DOI. The owner must choose a licence and confirm the creator name before any upload."
+}
