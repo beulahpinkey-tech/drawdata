@@ -39,8 +39,9 @@
  * Run:  npm run fetch:md
  */
 
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "md");
@@ -58,7 +59,7 @@ type Row = { iso: string; ddmmyyyy: string; stream: "Midday" | "Evening"; digits
 
 async function fetchPage(attempt = 1): Promise<string> {
   try {
-    const res = await fetch(URL_, {
+    const res = await fetchWithTimeout(URL_, {
       headers: {
         "user-agent": UA,
         accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -173,7 +174,7 @@ async function main() {
       a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
     );
     if (rows.length === 0) throw new Error(`${game}: no draws — refusing to write empty CSV`);
-    writeFileSync(join(OUT_DIR, `${game}.csv`), csvFor(rows, positions));
+    writeFileAtomic(join(OUT_DIR, `${game}.csv`), csvFor(rows, positions));
 
     const added = merged.size - existingCount;
     console.log(

@@ -60,6 +60,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "wi");
@@ -109,7 +110,7 @@ async function fetchPage(slug: string, page: number, attempt = 1): Promise<strin
   // honors the `page` param the same way for GET and POST.
   const url = `https://wilottery.com/winners/draw-history?game=${slug}&page=${page}`;
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       method: "POST",
       headers: {
         "user-agent": UA,
@@ -354,7 +355,7 @@ async function main() {
       continue;
     }
 
-    writeFileSync(outPath, csvFor(merged, ep.positions));
+    writeFileAtomic(outPath, csvFor(merged, ep.positions));
     buckets[ep.game] = merged;
   }
 

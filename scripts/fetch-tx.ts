@@ -50,6 +50,7 @@
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "tx");
@@ -81,7 +82,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function fetchCsv(ep: Endpoint, attempt = 1): Promise<string> {
   const cachePath = join(CACHE_DIR, `${ep.game}-${ep.txStream}.csv`);
   try {
-    const res = await fetch(ep.url, {
+    const res = await fetchWithTimeout(ep.url, {
       headers: {
         "user-agent": "DrawData/1.0 (Texas-lottery-analytics; +https://draw-data.com)",
         accept: "text/csv,*/*",
@@ -221,8 +222,8 @@ async function main() {
     throw new Error(`refusing to write, ${problems.length} disagreement(s):\n  ${problems.slice(0, 8).join("\n  ")}`);
   }
 
-  writeFileSync(join(OUT_DIR, "pick3.csv"), csvFor(out.pick3, 3));
-  writeFileSync(join(OUT_DIR, "pick4.csv"), csvFor(out.pick4, 4));
+  writeFileAtomic(join(OUT_DIR, "pick3.csv"), csvFor(out.pick3, 3));
+  writeFileAtomic(join(OUT_DIR, "pick4.csv"), csvFor(out.pick4, 4));
 
   const fmt = (rows: Row[]) =>
     rows.length === 0 ? "none" : `${rows[rows.length - 1].iso} → ${rows[0].iso} (${rows.length.toLocaleString()} draws)`;

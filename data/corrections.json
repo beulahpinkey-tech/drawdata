@@ -1,0 +1,959 @@
+[
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2011-07-30",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "5-9-4",
+  "to": "5-4-9",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-07-30 pick3: regular drawing 549, Double Draw 594"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2011-10-19",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "8-1-5",
+  "to": "6-0-4",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-10-19 pick3: regular drawing 604, Double Draw 815"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2011-11-20",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "5-2-8",
+  "to": "9-9-3",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-11-20 pick3: regular drawing 993, Double Draw 528"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-01-12",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "4-7-9",
+  "to": "8-5-7",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-01-12 pick3: regular drawing 857, Double Draw 479"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-01-24",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "0-3-3",
+  "to": "1-7-6",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-01-24 pick3: regular drawing 176, Double Draw 033"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-02-04",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "1-9-6",
+  "to": "9-0-8",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-02-04 pick3: regular drawing 908, Double Draw 196"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-03-11",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "9-6-6",
+  "to": "6-9-9",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-03-11 pick3: regular drawing 699, Double Draw 966"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-06-21",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "1-9-1",
+  "to": "5-1-4",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-06-21 pick3: regular drawing 514, Double Draw 191"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2012-09-03",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "2-1-1",
+  "to": "4-4-3",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-09-03 pick3: regular drawing 443, Double Draw 211"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2013-01-08",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "8-0-1",
+  "to": "1-1-4",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2013-01-08 pick3: regular drawing 114, Double Draw 801"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2013-02-21",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "5-7-9",
+  "to": "0-7-0",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2013-02-21 pick3: regular drawing 070, Double Draw 579"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick3.csv",
+  "date": "2013-03-29",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "3-4-1",
+  "to": "7-3-0",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2013-03-29 pick3: regular drawing 730, Double Draw 341"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2011-11-09",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "5-0-7-3",
+  "to": "8-2-0-7",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-11-09 pick4: regular drawing 8207, Double Draw 5073"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2011-11-14",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "1-3-9-7",
+  "to": "9-3-2-5",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-11-14 pick4: regular drawing 9325, Double Draw 1397"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2011-12-18",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "6-3-8-6",
+  "to": "5-6-7-7",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2011-12-18 pick4: regular drawing 5677, Double Draw 6386"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-02-12",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "7-1-9-5",
+  "to": "1-7-9-1",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-02-12 pick4: regular drawing 1791, Double Draw 7195"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-06-05",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "8-2-6-6",
+  "to": "9-1-4-2",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-06-05 pick4: regular drawing 9142, Double Draw 8266"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-07-10",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "7-6-3-3",
+  "to": "3-9-4-1",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-07-10 pick4: regular drawing 3941, Double Draw 7633"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-07-21",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "4-7-5-7",
+  "to": "7-4-4-6",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-07-21 pick4: regular drawing 7446, Double Draw 4757"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-08-29",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "1-1-3-3",
+  "to": "1-1-4-1",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-08-29 pick4: regular drawing 1141, Double Draw 1133"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-10-20",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "5-4-7-8",
+  "to": "6-4-1-7",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-10-20 pick4: regular drawing 6417, Double Draw 5478"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-11-09",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "6-9-1-9",
+  "to": "1-6-2-9",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-11-09 pick4: regular drawing 1629, Double Draw 6919"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2012-12-14",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "2-5-6-6",
+  "to": "0-3-2-7",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2012-12-14 pick4: regular drawing 0327, Double Draw 2566"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2013-04-15",
+  "stream": "Midday",
+  "action": "replace",
+  "from": "3-7-3-4",
+  "to": "4-3-0-4",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2013-04-15 pick4: regular drawing 4304, Double Draw 3734"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/pa/pick4.csv",
+  "date": "2013-04-20",
+  "stream": "Evening",
+  "action": "replace",
+  "from": "0-0-4-5",
+  "to": "5-7-3-6",
+  "reason": "The file held the result of the promotional Double Draw instead of the regular drawing.",
+  "evidence": [
+   "Pennsylvania Lottery results API, 2013-04-20 pick4: regular drawing 5736, Double Draw 0045"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/megamillions.csv",
+  "date": "2011-09-23",
+  "stream": "",
+  "action": "replace",
+  "from": "27-31-32-40-52+36",
+  "to": "21-27-32-40-52+36",
+  "reason": "New York Open Data lists 31 where the draw had 21.",
+  "evidence": [
+   "https://www.texaslottery.com/export/sites/lottery/Games/Mega_Millions/Winning_Numbers/details.html_1125133003.html",
+   "Wisconsin Lottery results export (repository commit 3918beed)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/megamillions.csv",
+  "date": "2022-05-10",
+  "stream": "",
+  "action": "replace",
+  "from": "15-19-20-61-70+6",
+  "to": "15-19-20-61-70+9",
+  "reason": "The host misread the Mega Ball as 6 on air; the official result is 9. New York Open Data still lists 6.",
+  "evidence": [
+   "https://www.cbsnews.com/news/new-york-lottery-wrong-winning-numbers-human-error",
+   "https://abc7ny.com/post/megamillions-results-numbers-mega-millions/11837974/",
+   "Texas Lottery Mega Millions results file",
+   "Wisconsin Lottery results export (repository commit 3918beed)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-06",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-6-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"06-06-2019,,3,6,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-09",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "2-3-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"09-06-2019,,2,3,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-10",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "5-1-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"10-06-2019,,5,1,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-17",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-2-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"17-06-2019,, ,2,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-18",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-3-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"18-06-2019,,3,3,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-20",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-0-3",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"20-06-2019,, , ,3\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-23",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "1-4-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"23-06-2019,,1,4,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-24",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "4-0-8",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"24-06-2019,,4, ,8\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-06-25",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-2-9",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"25-06-2019,, ,2,9\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-07-16",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "8-0-9",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"16-07-2019,,8, ,9\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-07-23",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-1-1",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"23-07-2019,, ,1,1\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-07-24",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "5-0-4",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"24-07-2019,,5, ,4\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-07-27",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "7-0-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"27-07-2019,,7, ,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-07-29",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-1-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"29-07-2019,, ,1,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-08-09",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-8-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"09-08-2019,,3,8,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-08-19",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "6-1-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"19-08-2019,,6,1,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-08-24",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-9-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"24-08-2019,, ,9,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick3.csv",
+  "date": "2019-08-25",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-2-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"25-08-2019,,3,2,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-3-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-08",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "6-3-5-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"08-06-2019,,6,3,5,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-10",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "6-8-0-2",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"10-06-2019,,6,8, ,2\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-13",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "7-9-0-8",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"13-06-2019,,7,9, ,8\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-17",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "9-2-8-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"17-06-2019,,9,2,8,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-23",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-5-3-9",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"23-06-2019,, ,5,3,9\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-24",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-5-0-9",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"24-06-2019,,3,5, ,9\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-06-28",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "8-2-0-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"28-06-2019,,8,2, ,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-01",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "6-0-9-1",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"01-07-2019,,6, ,9,1\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-02",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-9-1-2",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"02-07-2019,, ,9,1,2\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-03",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "9-0-8-4",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"03-07-2019,,9, ,8,4\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-17",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "2-0-9-3",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"17-07-2019,,2, ,9,3\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-27",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "5-0-7-3",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"27-07-2019,,5, ,7,3\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-07-30",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "6-0-4-8",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"30-07-2019,,6, ,4,8\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-05",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "2-5-7-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"05-08-2019,,2,5,7,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-09",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "2-0-9-2",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"09-08-2019,,2, ,9,2\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-10",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "5-0-7-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"10-08-2019,,5, ,7,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-13",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "1-6-4-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"13-08-2019,,1,6,4,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-14",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "8-5-0-5",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"14-08-2019,,8,5, ,5\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-16",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-7-4-8",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"16-08-2019,, ,7,4,8\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-20",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-0-6-6",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"20-08-2019,,3, ,6,6\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-21",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-9-5-4",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"21-08-2019,, ,9,5,4\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-22",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-0-6-4",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"22-08-2019,,3, ,6,4\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-24",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "0-9-4-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"24-08-2019,, ,9,4,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2019-08-26",
+  "stream": "Evening",
+  "action": "add",
+  "from": null,
+  "to": "3-1-4-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"26-08-2019,,3,1,4,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2019 (365 of 365 dates in 2019 agree with the file once blanks are read as 0)"
+  ],
+  "decidedOn": "2026-12-27"
+ },
+ {
+  "file": "data/wi/pick4.csv",
+  "date": "2022-05-29",
+  "stream": "Midday",
+  "action": "add",
+  "from": null,
+  "to": "5-6-6-0",
+  "reason": "Wisconsin's exported results file shows a blank where a digit is 0 in June-August 2019 (and once in May 2022), so these draws were skipped as incomplete.",
+  "evidence": [
+   "Wisconsin Lottery results export, row \"29-05-2022,Midday,5,6,6,\" (repository commit 3918beed)",
+   "https://www.lottery.net/wisconsin/pick-4-1pm/numbers/2022 (lists 5660 for this draw)"
+  ],
+  "decidedOn": "2026-12-27"
+ }
+]

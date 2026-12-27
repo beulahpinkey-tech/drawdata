@@ -1,0 +1,805 @@
+{
+ "name": "DrawData historical draw archive",
+ "version": "2026-12-26-6826f6da",
+ "checked": "2026-12-26",
+ "records": 356825,
+ "rights": "Each lottery publishes its results under its own terms. DrawData grants no licence to the underlying results. See https://draw-data.com/research#rights",
+ "checksum": "SHA-256 of the normalized dataset file the site serves from",
+ "datasets": [
+  {
+   "id": "wi-pick3",
+   "name": "Wisconsin Pick 3",
+   "url": "https://draw-data.com/wi-pick3",
+   "records": 14900,
+   "first": "1992-09-21",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 12514,
+     "first": "1992-09-21",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 2386,
+     "first": "2020-06-14",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Wisconsin Lottery",
+    "host": "wilottery.com",
+    "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
+    "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
+   },
+   "sha256": "11c08068cb2429808b696a721e03cc7ff5528c0c597deeb20f39f63f8275559c"
+  },
+  {
+   "id": "wi-pick4",
+   "name": "Wisconsin Pick 4",
+   "url": "https://draw-data.com/wi-pick4",
+   "records": 13080,
+   "first": "1997-09-15",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 10694,
+     "first": "1997-09-15",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 2386,
+     "first": "2020-06-14",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Wisconsin Lottery",
+    "host": "wilottery.com",
+    "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
+    "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
+   },
+   "sha256": "a3b62dfee2b9a97b9b9086a7c6788876f38cbb242ce56db23ddf9daa032666e8"
+  },
+  {
+   "id": "pa-pick3",
+   "name": "Pennsylvania Pick 3",
+   "url": "https://draw-data.com/pa-pick3",
+   "records": 26284,
+   "first": "1977-03-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 17544,
+     "first": "1977-03-01",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 8740,
+     "first": "1997-02-03",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "Pennsylvania Lottery",
+    "host": "palottery.pa.gov",
+    "method": "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",
+    "limitation": null
+   },
+   "sha256": "eca7ac48655de7ea6263f2afe89317feba4a8417ead55c5114568965a4b928c0"
+  },
+  {
+   "id": "pa-pick4",
+   "name": "Pennsylvania Pick 4",
+   "url": "https://draw-data.com/pa-pick4",
+   "records": 23773,
+   "first": "1980-11-22",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 15034,
+     "first": "1980-11-22",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 8739,
+     "first": "1997-02-04",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "Pennsylvania Lottery",
+    "host": "palottery.pa.gov",
+    "method": "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",
+    "limitation": null
+   },
+   "sha256": "43c0244c5a3286bc93647007534efd149b9a426dffd16394054ec9a1d86f3a50"
+  },
+  {
+   "id": "nj-pick3",
+   "name": "New Jersey Pick 3",
+   "url": "https://draw-data.com/nj-pick3",
+   "records": 8597,
+   "first": "2015-03-09",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 4299,
+     "first": "2015-03-09",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 4298,
+     "first": "2015-03-09",
+     "last": "2026-12-24"
+    }
+   ],
+   "source": {
+    "publisher": "New Jersey Lottery",
+    "host": "njlottery.com",
+    "method": "Public draw-history API (per year)",
+    "limitation": "Archive starts March 2015."
+   },
+   "sha256": "c091b9d3bcad6f3f05ac5c08a88101ac7ac68de9da24b24a815631e2721c665d"
+  },
+  {
+   "id": "nj-pick4",
+   "name": "New Jersey Pick 4",
+   "url": "https://draw-data.com/nj-pick4",
+   "records": 8597,
+   "first": "2015-03-09",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 4299,
+     "first": "2015-03-09",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 4298,
+     "first": "2015-03-09",
+     "last": "2026-12-24"
+    }
+   ],
+   "source": {
+    "publisher": "New Jersey Lottery",
+    "host": "njlottery.com",
+    "method": "Public draw-history API (per year)",
+    "limitation": "Archive starts March 2015."
+   },
+   "sha256": "67001f90b7cb697ff7614d5371c98bd4be87094fe04e577d2dc5d33666660d38"
+  },
+  {
+   "id": "tx-pick3",
+   "name": "Texas Pick 3",
+   "url": "https://draw-data.com/tx-pick3",
+   "records": 26434,
+   "first": "1993-10-25",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "night",
+     "records": 10385,
+     "first": "1993-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 7722,
+     "first": "2002-04-29",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "morning",
+     "records": 4164,
+     "first": "2013-09-09",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 4163,
+     "first": "2013-09-09",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Texas Lottery Commission",
+    "host": "texaslottery.com",
+    "method": "Official CSV exports, one per daily draw",
+    "limitation": null
+   },
+   "sha256": "77e517ced7c6934e9a2bd0a4919c67b717cb07e9a93e9e78089e40a1584ea200"
+  },
+  {
+   "id": "tx-pick4",
+   "name": "Texas Daily 4",
+   "url": "https://draw-data.com/tx-pick4",
+   "records": 20374,
+   "first": "2007-10-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 6024,
+     "first": "2007-10-01",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "night",
+     "records": 6023,
+     "first": "2007-10-01",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "morning",
+     "records": 4164,
+     "first": "2013-09-09",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 4163,
+     "first": "2013-09-09",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Texas Lottery Commission",
+    "host": "texaslottery.com",
+    "method": "Official CSV exports, one per daily draw",
+    "limitation": null
+   },
+   "sha256": "3d4b417a060904948790ad5d84de6be72640c255ec0428b75278885248012a0e"
+  },
+  {
+   "id": "nc-pick3",
+   "name": "North Carolina Pick 3",
+   "url": "https://draw-data.com/nc-pick3",
+   "records": 14174,
+   "first": "2006-10-06",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 7480,
+     "first": "2006-10-06",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 6694,
+     "first": "2008-03-31",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "North Carolina Education Lottery",
+    "host": "nclottery.com",
+    "method": "Official CSV download",
+    "limitation": "Lists two different Evening Pick 3 results on 94 dates in promotion months; the regular draw is not identified in the file."
+   },
+   "sha256": "f0409913d989a0ae684725190f59f1a2ee70066d887e765fda0a71b5ab448fa3"
+  },
+  {
+   "id": "nc-pick4",
+   "name": "North Carolina Pick 4",
+   "url": "https://draw-data.com/nc-pick4",
+   "records": 12244,
+   "first": "2009-04-17",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 6462,
+     "first": "2009-04-17",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 5782,
+     "first": "2011-02-27",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "North Carolina Education Lottery",
+    "host": "nclottery.com",
+    "method": "Official CSV download",
+    "limitation": "Lists two different Evening Pick 3 results on 94 dates in promotion months; the regular draw is not identified in the file."
+   },
+   "sha256": "b3a8df3a62ebfbd27822756cb426ea48c04f83e1c237d71aab86c598c2c3db17"
+  },
+  {
+   "id": "fl-pick3",
+   "name": "Florida Pick 3",
+   "url": "https://draw-data.com/fl-pick3",
+   "records": 2181,
+   "first": "2024-01-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 1091,
+     "first": "2024-01-01",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 1090,
+     "first": "2024-01-01",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Florida Lottery",
+    "host": "floridalottery.com",
+    "method": "Results API used by the lottery's site",
+    "limitation": "Two-year rolling window; earlier history not yet sourced."
+   },
+   "sha256": "08e0d07f26a1042fcd5a434c767ed539fa668226e4aa12e3135ff4a86a4cbbe7"
+  },
+  {
+   "id": "fl-pick4",
+   "name": "Florida Pick 4",
+   "url": "https://draw-data.com/fl-pick4",
+   "records": 2181,
+   "first": "2024-01-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 1091,
+     "first": "2024-01-01",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 1090,
+     "first": "2024-01-01",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Florida Lottery",
+    "host": "floridalottery.com",
+    "method": "Results API used by the lottery's site",
+    "limitation": "Two-year rolling window; earlier history not yet sourced."
+   },
+   "sha256": "92285da65d71c160a04940c149f4b1e2c4d93c3bfee4697baa7a6b5275e1fe67"
+  },
+  {
+   "id": "wa-pick3",
+   "name": "Washington Daily Game",
+   "url": "https://draw-data.com/wa-pick3",
+   "records": 370,
+   "first": "2025-12-21",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 370,
+     "first": "2025-12-21",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Washington's Lottery",
+    "host": "walottery.com",
+    "method": "Past-drawings page",
+    "limitation": "About 180 days available; history grows forward from Dec 2025."
+   },
+   "sha256": "3487fb820941aa9abcd324b25624213e1b45435a0f37069f36d9bf0d0abc5cc2"
+  },
+  {
+   "id": "ga-pick3",
+   "name": "Georgia Cash 3",
+   "url": "https://draw-data.com/ga-pick3",
+   "records": 25784,
+   "first": "1993-08-10",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 12191,
+     "first": "1993-08-10",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 9989,
+     "first": "1998-01-12",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "night",
+     "records": 3604,
+     "first": "2017-02-12",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Georgia Lottery",
+    "host": "galottery.com",
+    "method": "Public Winning Numbers page, read in a headless browser (Sept 2026 onward); older history from the lottery's former public API",
+    "limitation": null
+   },
+   "sha256": "0226fcb05514f7ef0b376f3a9f01cc0bb544b1ea918be8a6ae1e8ac7b0086313"
+  },
+  {
+   "id": "ga-pick4",
+   "name": "Georgia Cash 4",
+   "url": "https://draw-data.com/ga-pick4",
+   "records": 23489,
+   "first": "1997-04-06",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 10856,
+     "first": "1997-04-06",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 9029,
+     "first": "2001-02-05",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "night",
+     "records": 3604,
+     "first": "2017-02-12",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Georgia Lottery",
+    "host": "galottery.com",
+    "method": "Public Winning Numbers page, read in a headless browser (Sept 2026 onward); older history from the lottery's former public API",
+    "limitation": null
+   },
+   "sha256": "5d8cc1b041b7eed232f64792827d7e1988a2fbb3246495c78ea3aa6b7086dcd7"
+  },
+  {
+   "id": "mi-pick3",
+   "name": "Michigan Daily 3",
+   "url": "https://draw-data.com/mi-pick3",
+   "records": 20647,
+   "first": "1998-01-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 10324,
+     "first": "1998-01-01",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 10323,
+     "first": "1998-01-01",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Michigan Lottery",
+    "host": "michiganlottery.com",
+    "method": "Public results API (monthly chunks)",
+    "limitation": null
+   },
+   "sha256": "fb0fa55634b7d40d6f20410116550f0eb213bc36a45ff8ea21565ce58ccf8fb0"
+  },
+  {
+   "id": "mi-pick4",
+   "name": "Michigan Daily 4",
+   "url": "https://draw-data.com/mi-pick4",
+   "records": 20647,
+   "first": "1998-01-01",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 10324,
+     "first": "1998-01-01",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 10323,
+     "first": "1998-01-01",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Michigan Lottery",
+    "host": "michiganlottery.com",
+    "method": "Public results API (monthly chunks)",
+    "limitation": null
+   },
+   "sha256": "880114e71820c52e137cb55c59e22a0435cc49170933152a85f74cb32610e3ba"
+  },
+  {
+   "id": "ny-pick3",
+   "name": "New York Numbers",
+   "url": "https://draw-data.com/ny-pick3",
+   "records": 25983,
+   "first": "1980-09-02",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 16838,
+     "first": "1980-09-02",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 9145,
+     "first": "2001-12-02",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "New York Lottery (via NY Open Data)",
+    "host": "data.ny.gov",
+    "method": "Socrata open-data API",
+    "limitation": null
+   },
+   "sha256": "45c0d7091b9861e179a9501794791873cc37e99a1c3b34ae166842ef5d32b712"
+  },
+  {
+   "id": "ny-pick4",
+   "name": "New York Win 4",
+   "url": "https://draw-data.com/ny-pick4",
+   "records": 25160,
+   "first": "1981-07-21",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 16015,
+     "first": "1981-07-21",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 9145,
+     "first": "2001-12-02",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "New York Lottery (via NY Open Data)",
+    "host": "data.ny.gov",
+    "method": "Socrata open-data API",
+    "limitation": null
+   },
+   "sha256": "bad75db55b6709b0cac3f2acc22c1c0a647b45569a78d5df7967402c80d10a0a"
+  },
+  {
+   "id": "ca-pick3",
+   "name": "California Daily 3",
+   "url": "https://draw-data.com/ca-pick3",
+   "records": 627,
+   "first": "2026-02-16",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 313,
+     "first": "2026-02-16",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "evening",
+     "records": 314,
+     "first": "2026-02-16",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "California Lottery",
+    "host": "calottery.com",
+    "method": "Public results API",
+    "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
+   },
+   "sha256": "668a872254ad287f61772aece5b30333d4e3db44ad7cadb21447a887bfa9b2f6"
+  },
+  {
+   "id": "ca-pick4",
+   "name": "California Daily 4",
+   "url": "https://draw-data.com/ca-pick4",
+   "records": 314,
+   "first": "2026-02-15",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 314,
+     "first": "2026-02-15",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "California Lottery",
+    "host": "calottery.com",
+    "method": "Public results API",
+    "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
+   },
+   "sha256": "c757cd79592844498d27c1b8195fc84b670744684c9ee369952460cbb3fc65f0"
+  },
+  {
+   "id": "ma-pick4",
+   "name": "Massachusetts The Numbers Game",
+   "url": "https://draw-data.com/ma-pick4",
+   "records": 24579,
+   "first": "1976-04-10",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 17804,
+     "first": "1976-04-10",
+     "last": "2026-12-25"
+    },
+    {
+     "stream": "midday",
+     "records": 6775,
+     "first": "2008-06-09",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "Massachusetts State Lottery",
+    "host": "masslottery.com",
+    "method": "Public draw-results API",
+    "limitation": null
+   },
+   "sha256": "9c1eebc1386d36e682c73262edcb0d2908525b8e9d8e6349ca0d1c2a8d18d821"
+  },
+  {
+   "id": "co-pick3",
+   "name": "Colorado Pick 3",
+   "url": "https://draw-data.com/co-pick3",
+   "records": 8677,
+   "first": "2013-04-28",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "evening",
+     "records": 4977,
+     "first": "2013-04-28",
+     "last": "2026-12-24"
+    },
+    {
+     "stream": "midday",
+     "records": 3700,
+     "first": "2016-10-30",
+     "last": "2026-12-26"
+    }
+   ],
+   "source": {
+    "publisher": "Colorado Lottery",
+    "host": "coloradolottery.com",
+    "method": "Monthly drawing archive pages",
+    "limitation": null
+   },
+   "sha256": "1f2d0ad26df8481e8f7d5a26f60ed33c834f4c6a605eaf201190e08e23391a53"
+  },
+  {
+   "id": "md-pick3",
+   "name": "Maryland Pick 3",
+   "url": "https://draw-data.com/md-pick3",
+   "records": 631,
+   "first": "2026-02-14",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 316,
+     "first": "2026-02-14",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 315,
+     "first": "2026-02-14",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Maryland Lottery",
+    "host": "mdlottery.com",
+    "method": "Winning-numbers pages",
+    "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
+   },
+   "sha256": "0672a9676bbfe75e22c294e07d7fae94130a20f32953915a6b7ece97691b225a"
+  },
+  {
+   "id": "md-pick4",
+   "name": "Maryland Pick 4",
+   "url": "https://draw-data.com/md-pick4",
+   "records": 631,
+   "first": "2026-02-14",
+   "last": "2026-12-26",
+   "streams": [
+    {
+     "stream": "midday",
+     "records": 316,
+     "first": "2026-02-14",
+     "last": "2026-12-26"
+    },
+    {
+     "stream": "evening",
+     "records": 315,
+     "first": "2026-02-14",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Maryland Lottery",
+    "host": "mdlottery.com",
+    "method": "Winning-numbers pages",
+    "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
+   },
+   "sha256": "57c0fdd1f400986007962a73f600707e0cb76fdca335ba6852d0270806c5dd90"
+  },
+  {
+   "id": "powerball",
+   "name": "Powerball",
+   "url": "https://draw-data.com/powerball",
+   "records": 3898,
+   "first": "1992-04-22",
+   "last": "2026-12-23",
+   "streams": [
+    {
+     "stream": "draw",
+     "records": 3898,
+     "first": "1992-04-22",
+     "last": "2026-12-23"
+    }
+   ],
+   "source": {
+    "publisher": "Multi-State Lottery Association (published by the Pennsylvania Lottery)",
+    "host": "palottery.pa.gov",
+    "method": "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",
+    "limitation": null
+   },
+   "sha256": "beb6c73492f3ee9a885affc2c07cfd0d076bf9059859eaf78a0dcf1d6ae8d0d9"
+  },
+  {
+   "id": "megamillions",
+   "name": "Mega Millions",
+   "url": "https://draw-data.com/megamillions",
+   "records": 2569,
+   "first": "2002-05-17",
+   "last": "2026-12-25",
+   "streams": [
+    {
+     "stream": "draw",
+     "records": 2569,
+     "first": "2002-05-17",
+     "last": "2026-12-25"
+    }
+   ],
+   "source": {
+    "publisher": "Mega Millions (via NY Open Data)",
+    "host": "data.ny.gov",
+    "method": "Socrata open-data API",
+    "limitation": "Feed begins May 2002, after the game's 1996 launch as The Big Game."
+   },
+   "sha256": "951f7bdff6c87c02ef889b710be7d436bf33a2e96985ae8138c8a235460a6fc4"
+  }
+ ]
+}

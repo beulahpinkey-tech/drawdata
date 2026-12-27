@@ -36,9 +36,10 @@
  * Run:  npm run fetch:ga  [-- --from 2026-09]   (needs: npx playwright install chromium)
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Page } from "@playwright/test";
+import { writeFileAtomic } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "ga");
@@ -190,6 +191,19 @@ async function fetchMonth(page: Page, g: GameDef, y: number, m: number): Promise
   return rows;
 }
 
+/** Up to 3 attempts, 2s then 4s apart, for page loads that time out. */
+async function fetchMonthWithRetry(page: Page, g: GameDef, y: number, m: number): Promise<Row[]> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchMonth(page, g, y, m);
+    } catch (err) {
+      if (attempt === 3) throw err;
+      console.warn(`    attempt ${attempt} failed (${(err as Error).message.split("\n")[0]}); retrying`);
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    }
+  }
+}
+
 async function main() {
   const now = nowET();
   const browser = await chromium.launch();
@@ -210,7 +224,7 @@ async function main() {
       const conflicts: string[] = [];
       let currentMonthRows = 0;
       for (const { y, m } of months) {
-        const rows = await fetchMonth(page, g, y, m);
+        const rows = await fetchMonthWithRetry(page, g, y, m);
         if (y === now.y && m === now.m) currentMonthRows = rows.length;
         let added = 0;
         for (const r of rows) {
@@ -235,7 +249,7 @@ async function main() {
       }
       const rows = [...merged.values()].sort((a, b) => (a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : 0));
       if (merged.size > before) {
-        writeFileSync(join(OUT_DIR, `${g.game}.csv`), csvFor(rows, g.positions));
+        writeFileAtomic(join(OUT_DIR, `${g.game}.csv`), csvFor(rows, g.positions));
       }
       console.log(`  ${g.game}: ${merged.size.toLocaleString()} draws (+${(merged.size - before).toLocaleString()} new), ${rows[rows.length - 1]?.iso} → ${rows[0]?.iso}`);
     }

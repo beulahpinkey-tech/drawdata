@@ -35,7 +35,7 @@ export const DESCRIPTION_MIN = 50;
 export const DESCRIPTION_MAX = 5000;
 
 const ARCHIVE_TAIL =
-  "Part of DrawData's free, public-domain archive of official lottery results.";
+  "Part of DrawData's free archive of official lottery results.";
 
 const draws = (n: number) => `${n.toLocaleString("en-US")} draw${n === 1 ? "" : "s"}`;
 
@@ -75,7 +75,7 @@ export function numberDescription(
 export function boundedDescription(text: string, label: string): string {
   let d = text.trim();
   if (d.length < DESCRIPTION_MIN) {
-    d = `${d} Historical ${label} draw data from DrawData, free and in the public domain.`;
+    d = `${d} Historical ${label} draw data from DrawData, free to read.`;
   }
   if (d.length > DESCRIPTION_MAX) {
     const cut = d.slice(0, DESCRIPTION_MAX - 1);
@@ -94,6 +94,12 @@ export function gameDatasetDescription(game: Game): string {
     `Includes frequency, gap, sum, pair, and coverage analytics — purely descriptive, never predictive.`
   );
 }
+
+/**
+ * No `license` is declared: results are published by each lottery under its
+ * own terms (two of the reviewed ones restrict reuse), so DrawData can't grant
+ * one. `usageInfo` points at the rights note instead.
+ */
 
 /**
  * The single whole-history Dataset for a game. No `distribution` is declared:
@@ -120,7 +126,7 @@ export function gameDatasetJsonLd(game: Game) {
     ],
     creator: { "@id": `${BASE}/#org` },
     publisher: { "@id": `${BASE}/#org` },
-    license: "https://creativecommons.org/publicdomain/zero/1.0/",
+    usageInfo: `${BASE}/research#rights`,
     isAccessibleForFree: true,
     dateModified: dataModified(),
     // Only real values — never a placeholder date range or row count.
@@ -164,7 +170,7 @@ export function pageDatasetJsonLd(input: DatasetInput) {
     isPartOf: { "@id": gameDatasetId(game) },
     creator: { "@type": "Organization", name: "DrawData", url: BASE },
     publisher: { "@type": "Organization", name: "DrawData", url: BASE },
-    license: "https://creativecommons.org/publicdomain/zero/1.0/",
+    usageInfo: `${BASE}/research#rights`,
     isAccessibleForFree: true,
     dateModified: dataModified(),
     ...(coverage ? { temporalCoverage: coverage } : {}),

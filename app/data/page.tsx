@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import quality from "@/lib/data/quality.json";
 import provenance from "@/lib/data/provenance.json";
+import corrections from "@/data/corrections.json";
+import sourceReview from "@/data/source-review.json";
+import gapRegister from "@/data/gap-register.json";
 import { META, GAME_LABELS } from "@/lib/data";
 import type { Game } from "@/lib/types";
 import { sourceFor, limitationFor } from "@/lib/sources";
@@ -15,6 +18,24 @@ export const metadata: Metadata = {
 };
 
 type Q = typeof quality;
+type Review = { file: string; date: string; stream: string; published?: string[]; source?: string[] };
+type Correction = (typeof corrections)[number];
+
+const datasetName = (file: string) => {
+  const [, state, name] = file.replace(".csv", "").split("/");
+  return GAME_LABELS[(name.startsWith("pick") ? `${state}-${name}` : name) as Game] ?? file;
+};
+
+/** Corrections with the same dataset and cause, newest dataset order kept. */
+function correctionGroups() {
+  const by = new Map<string, { key: string; dataset: string; items: Correction[] }>();
+  for (const c of corrections) {
+    const key = `${c.file}|${c.reason}`;
+    (by.get(key) ?? by.set(key, { key, dataset: datasetName(c.file), items: [] }).get(key)!).items.push(c);
+  }
+  return [...by.values()];
+}
+
 type G = Q["games"][number];
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -47,7 +68,7 @@ export default function DataQualityPage() {
         <Stat label="Datasets" value={String(q.totals.games)} />
         <Stat label="Integrity failures" value={String(q.totals.hardFailures)} tone={q.totals.hardFailures ? "hot" : "cool"} />
         <Stat label="Open review items" value={String(q.totals.conflictingSameKey + q.totals.longGapRuns + q.totals.unlabelledStream)} />
-        <Stat label="Unexplained candidate missing draws" value={fmt(q.totals.candidateUnexplained)} />
+        <Stat label="Corrected draws" value={fmt(corrections.length)} />
       </section>
 
       <section aria-labelledby="per-source">
@@ -125,8 +146,8 @@ export default function DataQualityPage() {
                   s.longGaps.map((r) => (
                     <p key={`${s.stream}${r.from}`} className="mt-1 text-small text-fg-secondary">
                       No {s.stream} records from <span className="font-mono">{r.from}</span> to{" "}
-                      <span className="font-mono">{r.to}</span> ({fmt(r.days)} days). This may be a period when the draw
-                      was not held, or a gap in our archive; it has not been verified against the lottery&rsquo;s records.
+                      <span className="font-mono">{r.to}</span> ({fmt(r.days)} days). The lottery&rsquo;s own archive lists
+                      none either; it doesn&rsquo;t say whether any draws were held.
                     </p>
                   )),
                 )}
@@ -144,7 +165,11 @@ export default function DataQualityPage() {
           no record is a <em>candidate</em> missing draw. Dates that recur year after year (such as 25 December) are
           almost always days the lottery does not draw, so they are counted separately. Across all datasets,{" "}
           {fmt(q.totals.candidateMissing)} of {fmt(q.totals.scheduledDays)} inferred scheduled days have no record;{" "}
-          {fmt(q.totals.candidateUnexplained)} of those fall on non-recurring dates. Nothing is filled in.
+          the ones on non-recurring dates were each checked against the lottery&rsquo;s own records: on{" "}
+          {fmt(q.totals.gapsNoDraw)} no draw was due (draw numbers run straight through, or draws on that weekday had not
+          started), {fmt(q.totals.gapsSourceListsNone)} are not in the lottery&rsquo;s archive either,{" "}
+          {fmt(q.totals.gapsConfirmedMissing)} draw is confirmed missing (it was held, but the lottery&rsquo;s archive has
+          no result), and {fmt(q.totals.candidateUnexplained)} are unexplained. Nothing is filled in.
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-[13px] tabular-nums">
@@ -154,6 +179,7 @@ export default function DataQualityPage() {
                 <th scope="col" className="py-2 pr-3 font-normal">Dataset · stream</th>
                 <th scope="col" className="py-2 px-3 font-normal text-right">Scheduled days</th>
                 <th scope="col" className="py-2 px-3 font-normal text-right">On recurring dates</th>
+                <th scope="col" className="py-2 px-3 font-normal text-right">Checked at source</th>
                 <th scope="col" className="py-2 px-3 font-normal text-right">Unexplained</th>
                 <th scope="col" className="py-2 pl-3 font-normal">Longest unexplained runs (no record in between)</th>
               </tr>
@@ -176,15 +202,66 @@ export default function DataQualityPage() {
                           </div>
                         )}
                       </td>
+                      <td className="py-2 px-3 text-right">{Object.values(s.calendar.documented).reduce((a, b) => a + b, 0)}</td>
                       <td className="py-2 px-3 text-right">{s.calendar.unexplained}</td>
                       <td className="py-2 pl-3 font-mono text-[12px] text-fg-secondary">
-                        {s.calendar.topRuns.slice(0, 3).map((r) => (r.days > 1 ? `${r.from} → ${r.to} (${r.days} scheduled days)` : r.from)).join("; ") || "—"}
+                        {(s.calendar.topRuns as { from: string; to: string; days: number }[]).slice(0, 3).map((r) => (r.days > 1 ? `${r.from} → ${r.to} (${r.days} scheduled days)` : r.from)).join("; ") || "—"}
                       </td>
                     </tr>
                   )),
               )}
             </tbody>
           </table>
+        </div>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-small text-fg-secondary">What each checked gap turned out to be</summary>
+          <ul className="mt-2 space-y-1 text-[13px] text-fg-secondary">
+            {gapRegister.map((r) => (
+              <li key={`${r.game}${r.stream}${r.from}`}>
+                {GAME_LABELS[r.game as Game]} · {r.stream} ·{" "}
+                <span className="font-mono">{r.from === r.to ? r.from : `${r.from} → ${r.to}`}</span>: {r.note}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <section aria-labelledby="corrections">
+        <h2 id="corrections" className="t-h2">Corrections</h2>
+        <p className="mt-2 text-small text-fg-secondary max-w-3xl leading-body">
+          Published draws are never changed silently. If a source later reports a different result for a draw more than
+          a week old, we keep the published one and list the disagreement here until it is settled with evidence.
+          Corrections so far: {fmt(corrections.length)}. Open disagreements: {fmt(sourceReview.disagreements.length)}.
+        </p>
+        {sourceReview.disagreements.length > 0 && (
+          <ul className="mt-3 space-y-1 text-[13px] text-fg-secondary">
+            {sourceReview.disagreements.map((d: Review) => (
+              <li key={`${d.file}${d.date}${d.stream}`}>
+                {datasetName(d.file)} · {d.stream} · <span className="font-mono">{d.date}</span>: published{" "}
+                {d.published!.join(" / ")}, source now says {d.source!.join(" / ")}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-4 space-y-3">
+          {correctionGroups().map((g) => (
+            <details key={g.key} className="panel-inner p-4">
+              <summary className="cursor-pointer text-small text-fg-primary">
+                {g.dataset}: {g.items.length} {g.items[0].action === "add" ? "recovered" : "corrected"}
+                <span className="block mt-1 text-fg-secondary">{g.items[0].reason}</span>
+              </summary>
+              <ul className="mt-3 space-y-1 text-[12px] text-fg-secondary">
+                {g.items.map((c) => (
+                  <li key={`${c.date}${c.stream}`} className="break-words">
+                    <span className="font-mono">
+                      {c.date} {c.stream} {c.from ? `${c.from} → ` : ""}{c.to}
+                    </span>
+                    <span className="block text-fg-tertiary">Evidence: {c.evidence.join("; ")}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -247,8 +324,10 @@ export default function DataQualityPage() {
                 suspension that covers most of a quarter, or a schedule change part-way through one, can be under- or
                 mis-counted until each game&rsquo;s official calendar is compiled.
               </li>
-              <li>Cross-checks against a second independent source.</li>
-              <li>Historical corrections issued by lotteries after publication.</li>
+              <li>
+                Second sources for every game. Powerball since 2010, Mega Millions since December 2003 and all of
+                Pennsylvania have been compared with another official record; the other state games have not.
+              </li>
             </ul>
           </div>
         </div>

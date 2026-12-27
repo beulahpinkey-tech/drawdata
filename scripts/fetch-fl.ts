@@ -32,6 +32,7 @@
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "fl");
@@ -96,7 +97,7 @@ async function fetchYear(
     `${BASE}?id=${ep.id}` +
     `&startDate=${apiDate(year, 1, 1)}&endDate=${apiDate(year, 12, 31)}`;
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       headers: {
         accept: "application/json",
         "x-partner": PARTNER,
@@ -239,8 +240,8 @@ async function main() {
     throw new Error("no draws parsed — refusing to write empty CSVs");
   }
 
-  writeFileSync(join(OUT_DIR, "pick3.csv"), csvFor(buckets.pick3, 3));
-  writeFileSync(join(OUT_DIR, "pick4.csv"), csvFor(buckets.pick4, 4));
+  writeFileAtomic(join(OUT_DIR, "pick3.csv"), csvFor(buckets.pick3, 3));
+  writeFileAtomic(join(OUT_DIR, "pick4.csv"), csvFor(buckets.pick4, 4));
 
   const span = (rows: Row[]) => `${rows[rows.length - 1]?.iso ?? "—"} → ${rows[0]?.iso ?? "—"}`;
   console.log(`\nWrote ${OUT_DIR}/pick3.csv  (${buckets.pick3.length.toLocaleString()} draws, ${span(buckets.pick3)})`);

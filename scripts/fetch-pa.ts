@@ -20,9 +20,10 @@
  *       npm run fetch:pa -- --from 2026-11-01  # re-check from a date
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { argDate, isoMinusDays, parseDigitItems, searchDrawings, todayEastern } from "./pa-api";
+import { writeFileAtomic } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "pa");
@@ -131,7 +132,7 @@ async function main() {
       failed = true;
       continue;
     }
-    if (added > 0 || !existsSync(outPath)) writeFileSync(outPath, csvFor(merged, g.positions));
+    if (added > 0 || !existsSync(outPath)) writeFileAtomic(outPath, csvFor(merged, g.positions));
     console.log(
       `PA ${g.game}: searched ${from} → ${to}, ${draws.length} draws returned, ${added} new; ` +
         `file now ${merged.length.toLocaleString()} draws, ${merged[merged.length - 1]?.iso} → ${merged[0]?.iso}`,

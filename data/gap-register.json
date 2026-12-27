@@ -1,0 +1,302 @@
+[
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1976-12-30",
+  "to": "1976-12-31",
+  "status": "no-draw",
+  "note": "Official draw numbers run straight from 226 (1976-12-29) to 227 (1977-01-01), so no draw was held in between.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1978-01-20",
+  "to": "1978-01-21",
+  "status": "no-draw",
+  "note": "Official draw numbers run straight from 555 (1978-01-19) to 556 (1978-01-23), so no draw was held in between.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1978-02-08",
+  "to": "1978-02-14",
+  "status": "no-draw",
+  "note": "Official draw numbers run straight from 569 (1978-02-07) to 570 (1978-02-15), so no draw was held in between.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1990-10-04",
+  "to": "1990-10-04",
+  "status": "no-draw",
+  "note": "Official draw numbers run straight from 4580 (1990-10-03) to 4581 (1990-10-05), so no draw was held in between.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1991-01-29",
+  "to": "1991-01-29",
+  "status": "no-draw",
+  "note": "Official draw numbers run straight from 4696 (1991-01-28) to 4697 (1991-01-30), so no draw was held in between.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1989-09-24",
+  "to": "1989-09-24",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1989-10-15, with none in the preceding year.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1989-10-01",
+  "to": "1989-10-01",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1989-10-15, with none in the preceding year.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "1989-10-08",
+  "to": "1989-10-08",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1989-10-15, with none in the preceding year.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ga-pick3",
+  "stream": "midday",
+  "from": "2009-04-05",
+  "to": "2009-04-05",
+  "status": "not-scheduled",
+  "note": "Sunday midday draws had not started: the first one on record is 2009-04-19, with none in the preceding year.",
+  "source": "https://www.galottery.com (winning numbers search, April 2009)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ga-pick3",
+  "stream": "midday",
+  "from": "2009-04-12",
+  "to": "2009-04-12",
+  "status": "not-scheduled",
+  "note": "Sunday midday draws had not started: the first one on record is 2009-04-19, with none in the preceding year.",
+  "source": "https://www.galottery.com (winning numbers search, April 2009)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ga-pick4",
+  "stream": "midday",
+  "from": "2009-04-05",
+  "to": "2009-04-05",
+  "status": "not-scheduled",
+  "note": "Sunday midday draws had not started: the first one on record is 2009-04-19, with none in the preceding year.",
+  "source": "https://www.galottery.com (winning numbers search, April 2009)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ga-pick4",
+  "stream": "midday",
+  "from": "2009-04-12",
+  "to": "2009-04-12",
+  "status": "not-scheduled",
+  "note": "Sunday midday draws had not started: the first one on record is 2009-04-19, with none in the preceding year.",
+  "source": "https://www.galottery.com (winning numbers search, April 2009)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick3",
+  "stream": "evening",
+  "from": "1981-07-05",
+  "to": "1981-07-05",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1981-08-02, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick3",
+  "stream": "evening",
+  "from": "1981-07-12",
+  "to": "1981-07-12",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1981-08-02, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick3",
+  "stream": "evening",
+  "from": "1981-07-19",
+  "to": "1981-07-19",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1981-08-02, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick3",
+  "stream": "evening",
+  "from": "1981-07-26",
+  "to": "1981-07-26",
+  "status": "not-scheduled",
+  "note": "Sunday draws had not started: the first one on record is 1981-08-02, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1985-04-03",
+  "to": "1985-04-03",
+  "status": "not-scheduled",
+  "note": "Wednesday draws had not started: the first one on record is 1985-04-24, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1985-04-10",
+  "to": "1985-04-10",
+  "status": "not-scheduled",
+  "note": "Wednesday draws had not started: the first one on record is 1985-04-24, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1985-04-17",
+  "to": "1985-04-17",
+  "status": "not-scheduled",
+  "note": "Wednesday draws had not started: the first one on record is 1985-04-24, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1985-04-06",
+  "to": "1985-04-06",
+  "status": "not-scheduled",
+  "note": "Saturday draws had not started: the first one on record is 1985-04-20, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1985-04-13",
+  "to": "1985-04-13",
+  "status": "not-scheduled",
+  "note": "Saturday draws had not started: the first one on record is 1985-04-20, with none in the preceding year.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ny-pick4",
+  "stream": "evening",
+  "from": "1983-03-06",
+  "to": "1983-03-06",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://data.ny.gov/resource/hsys-3def.json",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick3",
+  "stream": "midday",
+  "from": "1997-03-01",
+  "to": "2003-02-10",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no midday draws in this period. It does not say whether any were held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "midday",
+  "from": "1997-03-01",
+  "to": "2003-02-10",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no midday draws in this period. It does not say whether any were held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "evening",
+  "from": "1985-03-06",
+  "to": "1985-03-06",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "evening",
+  "from": "1985-03-13",
+  "to": "1985-03-13",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "evening",
+  "from": "1985-03-20",
+  "to": "1985-03-20",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "evening",
+  "from": "1985-03-27",
+  "to": "1985-03-27",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "pa-pick4",
+  "stream": "evening",
+  "from": "1988-01-01",
+  "to": "1988-01-01",
+  "status": "source-lists-none",
+  "note": "The lottery's own archive lists no draw. It does not say whether one was held.",
+  "source": "https://www.palottery.pa.gov/api/v1/lottery/games (full history compared 2026-12-27)",
+  "checkedOn": "2026-12-27"
+ },
+ {
+  "game": "ma-pick4",
+  "stream": "evening",
+  "from": "2010-10-21",
+  "to": "2010-10-21",
+  "status": "confirmed-missing",
+  "note": "Draw 12766 was held (12765 and 12767 are on record), but the lottery's archive does not list its result.",
+  "source": "https://www.masslottery.com/api/v1/draw-results/the_numbers_game",
+  "checkedOn": "2026-12-27"
+ }
+]

@@ -27,9 +27,10 @@
  *       npm run fetch:powerball -- --from 2026-11-01  # re-check from a date
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { argDate, isoMinusDays, parsePowerballItems, searchDrawings, todayEastern } from "./pa-api";
+import { writeFileAtomic } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "wi");
@@ -112,7 +113,7 @@ async function main() {
   const keys = [...merged.keys()].sort().reverse(); // newest first
   if (added > 0 || !existsSync(OUT_PATH)) {
     const lines = ["Wisconsin Lottery - Powerball Winning Numbers - Order Drawn,,,,,,", ...keys.map((k) => merged.get(k)!)];
-    writeFileSync(OUT_PATH, lines.join("\n") + "\n");
+    writeFileAtomic(OUT_PATH, lines.join("\n") + "\n");
   }
   console.log(
     `Powerball: searched ${from} → ${to}, ${draws.length} draws returned, ${added} new; ` +

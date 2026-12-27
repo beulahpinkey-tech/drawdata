@@ -43,6 +43,7 @@
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "co");
@@ -100,7 +101,7 @@ async function fetchMonth(ym: string, attempt = 1): Promise<Row[]> {
     return JSON.parse(readFileSync(cachePath, "utf8")) as Row[];
   }
   try {
-    const res = await fetch(`${BASE}/${ym}/`, {
+    const res = await fetchWithTimeout(`${BASE}/${ym}/`, {
       headers: {
         "user-agent": UA,
         accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -188,7 +189,7 @@ async function main() {
     a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
   );
   if (rows.length === 0) throw new Error("pick3: no draws — refusing to write empty CSV");
-  writeFileSync(join(OUT_DIR, "pick3.csv"), csvFor(rows));
+  writeFileAtomic(join(OUT_DIR, "pick3.csv"), csvFor(rows));
 
   const added = merged.size - existingCount;
   const midday = rows.filter((r) => r.stream === "Midday").length;

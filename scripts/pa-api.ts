@@ -15,12 +15,16 @@
  *   - `drawing.date` is the local (Eastern) draw date, YYYY-MM-DD.
  *   - Pick 3 / Pick 4 items carry a separate `wildBall`; it is not part of
  *     the draw and is ignored here.
+ *   - `doubleDraw: true` marks a promotional second drawing (2011-2013); only
+ *     the regular drawing belongs in the archive.
  *   - Powerball: `mainNumbers` = five white balls, `bonus` = Powerball.
  *     Double Play is a separate alias ("powerballdoubleplay").
  *
  * Responses are untrusted input: every item is shape-checked and anything
  * malformed is dropped with a reason, never coerced.
  */
+import { fetchWithTimeout } from "./io";
+
 
 export const PA_API = "https://www.palottery.pa.gov/api/v1/lottery/games";
 const PAGE_SIZE = 100;
@@ -44,7 +48,7 @@ async function getJson(url: string): Promise<any> {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" } });
+      const res = await fetchWithTimeout(url, { headers: { "user-agent": UA, accept: "application/json" } });
       if (res.status === 404) throw Object.assign(new Error(`HTTP 404 for ${url}`), { fatal: true });
       if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
       const type = res.headers.get("content-type") ?? "";
@@ -92,6 +96,8 @@ export function parseDigitItems(
     const stream = it?.alias === aliases.day ? "Midday" : it?.alias === aliases.evening ? "Evening" : null;
     if (!stream) continue; // another game in the family response
     const d = it.drawing;
+    // Promotional second drawing for the same date and stream (2011-2013).
+    if (d?.doubleDraw === true) continue;
     const nums = d?.mainNumbers;
     if (!d || typeof d.date !== "string" || !ISO.test(d.date)) {
       rejected.push(`${it.alias}: bad date ${JSON.stringify(d?.date)}`);

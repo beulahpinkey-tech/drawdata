@@ -46,6 +46,7 @@
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "ma");
@@ -111,7 +112,7 @@ function dateRange(from: string, to: string): string[] {
 
 async function fetchDate(iso: string, attempt = 1): Promise<RawDraw[]> {
   try {
-    const res = await fetch(`${BASE}?draw_date=${iso}`, {
+    const res = await fetchWithTimeout(`${BASE}?draw_date=${iso}`, {
       headers: { accept: "application/json", "user-agent": UA },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
@@ -155,7 +156,7 @@ function readManifest(): Set<number> {
 }
 
 function writeManifest(years: Set<number>) {
-  writeFileSync(MANIFEST, JSON.stringify([...years].sort((a, b) => a - b)) + "\n");
+  writeFileAtomic(MANIFEST, JSON.stringify([...years].sort((a, b) => a - b)) + "\n");
 }
 
 function readExisting(): Map<string, Row> {
@@ -283,7 +284,7 @@ async function main() {
     a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
   );
   if (rows.length === 0) throw new Error("pick4: no draws — refusing to write empty CSV");
-  writeFileSync(join(OUT_DIR, "pick4.csv"), csvFor(rows));
+  writeFileAtomic(join(OUT_DIR, "pick4.csv"), csvFor(rows));
   // Written only after the CSV lands, so a crash mid-run can never record a
   // year as complete whose draws were never persisted.
   writeManifest(completedYears);

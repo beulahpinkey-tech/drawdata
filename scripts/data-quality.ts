@@ -29,6 +29,10 @@ import { candidateRuns, inferCalendar, recurringMonthDays, type CandidateRun } f
 const ROOT = process.cwd();
 const DATA = join(ROOT, "lib", "data");
 const STRICT = process.argv.includes("--strict");
+type GapStatus = "no-draw" | "not-scheduled" | "source-lists-none" | "confirmed-missing";
+type GapEntry = { game: string; stream: string; from: string; to: string; status: GapStatus; note: string; source: string; checkedOn: string };
+const REGISTER: GapEntry[] = JSON.parse(readFileSync(join(process.cwd(), "data", "gap-register.json"), "utf8"));
+
 /** Runs of calendar days with no record longer than this are listed for review. */
 export const GAP_REVIEW_DAYS = 7;
 
@@ -56,6 +60,8 @@ export type StreamQuality = {
     onRecurringDates: number;
     /** Candidates not explained by a recurring date: the ones worth checking against official records. */
     unexplained: number;
+    /** Candidates settled or checked at the source, by outcome (data/gap-register.json). */
+    documented: Record<GapStatus, number>;
     offScheduleRecords: number;
     candidatesByYear: Record<string, number>;
     /** Longest runs of consecutive candidates (max 5). */
@@ -164,6 +170,14 @@ function analyse(game: string): GameQuality {
     const recurringSet = new Set(recurring.map((r) => r.monthDay));
     const onRecurring = cal.candidates.filter((c) => recurringSet.has(c.slice(5))).length;
     const unexplainedList = cal.candidates.filter((c) => !recurringSet.has(c.slice(5)));
+    // Gaps already settled or checked at the source (data/gap-register.json).
+    const entryFor = (d: string) => REGISTER.find((r) => r.game === game && r.stream === stream && d >= r.from && d <= r.to);
+    const byStatus: Record<GapStatus, number> = { "no-draw": 0, "not-scheduled": 0, "source-lists-none": 0, "confirmed-missing": 0 };
+    const undocumented = unexplainedList.filter((d) => {
+      const e = entryFor(d);
+      if (e) byStatus[e.status]++;
+      return !e;
+    });
     const candidatesByYear: Record<string, number> = {};
     for (const c of cal.candidates) candidatesByYear[c.slice(0, 4)] = (candidatesByYear[c.slice(0, 4)] ?? 0) + 1;
     return {
@@ -177,12 +191,13 @@ function analyse(game: string): GameQuality {
         scheduledWithRecord: cal.scheduledWithRecord,
         candidateMissing: cal.candidates.length,
         onRecurringDates: onRecurring,
-        unexplained: unexplainedList.length,
+        unexplained: undocumented.length,
+        documented: byStatus,
         offScheduleRecords: cal.offScheduleRecords,
         candidatesByYear,
-        topRuns: candidateRuns(unexplainedList, sorted).slice(0, 5),
+        topRuns: candidateRuns(undocumented, sorted).slice(0, 5),
         recurring: recurring.slice(0, 5),
-        recent: unexplainedList.slice(-10).reverse(),
+        recent: undocumented.slice(-10).reverse(),
       },
     };
   });
@@ -202,6 +217,9 @@ function analyse(game: string): GameQuality {
   };
 }
 
+const sumStatus = (games: GameQuality[], k: GapStatus) =>
+  games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.documented[k], 0), 0);
+
 function main() {
   const games = ALL_GAMES.map(analyse);
   const hard = (g: GameQuality) =>
@@ -219,6 +237,9 @@ function main() {
       longGapRuns: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.longGaps.length, 0), 0),
       candidateMissing: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.candidateMissing, 0), 0),
       candidateUnexplained: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.unexplained, 0), 0),
+      gapsNoDraw: sumStatus(games, "no-draw") + sumStatus(games, "not-scheduled"),
+      gapsSourceListsNone: sumStatus(games, "source-lists-none"),
+      gapsConfirmedMissing: sumStatus(games, "confirmed-missing"),
       scheduledDays: games.reduce((a, g) => a + g.streams.reduce((b, s) => b + s.calendar.scheduledDays, 0), 0),
     },
     games,
@@ -241,7 +262,7 @@ function main() {
     `Hard failures: ${report.totals.hardFailures}. Review items: ${report.totals.conflictingSameKey} conflicting same-key records, ` +
       `${report.totals.longGapRuns} long gaps, ${report.totals.unlabelledStream} unlabelled-stream records, ` +
       `${report.totals.candidateMissing} candidate missing draws on ${report.totals.scheduledDays} inferred scheduled days ` +
-      `(${report.totals.candidateUnexplained} not on a recurring holiday date).`,
+      `(${report.totals.gapsNoDraw} settled as no draw due, ${report.totals.gapsSourceListsNone} not listed at the source either, ${report.totals.gapsConfirmedMissing} confirmed missing, ${report.totals.candidateUnexplained} unexplained).`,
   );
   if (STRICT && report.totals.hardFailures > 0) process.exit(1);
 }

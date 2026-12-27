@@ -294,6 +294,15 @@ jobs:
         continue-on-error: true
         run: npm run fetch:mm
 
+      # Last line of defence for every fetcher at once (lib/ingest/guard.ts):
+      # committed draws can't be deleted or silently changed, malformed rows
+      # are dropped, and a file that looks wrong as a whole is held at the
+      # last committed version. Disagreements go to data/source-review.json
+      # and are shown on /data. Also re-applies data/corrections.json, so a
+      # source that still serves a known error can't bring it back.
+      - name: Publication guard
+        run: npm run guard
+
       - name: Regenerate JSON aggregates
         run: npm run ingest
 
@@ -318,6 +327,12 @@ jobs:
       # reported on /data but do not block.
       - name: Data-quality gate
         run: npm run quality -- --strict
+
+      # The same question asked by a separate program that shares no code with
+      # the site: do the raw files and the published JSON hold the same, valid,
+      # unduplicated draws? (Python standard library only.)
+      - name: Independent record check
+        run: python3 research/validation/validate_records.py
 
       # Refuse to commit a dataset that LOST draws.
       #
@@ -357,7 +372,7 @@ jobs:
           git config user.email "drawdata-bot@users.noreply.github.com"
           # data/ma includes fetched-years.json — the manifest MUST be
           # committed or every run re-backfills Massachusetts from 1976.
-          git add data/pa data/nj data/wi data/tx data/nc data/fl data/wa data/ga data/mi data/ny data/ca data/ma data/co data/md lib/data || true
+          git add data/pa data/nj data/wi data/tx data/nc data/fl data/wa data/ga data/mi data/ny data/ca data/ma data/co data/md data/source-review.json lib/data public/research || true
           if git diff --cached --quiet; then
             echo "No new draws across any tracked state — nothing to commit."
             exit 0
@@ -400,7 +415,7 @@ jobs:
             CONFLICTS=$(git diff --name-only --diff-filter=U)
             echo "Rebase conflicts on:"
             echo "$CONFLICTS"
-            REAL_CONFLICTS=$(echo "$CONFLICTS" | grep -vE '^lib/data/.*\.json$' || true)
+            REAL_CONFLICTS=$(echo "$CONFLICTS" | grep -vE '^(lib/data|public/research)/.*\.json$' || true)
             if [ -n "$REAL_CONFLICTS" ]; then
               echo "Non-generated files in conflict:"
               echo "$REAL_CONFLICTS"
@@ -422,7 +437,7 @@ jobs:
             # meta.json we ship reflect ALL the data on disk, not just
             # whichever side won the file checkout above.
             npm run ingest
-            git add lib/data
+            git add lib/data public/research
             GIT_EDITOR=true git rebase --continue || {
               echo "rebase --continue failed even after auto-resolve; bailing"
               git rebase --abort || true

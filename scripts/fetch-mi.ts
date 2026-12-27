@@ -30,6 +30,7 @@
 
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "mi");
@@ -67,7 +68,7 @@ type RawDraw = { drawDate: string; gameTypeId: number; winningNumbers: { drawNum
 async function queryRange(start: string, end: string, attempt = 1): Promise<RawDraw[]> {
   const query = `{ winningNumbersForDateRange(dateRange: { start: "${start}", end: "${end}" }) { drawDate gameTypeId winningNumbers { drawNumbers } } }`;
   try {
-    const res = await fetch(API, {
+    const res = await fetchWithTimeout(API, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -185,7 +186,7 @@ async function main() {
       a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
     );
     if (rows.length === 0) throw new Error(`${g}: no draws — refusing to write empty CSV`);
-    writeFileSync(join(OUT_DIR, `${g}.csv`), csvFor(rows, positions));
+    writeFileAtomic(join(OUT_DIR, `${g}.csv`), csvFor(rows, positions));
     console.log(
       `  ${g}  ${rows.length.toLocaleString()} draws (+${(merged[g].size - existing[g]).toLocaleString()} new)  ${rows[rows.length - 1]?.iso} → ${rows[0]?.iso}`,
     );

@@ -11,3 +11,6 @@ next-env.d.ts
 exports/
 playwright-report/
 test-results/
+
+# Intermediate output of research/validation/history_audit.py
+research/validation/superseded_values.csv

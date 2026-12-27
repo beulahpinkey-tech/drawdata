@@ -26,6 +26,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const CACHE_DIR = join(ROOT, ".cache", "nj");
@@ -105,7 +106,7 @@ async function fetchYear(
     `&date-from=${dateFrom}&date-to=${dateTo}` +
     `&status=CLOSED&page=0&size=2000`;
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       headers: {
         accept: "application/json, text/plain, */*",
         "user-agent":
@@ -216,8 +217,8 @@ async function main() {
   buckets.pick3.sort(sortFn);
   buckets.pick4.sort(sortFn);
 
-  writeFileSync(join(OUT_DIR, "pick3.csv"), csvFor(buckets.pick3, 3));
-  writeFileSync(join(OUT_DIR, "pick4.csv"), csvFor(buckets.pick4, 4));
+  writeFileAtomic(join(OUT_DIR, "pick3.csv"), csvFor(buckets.pick3, 3));
+  writeFileAtomic(join(OUT_DIR, "pick4.csv"), csvFor(buckets.pick4, 4));
 
   const first3 = buckets.pick3[buckets.pick3.length - 1]?.iso ?? "—";
   const last3 = buckets.pick3[0]?.iso ?? "—";

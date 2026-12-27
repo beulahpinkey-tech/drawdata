@@ -35,12 +35,12 @@
  */
 
 import {
-  writeFileSync,
   mkdirSync,
   existsSync,
   readFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 // Socrata API. $limit needs to exceed total row count (~2,500 since
 // 2002 — 50k is safe headroom).
@@ -94,7 +94,7 @@ function lineFor(d: Draw): string {
 async function fetchNy(attempt = 1): Promise<NyRow[]> {
   const MAX = 4;
   try {
-    const res = await fetch(NY_BASE, {
+    const res = await fetchWithTimeout(NY_BASE, {
       headers: { accept: "application/json", "user-agent": UA },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
@@ -142,7 +142,7 @@ function normalizeNy(rows: NyRow[]): { draws: Draw[]; skipped: number } {
 async function fetchLatest(attempt = 1): Promise<Draw> {
   const MAX = 3;
   try {
-    const res = await fetch(MM_LATEST, {
+    const res = await fetchWithTimeout(MM_LATEST, {
       headers: { accept: "application/json, text/xml, */*", "user-agent": UA },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
@@ -201,7 +201,7 @@ function writeCsv(draws: Draw[]): void {
   const sorted = [...draws].sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
   const lines = [TITLE, HEADER, ...sorted.map(lineFor)];
   mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(OUT_PATH, lines.join("\n") + "\n");
+  writeFileAtomic(OUT_PATH, lines.join("\n") + "\n");
 }
 
 // ─── Orchestration ────────────────────────────────────────────────
@@ -245,7 +245,7 @@ async function main() {
       .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0))
       .map((x) => x.l);
     mkdirSync(OUT_DIR, { recursive: true });
-    writeFileSync(OUT_PATH, [TITLE, HEADER, ...lines].join("\n") + "\n");
+    writeFileAtomic(OUT_PATH, [TITLE, HEADER, ...lines].join("\n") + "\n");
     console.log(
       `  NY down → merged latest draw ${latest.ddmmyyyy} from megamillions.com ` +
         `(${had ? "already present, refreshed" : "NEW"}). ${existing.size.toLocaleString()} total rows preserved.`,

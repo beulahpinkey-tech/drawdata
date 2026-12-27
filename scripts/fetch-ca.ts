@@ -36,8 +36,10 @@
  * Run:  npm run fetch:ca
  */
 
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
+import { labelTwiceDaily } from "./ca-streams";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "ca");
@@ -78,7 +80,7 @@ const UA =
 async function fetchPage(ep: Endpoint, page: number, attempt = 1): Promise<RawDraw[]> {
   const url = `${BASE}/${ep.gameId}/${page}/${PAGE_SIZE}`;
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       headers: {
         accept: "application/json, text/plain, */*",
         "user-agent": UA,
@@ -181,24 +183,27 @@ async function fetchGame(ep: Endpoint): Promise<{ rows: Row[]; malformed: number
     }
   }
 
+  const kept = [...byDate].flatMap(([iso, draws]) => draws.map((d) => ({ iso, d })));
+  // Daily 4 is evening-only; Daily 3 streams come from the draw number.
+  const labels =
+    ep.drawsPerDay === 2
+      ? labelTwiceDaily(kept.map(({ iso, d }) => ({ iso, drawNumber: d.DrawNumber ?? NaN })))
+      : kept.map(() => "Evening" as const);
+
   const rows: Row[] = [];
-  for (const [iso, draws] of byDate) {
-    const [yyyy, mo, dd] = iso.split("-");
-    const ddmmyyyy = `${dd}-${mo}-${yyyy}`;
-    // Ascending DrawNumber = chronological within the date (see note 3).
-    const ordered = draws.slice().sort((a, b) => (a.DrawNumber ?? 0) - (b.DrawNumber ?? 0));
-    ordered.forEach((d, i) => {
-      const digits = digitsOf(d, ep.positions);
-      if (!digits) {
-        malformed++;
-        return;
-      }
-      // Single-draw games (and any lone historical draw) are the evening one.
-      const stream: "Midday" | "Evening" =
-        ep.drawsPerDay === 2 && ordered.length > 1 && i === 0 ? "Midday" : "Evening";
-      rows.push({ iso, ddmmyyyy, stream, digits });
-    });
-  }
+  kept.forEach(({ iso, d }, i) => {
+    const digits = digitsOf(d, ep.positions);
+    const stream = labels[i];
+    if (!digits) {
+      malformed++;
+    } else if (!stream) {
+      // Never guess a stream: skip it, the next run sees more context.
+      console.warn(`\n::warning::CA ${ep.game} ${iso} draw ${d.DrawNumber}: can't tell midday from evening; skipped`);
+    } else {
+      const [yyyy, mo, dd] = iso.split("-");
+      rows.push({ iso, ddmmyyyy: `${dd}-${mo}-${yyyy}`, stream, digits });
+    }
+  });
   return { rows, malformed, truncated };
 }
 
@@ -242,7 +247,7 @@ async function main() {
       a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
     );
     if (rows.length === 0) throw new Error(`${ep.game}: no draws — refusing to write empty CSV`);
-    writeFileSync(join(OUT_DIR, `${ep.game}.csv`), csvFor(rows, ep.positions));
+    writeFileAtomic(join(OUT_DIR, `${ep.game}.csv`), csvFor(rows, ep.positions));
 
     const added = merged.size - existingCount;
     process.stdout.write(

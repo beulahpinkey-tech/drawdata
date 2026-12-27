@@ -30,8 +30,9 @@
  * Run:  npm run fetch:ny  [-- --from 1980]
  */
 
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "ny");
@@ -96,7 +97,7 @@ async function fetchPage(offset: number, attempt = 1): Promise<RawRow[]> {
     $offset: String(offset),
   });
   try {
-    const res = await fetch(`${BASE}?${qs}`, {
+    const res = await fetchWithTimeout(`${BASE}?${qs}`, {
       headers: {
         accept: "application/json",
         "user-agent": "DrawData/1.0 (NewYork-lottery-analytics; +https://draw-data.com)",
@@ -187,7 +188,7 @@ async function main() {
       a.iso !== b.iso ? (a.iso < b.iso ? 1 : -1) : a.stream === "Evening" ? -1 : 1,
     );
     if (rows.length === 0) throw new Error(`${game}: no draws — refusing to write empty CSV`);
-    writeFileSync(join(OUT_DIR, `${game}.csv`), csvFor(rows, positions));
+    writeFileAtomic(join(OUT_DIR, `${game}.csv`), csvFor(rows, positions));
     const added = merged.size - existingCount[game];
     console.log(
       `  ${game.padEnd(6)} ${merged.size.toLocaleString().padStart(7)} draws ` +

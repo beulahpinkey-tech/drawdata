@@ -24,8 +24,9 @@
  * Run:  npm run fetch:wa  [-- --force]
  */
 
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeFileAtomic, fetchWithTimeout } from "./io";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "data", "wa");
@@ -56,7 +57,7 @@ function parseDate(s: string): { iso: string; ddmmyyyy: string } | null {
 
 async function fetchHtml(attempt = 1): Promise<string> {
   try {
-    const res = await fetch(URL, {
+    const res = await fetchWithTimeout(URL, {
       headers: {
         "user-agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
@@ -132,7 +133,7 @@ async function main() {
   if (merged.size === 0) throw new Error("no draws parsed — refusing to write empty CSV");
 
   const rows = [...merged.values()].sort((a, b) => (a.iso < b.iso ? 1 : -1)); // newest first
-  writeFileSync(join(OUT_DIR, "pick3.csv"), csvFor(rows));
+  writeFileAtomic(join(OUT_DIR, "pick3.csv"), csvFor(rows));
 
   const added = merged.size - existingCount;
   console.log(

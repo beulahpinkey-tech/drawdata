@@ -1,0 +1,128 @@
+date,commit,file,rows_before,rows_after,removed,changed,relabelled,subject,examples
+2026-05-27,d2084a81,data/megamillions.csv,1707,0,1707,0,0,Refresh draws through 2026-05-27 + tolerant CSV loader,"removed: 2026-05-22  22 54 3 34 61 8, 2026-05-19  56 26 34 10 64 6, 2026-05-15  52 23 17 61 25 3"
+2026-05-27,d2084a81,data/wi/powerball.csv,3806,3807,0,2546,0,Refresh draws through 2026-05-27 + tolerant CSV loader,"changed: 2026-05-23  41 4 66 48 16 26 2x $131.00M => 4 16 41 48 66 26 2x $131.00M, 2026-05-20  10 57 46 30 28 25 3x $113.00M => 10 28 30 46 57 25 3x $113.00M, 2026-05-18  13 4 34 61 65 12 2x $100.00M => 4 13 34 61 65 12 2x $100.00M"
+2026-05-29,f13db1c6,data/wi/powerball.csv,3807,3808,0,3807,0,Refresh draws YYYY-MM-DD,"changed: 2026-05-25  17 32 48 60 64 10 2x $141.00M => 17 32 48 60 64 10 2x, 2026-05-23  4 16 41 48 66 26 2x $131.00M => 4 16 41 48 66 26 2x, 2026-05-20  10 28 30 46 57 25 3x $113.00M => 10 28 30 46 57 25 3x"
+2026-05-30,504a895c,data/pa/pick3.csv,25916,25655,263,0,0,Merge branch 'main' of https://github.com/beulahpinkey-tech/drawdata,"removed: 1977-12-31 Evening 9 7 1, 1977-12-30 Evening 6 0 9, 1977-12-29 Evening 3 3 0"
+2026-05-30,504a895c,data/pa/pick4.csv,23396,13382,10015,0,0,Merge branch 'main' of https://github.com/beulahpinkey-tech/drawdata,"removed: 2026-05-28 Midday 7 1 4 2, 2026-05-27 Midday 6 0 7 9, 2026-05-26 Midday 2 4 7 3"
+2026-05-31,e8b85112,data/wi/megamillions.csv,1708,2506,6,1583,0,feat: auto-fetch Mega Millions from NY Open Data,"changed: 2025-04-04  11 28 35 37 69 25 2x => 11 28 35 37 69 25 2, 2025-04-01  11 12 21 29 49 3 2x => 11 12 21 29 49 3 2, 2025-03-28  2 9 31 60 63 23 5x => 2 9 31 60 63 23 5; removed: 2024-05-03  6 13 15 53 56 11 2x, 2022-04-29  9 11 34 49 66 15 2x, 2020-05-26  34 52 58 59 62 4 3x"
+2026-05-31,67ffbb03,data/wi/powerball.csv,3808,3809,0,2674,0,data: WI+PB through May 30; fix PA cache + MM guard + bot refreshes MM,"changed: 2026-05-27  5 14 21 31 51 13 4x => 5 14 21 31 51 13, 2026-05-25  17 32 48 60 64 10 2x => 17 32 48 60 64 10, 2026-05-23  4 16 41 48 66 26 2x => 4 16 41 48 66 26"
+2026-06-02,d30668cc,data/wi/megamillions.csv,2506,1709,803,1701,0,fix(seo): poster + noindex on hero video — resolves Search Console warning,"changed: 2026-05-29  19 24 47 59 65 7 => 19 59 24 65 47 7, 2026-05-26  1 5 49 51 59 7 => 5 51 1 49 59 7, 2026-05-22  3 22 34 54 61 8 => 22 54 3 34 61 8; removed: 2010-01-29  1 10 22 23 38 19, 2010-01-26  7 8 38 39 48 22, 2010-01-22  8 13 27 28 52 9"
+2026-06-02,d30668cc,data/wi/powerball.csv,3809,3810,0,2549,0,fix(seo): poster + noindex on hero video — resolves Search Console warning,"changed: 2026-05-30  1 27 35 44 52 12 => 52 44 35 1 27 12, 2026-05-27  5 14 21 31 51 13 => 5 21 51 31 14 13, 2026-05-25  17 32 48 60 64 10 => 32 60 17 48 64 10"
+2026-06-03,f14947cf,data/wi/powerball.csv,3810,3810,0,2556,0,"feat: isolation verifier, Excel-friendly exports, freshness + size guards","changed: 2026-06-01  47 42 57 2 58 14 => 2 7 35 44 57 25, 2026-05-30  52 44 35 1 27 12 => 4 27 65 66 69 4, 2026-05-27  5 21 51 31 14 13 => 4 9 43 62 68 3"
+2026-06-03,7c9f3dc6,data/nj/pick3.csv,8195,8193,8,0,0,TEXAS DRAW,"removed: 2022-12-31 Evening 2 1 3, 2022-12-31 Midday 3 6 5, 2020-12-31 Evening 4 2 9"
+2026-06-03,7c9f3dc6,data/nj/pick4.csv,8197,8189,10,0,0,TEXAS DRAW,"removed: 2024-12-31 Evening 4 6 6 5, 2024-12-31 Midday 1 1 9 8, 2023-12-31 Evening 5 1 7 6"
+2026-06-03,7c9f3dc6,data/wi/megamillions.csv,1709,2507,6,1701,0,TEXAS DRAW,"changed: 2026-05-29  19 59 24 65 47 7 => 19 24 47 59 65 7, 2026-05-26  5 51 1 49 59 7 => 1 5 49 51 59 7, 2026-05-22  22 54 3 34 61 8 => 3 22 34 54 61 8; removed: 2024-05-03  13 53 15 56 6 11 2x, 2022-04-29  49 34 66 9 11 15 2x, 2020-05-26  58 59 34 52 62 4 3x"
+2026-06-03,7c9f3dc6,data/wi/pick3.csv,14506,100,14408,0,0,TEXAS DRAW,"removed: 2026-04-14 Midday 7 3 4, 2026-04-13 Evening 1 2 6, 2026-04-13 Midday 1 4 1"
+2026-06-03,7c9f3dc6,data/wi/pick4.csv,12667,100,12569,0,0,TEXAS DRAW,"removed: 2026-04-14 Midday 7 9 6 8, 2026-04-13 Evening 6 1 4 6, 2026-04-13 Midday 8 8 3 6"
+2026-07-01,2caf7679,data/pa/pick3.csv,25946,25926,55,0,0,Merge remote-tracking branch 'origin/main' into UI-Change,"removed: 2013-05-05 Midday 0 7 9, 2013-04-09 Evening 8 4 4, 2013-04-03 Midday 0 5 9"
+2026-07-01,2caf7679,data/pa/pick4.csv,23426,23415,46,0,0,Merge remote-tracking branch 'origin/main' into UI-Change,"removed: 2013-05-15 Evening 3 6 9 6, 2013-04-20 Evening 5 7 3 6, 2013-04-15 Midday 4 3 0 4"
+2026-09-08,03427bbc,data/nc/pick3.csv,13932,13925,7,0,0,"security: assessment + fixes (data-integrity, CSP honesty, Lab domain)","removed: 2026-07-22 null 2 7 8, 2025-11-24 null 5 3 9, 2025-11-10 null 8 4 7"
+2026-09-08,d1758de3,data/ca/pick3.csv,407,409,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-07 Evening->Midday 2 0 2
+2026-09-09,9ada3354,data/ca/pick3.csv,409,410,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-08 Evening->Midday 1 0 2
+2026-09-10,1cde3f6e,data/ca/pick3.csv,411,412,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-09 Evening->Midday 3 5 6
+2026-09-11,78869a08,data/ca/pick3.csv,413,414,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-10 Evening->Midday 4 7 2
+2026-09-12,2b137600,data/ca/pick3.csv,415,416,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-11 Evening->Midday 1 4 2
+2026-09-13,7ef40d9f,data/ca/pick3.csv,417,418,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-12 Evening->Midday 5 9 4
+2026-09-14,35190f0f,data/ca/pick3.csv,419,420,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-13 Evening->Midday 2 3 6
+2026-09-15,2ebd5c70,data/ca/pick3.csv,421,422,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-14 Evening->Midday 0 3 0
+2026-09-16,81ee1de4,data/ca/pick3.csv,423,424,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-15 Evening->Midday 1 4 5
+2026-09-17,489e05ea,data/ca/pick3.csv,425,426,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-16 Evening->Midday 0 1 2
+2026-09-18,484657f2,data/ca/pick3.csv,427,428,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-17 Evening->Midday 6 4 9
+2026-09-19,2af4d26e,data/ca/pick3.csv,429,430,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-18 Evening->Midday 0 1 9
+2026-09-20,b8f4fc92,data/ca/pick3.csv,431,432,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-19 Evening->Midday 9 4 9
+2026-09-21,c408b9f4,data/ca/pick3.csv,433,434,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-20 Evening->Midday 4 9 5
+2026-09-22,8b9b0a7e,data/ca/pick3.csv,435,436,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-21 Evening->Midday 1 5 1
+2026-09-23,1ea9a33c,data/ca/pick3.csv,437,438,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-22 Evening->Midday 4 3 5
+2026-09-23,3691965a,data/ny/pick3.csv,25741,25741,0,2,0,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,"changed: 1985-02-14 Evening 4 0 5 => 0 1 3, 1982-01-27 Evening 7 0 3 => 3 8 7"
+2026-09-24,f3194a23,data/ca/pick3.csv,439,440,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-23 Evening->Midday 5 4 5
+2026-09-24,1c053bd5,data/ny/pick3.csv,25741,25743,0,1,0,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,changed: 1982-01-27 Evening 3 8 7 => 7 0 3
+2026-09-24,1c053bd5,data/ny/pick4.csv,24918,24920,0,7,0,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,"changed: 2011-04-27 Midday 0 1 0 0 => 7 1 0 0, 2009-07-02 Midday 0 1 0 0 => 4 1 0 0, 2007-06-10 Midday 0 0 0 0 => 8 0 0 0"
+2026-09-25,d8f40633,data/ca/pick3.csv,441,442,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-24 Evening->Midday 2 1 1
+2026-09-26,f6bc27d1,data/ca/pick3.csv,443,444,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-25 Evening->Midday 8 4 1
+2026-09-26,4fb47336,data/wi/powerball.csv,3859,3859,0,797,0,"fix(powerball): take the main draw, not Double Play","changed: 2026-09-23  10 17 19 21 40 6 => 5 15 26 29 30 14, 2026-09-21  3 9 16 26 32 2 => 2 7 9 17 58 20, 2026-09-19  13 30 33 49 53 7 => 18 30 41 45 68 10"
+2026-09-27,f1fd978a,data/ca/pick3.csv,445,446,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-26 Evening->Midday 5 1 0
+2026-09-28,fb5ee499,data/ca/pick3.csv,447,448,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-27 Evening->Midday 8 9 5
+2026-09-29,3b3397ad,data/ca/pick3.csv,449,450,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-28 Evening->Midday 6 2 7
+2026-09-30,0ebf6c2d,data/ca/pick3.csv,451,452,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-09-29 Evening->Midday 9 7 2
+2026-10-02,75cd55bb,data/ca/pick3.csv,455,456,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-01 Evening->Midday 4 2 8
+2026-10-03,b7f5f83c,data/ca/pick3.csv,457,458,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-02 Evening->Midday 3 8 0
+2026-10-04,32b4e275,data/ca/pick3.csv,459,460,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-03 Evening->Midday 1 6 1
+2026-10-05,409f48a3,data/ca/pick3.csv,461,462,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-04 Evening->Midday 2 7 2
+2026-10-06,d3b935fe,data/ca/pick3.csv,463,464,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-05 Evening->Midday 3 3 2
+2026-10-07,4343e6c0,data/ca/pick3.csv,465,466,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-06 Evening->Midday 0 9 0
+2026-10-08,6acf8368,data/ca/pick3.csv,467,468,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-07 Evening->Midday 2 5 8
+2026-10-09,fc31a225,data/ca/pick3.csv,469,470,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-08 Evening->Midday 4 3 4
+2026-10-10,944e97de,data/ca/pick3.csv,471,472,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-09 Evening->Midday 2 6 2
+2026-10-11,f58d2696,data/ca/pick3.csv,473,474,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-10 Evening->Midday 9 0 8
+2026-10-12,d77a7768,data/ca/pick3.csv,475,476,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-11 Evening->Midday 1 7 2
+2026-10-13,91f9f739,data/ca/pick3.csv,477,478,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-12 Evening->Midday 5 5 7
+2026-10-14,f4f92cbb,data/ca/pick3.csv,479,480,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-13 Evening->Midday 5 0 4
+2026-10-15,51a9e193,data/ca/pick3.csv,481,482,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-14 Evening->Midday 0 0 0
+2026-10-16,cefd5724,data/ca/pick3.csv,483,484,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-15 Evening->Midday 0 7 8
+2026-10-17,d8c6a27a,data/ca/pick3.csv,485,486,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-16 Evening->Midday 7 3 9
+2026-10-18,3bf07e69,data/ca/pick3.csv,487,488,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-17 Evening->Midday 0 2 9
+2026-10-19,510e3056,data/ca/pick3.csv,489,490,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-18 Evening->Midday 4 5 9
+2026-10-20,c4addbd2,data/ca/pick3.csv,491,492,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-19 Evening->Midday 3 9 1
+2026-10-21,f4ee1d29,data/ca/pick3.csv,493,494,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-20 Evening->Midday 0 9 4
+2026-10-22,5876d5d9,data/ca/pick3.csv,495,496,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-21 Evening->Midday 8 5 7
+2026-10-23,38570239,data/ca/pick3.csv,497,498,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-22 Evening->Midday 0 1 3
+2026-10-24,623597c9,data/ca/pick3.csv,499,500,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-23 Evening->Midday 0 5 9
+2026-10-25,9c34568d,data/ca/pick3.csv,501,503,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-24 Evening->Midday 0 2 5
+2026-10-26,1fbcc801,data/ca/pick3.csv,503,504,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-25 Evening->Midday 7 4 1
+2026-10-27,90e89d44,data/ca/pick3.csv,505,506,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-26 Evening->Midday 3 5 0
+2026-10-28,48c13515,data/ca/pick3.csv,507,508,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-27 Evening->Midday 9 4 3
+2026-10-29,362ca512,data/ca/pick3.csv,509,510,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-28 Evening->Midday 9 8 6
+2026-10-30,d03cf7d5,data/ca/pick3.csv,511,512,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-29 Evening->Midday 0 3 6
+2026-10-31,4f9a8399,data/ca/pick3.csv,513,514,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-30 Evening->Midday 8 6 0
+2026-11-01,a89854a2,data/ca/pick3.csv,515,516,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-10-31 Evening->Midday 3 8 3
+2026-11-02,7ed622ec,data/ca/pick3.csv,517,518,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-01 Evening->Midday 5 8 1
+2026-11-03,17b93455,data/ca/pick3.csv,519,520,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-02 Evening->Midday 0 6 7
+2026-11-04,4d0fed19,data/ca/pick3.csv,521,522,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-03 Evening->Midday 3 4 2
+2026-11-05,b62ebf7c,data/ca/pick3.csv,523,524,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-04 Evening->Midday 5 5 1
+2026-11-06,528b3af6,data/ca/pick3.csv,525,526,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-05 Evening->Midday 4 3 2
+2026-11-07,17a9ea1c,data/ca/pick3.csv,527,528,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-06 Evening->Midday 0 9 2
+2026-11-08,e255ad9a,data/ca/pick3.csv,529,530,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-07 Evening->Midday 9 4 9
+2026-11-09,abfd5a89,data/ca/pick3.csv,531,532,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-08 Evening->Midday 2 7 7
+2026-11-10,5af131f2,data/ca/pick3.csv,533,534,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-09 Evening->Midday 4 6 3
+2026-11-11,e5358cff,data/ca/pick3.csv,535,536,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-10 Evening->Midday 8 6 7
+2026-11-12,bd3c9d3e,data/ca/pick3.csv,537,538,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-11 Evening->Midday 3 2 8
+2026-11-13,91b41564,data/ca/pick3.csv,539,540,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-12 Evening->Midday 1 3 3
+2026-11-14,feee7cfd,data/ca/pick3.csv,541,542,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-13 Evening->Midday 1 6 4
+2026-11-15,73689a18,data/ca/pick3.csv,543,544,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-14 Evening->Midday 6 0 3
+2026-11-16,5915218a,data/ca/pick3.csv,545,546,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-15 Evening->Midday 9 0 9
+2026-11-17,d4db21d7,data/ca/pick3.csv,547,548,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-16 Evening->Midday 9 3 2
+2026-11-17,bef33e33,data/tx/pick3.csv,18038,26297,0,0,10347,fix(tx): include all four Texas daily draws; relabel Night; merge-only writer,"relabelled: 2026-11-16 Evening->Night 0 6 2, 2026-11-14 Evening->Night 9 1 9, 2026-11-13 Evening->Night 8 1 0"
+2026-11-17,bef33e33,data/tx/pick4.csv,11978,20237,0,0,5989,fix(tx): include all four Texas daily draws; relabel Night; merge-only writer,"relabelled: 2026-11-16 Evening->Night 4 8 4 8, 2026-11-14 Evening->Night 3 0 0 8, 2026-11-13 Evening->Night 0 9 1 9"
+2026-11-18,1ab83459,data/ca/pick3.csv,549,550,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-17 Evening->Midday 4 7 7
+2026-11-19,ac0a407f,data/ca/pick3.csv,551,552,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-18 Evening->Midday 2 5 2
+2026-11-20,1b030130,data/ca/pick3.csv,553,554,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-19 Evening->Midday 5 3 4
+2026-11-21,32abbee1,data/ca/pick3.csv,555,556,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-20 Evening->Midday 4 9 4
+2026-11-22,b7e00cb7,data/ca/pick3.csv,557,558,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-21 Evening->Midday 3 9 8
+2026-11-23,295e31d1,data/ca/pick3.csv,559,560,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-22 Evening->Midday 3 3 0
+2026-11-26,6c1fb37d,data/ca/pick3.csv,565,566,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-25 Evening->Midday 1 6 3
+2026-11-27,1c2a175c,data/ca/pick3.csv,567,568,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-26 Evening->Midday 3 9 2
+2026-11-28,9d619790,data/ca/pick3.csv,569,570,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-27 Evening->Midday 4 8 6
+2026-11-29,732026fe,data/ca/pick3.csv,571,572,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-28 Evening->Midday 9 0 0
+2026-11-30,05bbf631,data/ca/pick3.csv,573,574,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-11-29 Evening->Midday 9 6 8
+2026-12-02,59aaca56,data/ca/pick3.csv,577,578,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-01 Evening->Midday 9 6 8
+2026-12-05,99b7f972,data/ca/pick3.csv,583,584,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-04 Evening->Midday 1 0 2
+2026-12-06,7403257f,data/ca/pick3.csv,585,586,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-05 Evening->Midday 3 8 9
+2026-12-07,e65747be,data/ca/pick3.csv,587,588,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-06 Evening->Midday 9 1 4
+2026-12-12,24c911ef,data/ca/pick3.csv,597,598,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-11 Evening->Midday 8 4 4
+2026-12-15,a8fbdb8b,data/nc/pick3.csv,14151,14150,1,0,0,fix(data): file Wisconsin's pre-2020 single draw as Evening; drop NJ/NC duplicates,removed: 2026-12-09 Evening 6 5 9
+2026-12-15,a8fbdb8b,data/nj/pick3.csv,8581,8575,6,0,0,fix(data): file Wisconsin's pre-2020 single draw as Evening; drop NJ/NC duplicates,"removed: 2024-12-31 Evening 5 3 5, 2024-12-31 Midday 6 1 6, 2023-12-31 Evening 6 0 6"
+2026-12-15,a8fbdb8b,data/nj/pick4.csv,8577,8575,2,0,0,fix(data): file Wisconsin's pre-2020 single draw as Evening; drop NJ/NC duplicates,"removed: 2021-12-31 Evening 8 3 6 1, 2021-12-31 Midday 6 0 0 1"
+2026-12-15,a8fbdb8b,data/wi/pick3.csv,14859,14859,0,0,10110,fix(data): file Wisconsin's pre-2020 single draw as Evening; drop NJ/NC duplicates,"relabelled: 2020-06-13 Midday->Evening 5 2 8, 2020-06-12 Midday->Evening 1 5 1, 2020-06-11 Midday->Evening 3 5 7"
+2026-12-15,a8fbdb8b,data/wi/pick4.csv,13032,13032,0,0,8284,fix(data): file Wisconsin's pre-2020 single draw as Evening; drop NJ/NC duplicates,"relabelled: 2020-06-13 Midday->Evening 8 6 6 1, 2020-06-12 Midday->Evening 6 4 7 9, 2020-06-11 Midday->Evening 4 4 8 2"
+2026-12-15,f8bd9485,data/ca/pick3.csv,603,604,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-14 Evening->Midday 7 4 0
+2026-12-16,87a74a14,data/ca/pick3.csv,605,606,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-15 Evening->Midday 7 6 0
+2026-12-17,69f8bbbd,data/ca/pick3.csv,607,608,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-16 Evening->Midday 6 9 7
+2026-12-18,23c9b93b,data/ca/pick3.csv,609,610,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-17 Evening->Midday 2 4 8
+2026-12-19,848963d0,data/ca/pick3.csv,611,612,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-18 Evening->Midday 4 6 9
+2026-12-20,52d85da8,data/ca/pick3.csv,613,614,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-19 Evening->Midday 8 9 6
+2026-12-21,123b7f4a,data/ca/pick3.csv,615,616,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-20 Evening->Midday 3 5 1
+2026-12-22,3c92ff5e,data/ca/pick3.csv,617,618,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-21 Evening->Midday 4 5 5
+2026-12-23,dde57920,data/ca/pick3.csv,619,620,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-22 Evening->Midday 8 3 6
+2026-12-24,26b5a2ae,data/ca/pick3.csv,621,622,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-23 Evening->Midday 7 8 7
+2026-12-25,23c6b87e,data/ca/pick3.csv,623,624,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-24 Evening->Midday 5 5 6
+2026-12-26,f079b901,data/ca/pick3.csv,625,626,0,0,1,chore: refresh WI + PA + NJ + TX + NC + FL + WA + GA + MI + NY + CA + MA + CO + MD + MM + ,relabelled: 2026-12-25 Evening->Midday 2 6 9
