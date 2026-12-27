@@ -65,3 +65,21 @@ Lighthouse scores, LCP, INP, CLS, peak memory, Formula Lab execution time, and m
 - Mount the 3D background only on wide screens and only on devices without `prefers-reduced-data`, or after `requestIdleCallback`. Or render a static poster on phones.
 - Serve the hero video only on wide screens, re-encode it smaller (it is 5.8 MB), or replace it with the poster on `Save-Data` connections.
 - Measure again after each change, using the same command and profile, and add rows here; don't overwrite.
+
+## 2026-12-27 — batch 3 (local production build, emulated mobile, Lighthouse 12.8.2)
+
+| Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 42 | 100 | 96 | 100 | 5.8 s | 5,990 ms | 0.009 | 3,370 KB |
+| `/wi-pick3` | 38 | 100 | 96 | 100 | 6.8 s | 11,280 ms | 0.013 | 723 KB |
+| `/lab` | not measured | 100 | 96 | 100 | – | – | – | 673 KB |
+| `/combinations` | 38 | 100 | 96 | 100 | 6.5 s | 5,290 ms | 0.123 | 713 KB |
+| `/data` | 47 | 100 | 96 | 100 | 5.6 s | 2,180 ms | 0.001 | 593 KB |
+| `/randomness` | 45 | 100 | 96 | 100 | 5.8 s | 3,600 ms | 0 | 626 KB |
+| `/lab/experiments` (new) | 45 | 100 | 96 | 100 | 5.8 s | 3,750 ms | 0 | 604 KB |
+| `/research` (new) | 46 | 100 | 96 | 100 | 5.6 s | 6,920 ms | 0 | 614 KB |
+
+- `/lab`: Lighthouse failed twice to record a trace (`NO_NAVSTART`). The first four rows are from a second run, because the first failed the same way.
+- One run per page, with other work on the same computer during the second run, so TBT is noisy. It is not evidence of a regression or an improvement.
+- **Accessibility is 100 on all eight pages** (live before this batch: `/` 90, `/lab` 89). Fixed: missing names on two Lab controls, a heading level, label misuse, and the decorative footer wordmark, which is now drawn by CSS because it is decoration.
+- **The 95+ performance target is missed everywhere.** The cause has not changed: the site-wide 3D background.
