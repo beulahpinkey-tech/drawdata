@@ -1,25 +1,25 @@
 id,area,weight,local,validated,production,evidence,what_is_missing
-A1,Data integrity,5,5,5,0,"356,825 records pass research/validation/validate_records.py and scripts/data-quality.ts; counts agree",Not deployed
-A2,Data integrity,5,4.5,4.5,0,"0 invalid and 0 duplicate records in both validators; every known wrong value corrected","94 NC dates hold two unexplained results; live site still has the 27 wrong values and lacks 43 draws"
-A3,Data integrity,4,4,4,0,data/corrections.json (70 with evidence); tests/guard.test.ts,Not deployed
-A4,Data integrity,5,4.5,4.5,0,"368 of 368 classified in quality.json and data/gap-register.json",1 confirmed missing result (MA 2010-10-21)
-A5,Data integrity,6,0.95,0.95,0.95,"56,299 of 356,825 records (15.8%) compared with a second source","84.2% have no second source"
-B1,Ingestion,5,5,4,0,tests/guard.test.ts failure modes,Guard has not yet run in CI
-B2,Ingestion,3,3,3,0,scripts/io.ts writeFileAtomic in wired fetchers,Not deployed
-B3,Ingestion,3,3,3,0,Static audit of 16 wired fetchers (GA uses Playwright's own timeout),Not deployed
-B4,Ingestion,3,3,3,0,Guard tests with malformed and changed responses,Not deployed
-B5,Ingestion,3,3,3,0,/data#corrections and data/source-review.json,Not deployed
-B6,Ingestion,3,3,3,3,"/data freshness live; CI failed on stale PA and Powerball from 2026-12-21",
-C1,Mathematics,8,8,8,6,"crosscheck.py: 83 checks, 3,443 values, 0 mismatches; 138 of 138 unit tests",Live site lacks the observatory functions
-C2,Mathematics,4,4,3.5,2,"Lab interval, exact test and rules-tried correction; Patterns Bonferroni; Observatory Holm, BH and effect sizes","The Lab reports a rate difference, not a standardized effect size"
-C3,Mathematics,4,4,4,0,tests/stats.chisq.test.ts calibration; recorded seeds; SciPy agreement,Not deployed
+A1,Data integrity,5,5,5,5,"356,825 records pass research/validation/validate_records.py and scripts/data-quality.ts; counts agree",
+A2,Data integrity,5,4.5,4.5,4.5,0 invalid and 0 duplicate records in both validators; every known wrong value corrected,94 NC dates hold two unexplained results
+A3,Data integrity,4,4,4,4,data/corrections.json (70 with evidence); tests/guard.test.ts,
+A4,Data integrity,5,4.5,4.5,4.5,368 of 368 classified in quality.json and data/gap-register.json,1 confirmed missing result (MA 2010-10-21)
+A5,Data integrity,6,0.95,0.95,0.95,"56,299 of 356,825 records (15.8%) compared with a second source",84.2% have no second source
+B1,Ingestion,5,5,5,5,tests/guard.test.ts failure modes; guard and record check passed in CI run 53083469739 (2027-01-01),
+B2,Ingestion,3,3,3,3,scripts/io.ts writeFileAtomic in wired fetchers,
+B3,Ingestion,3,3,3,3,Static audit of 16 wired fetchers (GA uses Playwright's own timeout),
+B4,Ingestion,3,3,3,3,Guard tests with malformed and changed responses,
+B5,Ingestion,3,3,3,3,/data#corrections and data/source-review.json,
+B6,Ingestion,3,3,3,3,/data freshness live; CI failed on stale PA and Powerball from 2026-12-21,
+C1,Mathematics,8,8,8,8,"crosscheck.py: 83 checks, 3,443 values, 0 mismatches; 138 of 138 unit tests",
+C2,Mathematics,4,4,3.5,3.5,"Lab interval, exact test and rules-tried correction; Patterns Bonferroni; Observatory Holm, BH and effect sizes","The Lab reports a rate difference, not a standardized effect size"
+C3,Mathematics,4,4,4,4,tests/stats.chisq.test.ts calibration; recorded seeds; SciPy agreement,
 C4,Mathematics,4,4,4,4,Tests per game type and rule era,
-D1,Formula Lab,8,8,8,0,"/lab/experiments: all six, plus optional stopping; tests/lab.experiments.test.ts",Not deployed
-E1,Research,3,3,3,1,"/research, /randomness and /data in sitemap, 200 locally",Only /data is live
-E2,Research,3,3,3,0,/research/manifest.json and data-dictionary.json,Not deployed
-E3,Research,3,3,3,0,"CC0 and public-domain claims removed; tests/data-files.test.ts",Live site still claims CC0
+D1,Formula Lab,8,8,8,8,"/lab/experiments: all six, plus optional stopping; tests/lab.experiments.test.ts",
+E1,Research,3,3,3,3,"/research, /randomness and /data in sitemap, 200 locally",
+E2,Research,3,3,3,3,/research/manifest.json and data-dictionary.json,
+E3,Research,3,3,3,3,CC0 and public-domain claims removed; tests/data-files.test.ts,
 E4,Research,3,2,2,2,"Sitemap, robots, canonicals and crawler access checked",Owner: Search Console and Bing
-F1,Publication,5,5,5,0,"research/volume-06: re-run gives identical results; tests/volume-06.test.ts",Not published
+F1,Publication,5,5,5,5,research/volume-06: re-run gives identical results; tests/volume-06.test.ts; readable in the public repository,Not deposited; no licence chosen
 G1,Performance,3,0,0,0,No measured page reaches 95 on mobile,3D background and hero video (owner's design decision)
-G2,Performance,3,3,3,1.8,"Lighthouse accessibility 100 on 8 of 8 pages locally; live: 3 of 5 at 95+",Not deployed
-H1,Archive,4,4,4,0,docs/audit/MISSING_DATA_SOURCES.md,"The register is not on the live branch"
+G2,Performance,3,3,3,3,"Lighthouse accessibility 100 on 8 of 8 pages, local and live (2027-01-01)",
+H1,Archive,4,4,4,4,docs/audit/MISSING_DATA_SOURCES.md,

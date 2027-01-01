@@ -1,5 +1,7 @@
 # DrawData — project status
 
+**2027-01-01: batches 2 and 3 are live.** 357,107 records. Scorecard: local 89.95, validated 89.45, production 89.45 out of 100. The 90% target is still not met. The entry below is from before the deploy.
+
 ## 2026-12-27
 
 - **Branch:** `observatory/batch-1`. Batches 2 and 3 are committed there and **not deployed**.
