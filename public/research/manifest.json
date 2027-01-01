@@ -1,8 +1,8 @@
 {
  "name": "DrawData historical draw archive",
- "version": "2026-12-31-697d99a4",
+ "version": "2026-12-31-4c230e72",
  "checked": "2026-12-31",
- "records": 357099,
+ "records": 357107,
  "rights": "Each lottery publishes its results under its own terms. DrawData grants no licence to the underlying results. See https://draw-data.com/research#rights",
  "checksum": "SHA-256 of the normalized dataset file the site serves from",
  "datasets": [
@@ -10,21 +10,21 @@
    "id": "wi-pick3",
    "name": "Wisconsin Pick 3",
    "url": "https://draw-data.com/wi-pick3",
-   "records": 14910,
+   "records": 14912,
    "first": "1992-09-21",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "streams": [
     {
      "stream": "evening",
-     "records": 12519,
+     "records": 12520,
      "first": "1992-09-21",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     {
      "stream": "midday",
-     "records": 2391,
+     "records": 2392,
      "first": "2020-06-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -33,27 +33,27 @@
     "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
     "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
    },
-   "sha256": "654e2069a2527563609658d8fee8c585436bd89fbc30bd6343404380b07f4224"
+   "sha256": "5aa5b86d167d1326740dce3647573e16c8ab6836cf60b8ecd22487173110f04b"
   },
   {
    "id": "wi-pick4",
    "name": "Wisconsin Pick 4",
    "url": "https://draw-data.com/wi-pick4",
-   "records": 13090,
+   "records": 13092,
    "first": "1997-09-15",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "streams": [
     {
      "stream": "evening",
-     "records": 10699,
+     "records": 10700,
      "first": "1997-09-15",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     },
     {
      "stream": "midday",
-     "records": 2391,
+     "records": 2392,
      "first": "2020-06-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -62,7 +62,7 @@
     "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
     "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
    },
-   "sha256": "d6acd2222dc751201189c25b8b059f082acfb70afcf8f56ddded3e96ed429a5e"
+   "sha256": "7f40c02d809e3a7fcbae5787c722768c3a15e3ed9e83d62703a2c05908eb19c1"
   },
   {
    "id": "pa-pick3",
@@ -591,7 +591,7 @@
    "id": "ca-pick3",
    "name": "California Daily 3",
    "url": "https://draw-data.com/ca-pick3",
-   "records": 637,
+   "records": 638,
    "first": "2026-02-16",
    "last": "2026-12-31",
    "streams": [
@@ -603,9 +603,9 @@
     },
     {
      "stream": "evening",
-     "records": 318,
+     "records": 319,
      "first": "2026-02-16",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -614,21 +614,21 @@
     "method": "Public results API",
     "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
    },
-   "sha256": "7301c40c0669e15f233286a9257157b153f8135f7d7a3f70844e09422e5b828b"
+   "sha256": "31127762621b8dae44847de185d9e443b989c138e3a7892b7674c42c3f07fb2b"
   },
   {
    "id": "ca-pick4",
    "name": "California Daily 4",
    "url": "https://draw-data.com/ca-pick4",
-   "records": 319,
+   "records": 320,
    "first": "2026-02-15",
-   "last": "2026-12-30",
+   "last": "2026-12-31",
    "streams": [
     {
      "stream": "evening",
-     "records": 319,
+     "records": 320,
      "first": "2026-02-15",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -637,7 +637,7 @@
     "method": "Public results API",
     "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
    },
-   "sha256": "a23d00ff2637c2d0a3a3e9e62049a3b6823805ec8b51358425a3d295caa50a57"
+   "sha256": "d5bf901a18f88477c4d5238b22db4b9a25a870f560fc8378d54f9f416ded6fea"
   },
   {
    "id": "ma-pick4",
@@ -701,7 +701,7 @@
    "id": "md-pick3",
    "name": "Maryland Pick 3",
    "url": "https://draw-data.com/md-pick3",
-   "records": 641,
+   "records": 642,
    "first": "2026-02-14",
    "last": "2026-12-31",
    "streams": [
@@ -713,9 +713,9 @@
     },
     {
      "stream": "evening",
-     "records": 320,
+     "records": 321,
      "first": "2026-02-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -724,13 +724,13 @@
     "method": "Winning-numbers pages",
     "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
    },
-   "sha256": "709d2994be280fed8cab638b4bf822b5f20d5751a5ca3c6aaf6bf0648231d73f"
+   "sha256": "e30a11e16df25f0aa34944ab107a63cbe04123a47ba9411ec7f467acbca0ea62"
   },
   {
    "id": "md-pick4",
    "name": "Maryland Pick 4",
    "url": "https://draw-data.com/md-pick4",
-   "records": 641,
+   "records": 642,
    "first": "2026-02-14",
    "last": "2026-12-31",
    "streams": [
@@ -742,9 +742,9 @@
     },
     {
      "stream": "evening",
-     "records": 320,
+     "records": 321,
      "first": "2026-02-14",
-     "last": "2026-12-30"
+     "last": "2026-12-31"
     }
    ],
    "source": {
@@ -753,7 +753,7 @@
     "method": "Winning-numbers pages",
     "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
    },
-   "sha256": "295ba3858bac933f4e124c1f7c541af16741822f3c181ebd9259be6e07933bbd"
+   "sha256": "014bb7ff944e78d3d157123c0ec5d142d446a98334d6d02d737a5e167abcabc9"
   },
   {
    "id": "powerball",
