@@ -2,13 +2,22 @@
  "schema": 1,
  "files": {
   "data/ca/pick3.csv": {
-   "sha256": "51d8efff94118292a4750076dc84d3f8d78c7ddcf149b24c4d13bc2b6749ddff",
-   "bytes": 15694,
-   "rows": 638,
+   "sha256": "67f4646533c9b21a2f87dcb1c73e2cdfc49949e6e5591104368beeb7bc74664b",
+   "bytes": 15718,
+   "rows": 639,
    "first": "2026-02-16",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:41:44.221Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "67f4646533c9b21a",
+     "rows": 639,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:41:44.221Z",
      "sha256": "51d8efff94118292",
@@ -89,13 +98,22 @@
    ]
   },
   "data/co/pick3.csv": {
-   "sha256": "351899ded520eb6d44ebf129303146b45dced29062a123bab25de126b0c4786e",
-   "bytes": 213530,
-   "rows": 8687,
+   "sha256": "e3943cbd69bcb86d1fc42f4e455bc478e92a7b2b810ec2f982dbb4833d62901f",
+   "bytes": 213554,
+   "rows": 8688,
    "first": "2013-04-28",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "e3943cbd69bcb86d",
+     "rows": 8688,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "351899ded520eb6d",
@@ -118,13 +136,22 @@
    ]
   },
   "data/fl/pick3.csv": {
-   "sha256": "a579bd1561bb09395fecef257d62e93d9dcd4d71e1c84b65d46ed79da7ecf103",
-   "bytes": 53738,
-   "rows": 2191,
+   "sha256": "a7dc04b98a13cc2bf4bde8248bb614e37bc766628cadce03c240d39a9fe38267",
+   "bytes": 53762,
+   "rows": 2192,
    "first": "2024-01-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "a7dc04b98a13cc2b",
+     "rows": 2192,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "a579bd1561bb0939",
@@ -147,13 +174,22 @@
    ]
   },
   "data/fl/pick4.csv": {
-   "sha256": "223bc888c3d045decaeeba644ce0bee44f2ca4c06c0866ec50f58bedad1d2677",
-   "bytes": 58122,
-   "rows": 2191,
+   "sha256": "3148bec4180d9f386ce944eae1b0f8154abee37abd6f5bb04f9bbff6ec7fdb4a",
+   "bytes": 58148,
+   "rows": 2192,
    "first": "2024-01-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "3148bec4180d9f38",
+     "rows": 2192,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "223bc888c3d045de",
@@ -176,13 +212,22 @@
    ]
   },
   "data/ga/pick3.csv": {
-   "sha256": "ecf203e8ce28c8090144c246022784d6a005d39eeb0241456145f21688bce904",
-   "bytes": 627870,
-   "rows": 25801,
+   "sha256": "551e3bee16a1d367fb4aab3f8c434fad1bec76dd1710aa41d89c22fa5cc330f0",
+   "bytes": 627919,
+   "rows": 25803,
    "first": "1993-08-10",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "551e3bee16a1d367",
+     "rows": 25803,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "ecf203e8ce28c809",
@@ -214,13 +259,22 @@
    ]
   },
   "data/ga/pick4.csv": {
-   "sha256": "3455cb869d979d630796976889c135bf754c66c2b6618474d6ce7c151d2edf22",
-   "bytes": 618469,
-   "rows": 23506,
+   "sha256": "fc228923eb5808d4328e87a83c8655a2ebda2afdb843ec4d7830932ca862ec4c",
+   "bytes": 618522,
+   "rows": 23508,
    "first": "1997-04-06",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "fc228923eb5808d4",
+     "rows": 23508,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "3455cb869d979d63",
@@ -252,13 +306,22 @@
    ]
   },
   "data/ma/pick4.csv": {
-   "sha256": "0a7e967dd2ca80473b329eaa0c1e270606e8d7dfb0630d3f047acb8dc7e12cee",
-   "bytes": 657200,
-   "rows": 24589,
+   "sha256": "fd9f51d1081b85bb51dc800427d718dafa91f4ef9d35fd65f752463324cb1802",
+   "bytes": 657226,
+   "rows": 24590,
    "first": "1976-04-10",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "fd9f51d1081b85bb",
+     "rows": 24590,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "0a7e967dd2ca8047",
@@ -281,13 +344,22 @@
    ]
   },
   "data/md/pick3.csv": {
-   "sha256": "408ef64ebacc56df2d797b93cfd0c579113f7b70b46a306fa220993d495f98c8",
-   "bytes": 15789,
-   "rows": 642,
+   "sha256": "6055278538c75349beea7a6b124bab5e719ecd5750732ea80052a7372293a83c",
+   "bytes": 15813,
+   "rows": 643,
    "first": "2026-02-14",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:41:44.221Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "6055278538c75349",
+     "rows": 643,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:41:44.221Z",
      "sha256": "408ef64ebacc56df",
@@ -319,13 +391,22 @@
    ]
   },
   "data/md/pick4.csv": {
-   "sha256": "e8aff0cb6082d30a54137c257bc2ca1729db05cd78dc9620745d210fb2d28471",
-   "bytes": 17075,
-   "rows": 642,
+   "sha256": "f7ec3c5f121ef0bd94dc50c854a913e1906ec13e39046848e47da2edb4edcb35",
+   "bytes": 17101,
+   "rows": 643,
    "first": "2026-02-14",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:41:44.221Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "f7ec3c5f121ef0bd",
+     "rows": 643,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:41:44.221Z",
      "sha256": "e8aff0cb6082d30a",
@@ -357,13 +438,22 @@
    ]
   },
   "data/mi/pick3.csv": {
-   "sha256": "39e93d1659ddbc875ae8235ebc2b8248bd89e51c52d51e6a0595e5452e1eb7c1",
-   "bytes": 506182,
-   "rows": 20658,
+   "sha256": "0dc2e27ae23cc1439deebc041faaaf80ef3d9636b17b458bd1efc9fc60349c4b",
+   "bytes": 506231,
+   "rows": 20660,
    "first": "1998-01-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "0dc2e27ae23cc143",
+     "rows": 20660,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "39e93d1659ddbc87",
@@ -386,13 +476,22 @@
    ]
   },
   "data/mi/pick4.csv": {
-   "sha256": "d3ac8040fb517882c2d616d37ad35f55c7f0acd61f22ec2ce759d8653267d597",
-   "bytes": 547500,
-   "rows": 20658,
+   "sha256": "325b73fb14896c84c95c816de323f237c2c7826d63582304f720524ef89ce99c",
+   "bytes": 547553,
+   "rows": 20660,
    "first": "1998-01-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "325b73fb14896c84",
+     "rows": 20660,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "d3ac8040fb517882",
@@ -415,13 +514,22 @@
    ]
   },
   "data/nc/pick3.csv": {
-   "sha256": "d7dc4b2768595bef1fba92c7c4d8cea6f4e78b869011f7b442a7a232885f42a9",
-   "bytes": 347992,
-   "rows": 14185,
+   "sha256": "1ede13e5b6299fe7c2367d07f48a9d4accccd619551a11dfef986a952e5bfa69",
+   "bytes": 348016,
+   "rows": 14186,
    "first": "2006-10-06",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "1ede13e5b6299fe7",
+     "rows": 14186,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "d7dc4b2768595bef",
@@ -453,13 +561,22 @@
    ]
   },
   "data/nc/pick4.csv": {
-   "sha256": "73841833f31a0d40293e6c754aba833af8b61b3be46de8e54af1e806962e0158",
-   "bytes": 325166,
-   "rows": 12255,
+   "sha256": "755aa1e76215312e8e4561f2fde891d8f64c6a1122adb7c303a677703cbbb2c3",
+   "bytes": 325192,
+   "rows": 12256,
    "first": "2009-04-17",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "755aa1e76215312e",
+     "rows": 12256,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "73841833f31a0d40",
@@ -491,13 +608,22 @@
    ]
   },
   "data/nj/pick3.csv": {
-   "sha256": "827f71513ee923d8c4e043e9535e6ff38c365a02947babff6619f50a92bfd306",
-   "bytes": 210933,
-   "rows": 8607,
+   "sha256": "84aac73fbf5603c4abe97aa1a39afcec3b26a2ba7cd18a9c0bc0babed32b897d",
+   "bytes": 210957,
+   "rows": 8608,
    "first": "2015-03-09",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "84aac73fbf5603c4",
+     "rows": 8608,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "827f71513ee923d8",
@@ -520,13 +646,22 @@
    ]
   },
   "data/nj/pick4.csv": {
-   "sha256": "95bd5b8686d78385a83bd5ea9f48ad4142950c4b2e1c2cdcf69c7ec9367966ea",
-   "bytes": 228149,
-   "rows": 8607,
+   "sha256": "69f1a13d6d513b7de04577b90a9cd3a7d77c2d7d91e048725c0a7492315a5d65",
+   "bytes": 228175,
+   "rows": 8608,
    "first": "2015-03-09",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "69f1a13d6d513b7d",
+     "rows": 8608,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "95bd5b8686d78385",
@@ -625,13 +760,22 @@
    ]
   },
   "data/pa/pick3.csv": {
-   "sha256": "b119acbe17da3ddcf41e13a3c5ad1abd33545af9cb1f77ee2a85e5e6db6a1628",
-   "bytes": 648694,
-   "rows": 26295,
+   "sha256": "94ca8e892301360679054e90bc38382884aec790ef276e82710cf14df15303d1",
+   "bytes": 648743,
+   "rows": 26297,
    "first": "1977-03-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "94ca8e8923013606",
+     "rows": 26297,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "b119acbe17da3ddc",
@@ -669,13 +813,22 @@
    ]
   },
   "data/pa/pick4.csv": {
-   "sha256": "a8fe6c53d989ae1005ee5930681db6e88030f660518d931455acdfa10539cbd6",
-   "bytes": 633490,
-   "rows": 23784,
+   "sha256": "5057a6a17af890680a170f14a1dbe751fc45304bc1b7bd98ce3936af9f48e49f",
+   "bytes": 633543,
+   "rows": 23786,
    "first": "1980-11-22",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:20:26.042Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "5057a6a17af89068",
+     "rows": 23786,
+     "added": 2,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:20:26.042Z",
      "sha256": "a8fe6c53d989ae10",
@@ -713,13 +866,22 @@
    ]
   },
   "data/tx/pick3.csv": {
-   "sha256": "a40d5fba39d8e1852e76d75db1d199e8cb7037df28fb3c4238e114ecda047f03",
-   "bytes": 632851,
-   "rows": 26452,
+   "sha256": "dcee8ebec58394758a6a8fc141c794106da6928ff92f824c80a3c01abfab29c4",
+   "bytes": 632925,
+   "rows": 26455,
    "first": "1993-10-25",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "dcee8ebec5839475",
+     "rows": 26455,
+     "added": 3,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "a40d5fba39d8e185",
@@ -751,13 +913,22 @@
    ]
   },
   "data/tx/pick4.csv": {
-   "sha256": "34f10ea792fc2fe7b4906614afb04df8e9a9a9c8bee8410062e56401854bcd7e",
-   "bytes": 532559,
-   "rows": 20392,
+   "sha256": "a98e73f11e532be280f61040fb95356a8a5e6232a66cc6f3f6661b41c3d1c630",
+   "bytes": 532639,
+   "rows": 20395,
    "first": "2007-10-01",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T13:29:35.294Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "a98e73f11e532be2",
+     "rows": 20395,
+     "added": 3,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T13:29:35.294Z",
      "sha256": "34f10ea792fc2fe7",
@@ -868,13 +1039,22 @@
    ]
   },
   "data/wi/pick3.csv": {
-   "sha256": "7ba57e0be3c29e8c259f84131230423a6be97aef572ea2e2dc2d88111e5703c3",
-   "bytes": 370469,
-   "rows": 14912,
+   "sha256": "d2574361679f30a06f75858ab9066ed34dbf684398f954e5757136affab99863",
+   "bytes": 370493,
+   "rows": 14913,
    "first": "1992-09-21",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:41:44.221Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "d2574361679f30a0",
+     "rows": 14913,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:41:44.221Z",
      "sha256": "7ba57e0be3c29e8c",
@@ -915,13 +1095,22 @@
    ]
   },
   "data/wi/pick4.csv": {
-   "sha256": "8c7bc2d690dfe313e409c979a23663cd3101dc397d0f80555b46cd55189e74c0",
-   "bytes": 351155,
-   "rows": 13092,
+   "sha256": "1e7820096a37e977573604190f0f1c82b36b43ad3ecec7b8ae3d56dfc7a3607b",
+   "bytes": 351181,
+   "rows": 13093,
    "first": "1997-09-15",
-   "last": "2026-12-31",
-   "lastChangedAt": "2027-01-01T03:41:44.221Z",
+   "last": "2027-01-01",
+   "lastChangedAt": "2027-01-02T00:47:53.469Z",
    "history": [
+    {
+     "at": "2027-01-02T00:47:53.469Z",
+     "sha256": "1e7820096a37e977",
+     "rows": 13093,
+     "added": 1,
+     "removed": 0,
+     "changed": 0,
+     "examples": []
+    },
     {
      "at": "2027-01-01T03:41:44.221Z",
      "sha256": "8c7bc2d690dfe313",
