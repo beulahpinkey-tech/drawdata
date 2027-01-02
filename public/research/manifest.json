@@ -1,8 +1,8 @@
 {
  "name": "DrawData historical draw archive",
- "version": "2026-12-31-4c230e72",
- "checked": "2026-12-31",
- "records": 357107,
+ "version": "2027-01-01-6791e5b5",
+ "checked": "2027-01-02",
+ "records": 357172,
  "rights": "Each lottery publishes its results under its own terms. DrawData grants no licence to the underlying results. See https://draw-data.com/research#rights",
  "checksum": "SHA-256 of the normalized dataset file the site serves from",
  "datasets": [
@@ -10,9 +10,9 @@
    "id": "wi-pick3",
    "name": "Wisconsin Pick 3",
    "url": "https://draw-data.com/wi-pick3",
-   "records": 14912,
+   "records": 14913,
    "first": "1992-09-21",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
@@ -22,9 +22,9 @@
     },
     {
      "stream": "midday",
-     "records": 2392,
+     "records": 2393,
      "first": "2020-06-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -33,15 +33,15 @@
     "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
     "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
    },
-   "sha256": "5aa5b86d167d1326740dce3647573e16c8ab6836cf60b8ecd22487173110f04b"
+   "sha256": "d94fc3bf8c5d508a444c8248e926bc8372022d8d879de87cb7aa26e33b7a8a87"
   },
   {
    "id": "wi-pick4",
    "name": "Wisconsin Pick 4",
    "url": "https://draw-data.com/wi-pick4",
-   "records": 13092,
+   "records": 13093,
    "first": "1997-09-15",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
@@ -51,9 +51,9 @@
     },
     {
      "stream": "midday",
-     "records": 2392,
+     "records": 2393,
      "first": "2020-06-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -62,27 +62,27 @@
     "method": "Draw-history pages; pre-2026 history from the lottery's downloadable file",
     "limitation": "Single daily (6:15 PM) draw until 2020-06-14, filed as Evening."
    },
-   "sha256": "7f40c02d809e3a7fcbae5787c722768c3a15e3ed9e83d62703a2c05908eb19c1"
+   "sha256": "90164044f4050311097cdb80ba4108591c622c38656e9739a5c8484b50f76657"
   },
   {
    "id": "pa-pick3",
    "name": "Pennsylvania Pick 3",
    "url": "https://draw-data.com/pa-pick3",
-   "records": 26295,
+   "records": 26297,
    "first": "1977-03-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 17550,
+     "records": 17551,
      "first": "1977-03-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 8745,
+     "records": 8746,
      "first": "1997-02-03",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -91,27 +91,27 @@
     "method": "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",
     "limitation": null
    },
-   "sha256": "6ef146dca089f262e71721c17e7431598ecb90f663aca59349095eddb8827de9"
+   "sha256": "a44abd9f8be01826aebf4a80ae1e1f7ba7f5a58d6fc226a95d910a01b6ef8a6c"
   },
   {
    "id": "pa-pick4",
    "name": "Pennsylvania Pick 4",
    "url": "https://draw-data.com/pa-pick4",
-   "records": 23784,
+   "records": 23786,
    "first": "1980-11-22",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 15040,
+     "records": 15041,
      "first": "1980-11-22",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 8744,
+     "records": 8745,
      "first": "1997-02-04",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -120,27 +120,27 @@
     "method": "Public winning-numbers API (palottery.pa.gov/api/v1/lottery), incremental; history before Dec 2026 from the lottery's former yearly history files",
     "limitation": null
    },
-   "sha256": "3114b9fff4c6761cbbd9060f59c188340477901b37f0c6938759c06d7d50836a"
+   "sha256": "c8280bed1c380ca26a3a50e566eaff9220d47ebc3515d8fb2f80a69f8a4ac35f"
   },
   {
    "id": "nj-pick3",
    "name": "New Jersey Pick 3",
    "url": "https://draw-data.com/nj-pick3",
-   "records": 8607,
+   "records": 8609,
    "first": "2015-03-09",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 4304,
+     "records": 4305,
      "first": "2015-03-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 4303,
+     "records": 4304,
      "first": "2015-03-09",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -149,27 +149,27 @@
     "method": "Public draw-history API (per year)",
     "limitation": "Archive starts March 2015."
    },
-   "sha256": "07d234cb02ae6236eda3e94c69be0d142380990923289edfc4b66749dc65808b"
+   "sha256": "c4c49c4bd8f0ead2937265ea94c7df50c9b2f24dde83c3ba7c4d68eefab3804d"
   },
   {
    "id": "nj-pick4",
    "name": "New Jersey Pick 4",
    "url": "https://draw-data.com/nj-pick4",
-   "records": 8607,
+   "records": 8609,
    "first": "2015-03-09",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 4304,
+     "records": 4305,
      "first": "2015-03-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 4303,
+     "records": 4304,
      "first": "2015-03-09",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -178,39 +178,39 @@
     "method": "Public draw-history API (per year)",
     "limitation": "Archive starts March 2015."
    },
-   "sha256": "ccd25e9d4cdc6582db15b0628234d3709f85641955c23de30b9b9c2dbae9b589"
+   "sha256": "517cf9b495af8231cac32114c62919d96a181fdb80a7a04deba5ff32a900cf90"
   },
   {
    "id": "tx-pick3",
    "name": "Texas Pick 3",
    "url": "https://draw-data.com/tx-pick3",
-   "records": 26451,
+   "records": 26456,
    "first": "1993-10-25",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "night",
-     "records": 10389,
+     "records": 10391,
      "first": "1993-10-25",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 7726,
+     "records": 7727,
      "first": "2002-04-29",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "morning",
-     "records": 4168,
+     "records": 4169,
      "first": "2013-09-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 4168,
+     "records": 4169,
      "first": "2013-09-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -219,39 +219,39 @@
     "method": "Official CSV exports, one per daily draw",
     "limitation": null
    },
-   "sha256": "794885ed4567b3b82469b4729248230d4ea77b05a99b8b4dda1686d4653c810d"
+   "sha256": "93c5d7f861db939ce5e17f553d6e70cfa9e25de44d8b726f9dcda606c10c7f62"
   },
   {
    "id": "tx-pick4",
    "name": "Texas Daily 4",
    "url": "https://draw-data.com/tx-pick4",
-   "records": 20391,
+   "records": 20396,
    "first": "2007-10-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 6028,
+     "records": 6029,
      "first": "2007-10-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "night",
-     "records": 6027,
+     "records": 6029,
      "first": "2007-10-01",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "morning",
-     "records": 4168,
+     "records": 4169,
      "first": "2013-09-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 4168,
+     "records": 4169,
      "first": "2013-09-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -260,27 +260,27 @@
     "method": "Official CSV exports, one per daily draw",
     "limitation": null
    },
-   "sha256": "d5f790c9840d87971cf7bbe1575d5457cfb4035938882040268c4490befd3027"
+   "sha256": "541f46fdbbad94f4c709142ffc1c71338350e6589d9604d6013c3873f98ebb0f"
   },
   {
    "id": "nc-pick3",
    "name": "North Carolina Pick 3",
    "url": "https://draw-data.com/nc-pick3",
-   "records": 14184,
+   "records": 14187,
    "first": "2006-10-06",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 7485,
+     "records": 7487,
      "first": "2006-10-06",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 6699,
+     "records": 6700,
      "first": "2008-03-31",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -289,27 +289,27 @@
     "method": "Official CSV download",
     "limitation": "Lists two different Evening Pick 3 results on 94 dates in promotion months; the regular draw is not identified in the file."
    },
-   "sha256": "020b513a5b73e044e025e7e4d676ffa18f178da097f9d9e064eaa12daed3ddd3"
+   "sha256": "6038a5ebc81afcdd2f4151be799d63476b3f901cfa835cb6440a72bf5b0cf8a7"
   },
   {
    "id": "nc-pick4",
    "name": "North Carolina Pick 4",
    "url": "https://draw-data.com/nc-pick4",
-   "records": 12254,
+   "records": 12257,
    "first": "2009-04-17",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 6467,
+     "records": 6469,
      "first": "2009-04-17",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 5787,
+     "records": 5788,
      "first": "2011-02-27",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -318,27 +318,27 @@
     "method": "Official CSV download",
     "limitation": "Lists two different Evening Pick 3 results on 94 dates in promotion months; the regular draw is not identified in the file."
    },
-   "sha256": "470613edd156f23b14a6981cca66c2dbb5189dc9cae41b94c70e08a6d1f552bf"
+   "sha256": "528f0eef294840208371e436d2c063ee034f60ba5c3dbe05532c41be629de1ad"
   },
   {
    "id": "fl-pick3",
    "name": "Florida Pick 3",
    "url": "https://draw-data.com/fl-pick3",
-   "records": 2191,
+   "records": 2193,
    "first": "2024-01-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 1096,
+     "records": 1097,
      "first": "2024-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 1095,
+     "records": 1096,
      "first": "2024-01-01",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -347,27 +347,27 @@
     "method": "Results API used by the lottery's site",
     "limitation": "Two-year rolling window; earlier history not yet sourced."
    },
-   "sha256": "48d8a318f82b3b029fe4afe35745142b3d6f2d03f83776f6f6362775604834ce"
+   "sha256": "e1180b1ddc0b2fc708649f98987a3e2f97d1a1a30fb4b26cf598d1ac9babed12"
   },
   {
    "id": "fl-pick4",
    "name": "Florida Pick 4",
    "url": "https://draw-data.com/fl-pick4",
-   "records": 2191,
+   "records": 2193,
    "first": "2024-01-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 1096,
+     "records": 1097,
      "first": "2024-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 1095,
+     "records": 1096,
      "first": "2024-01-01",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -376,21 +376,21 @@
     "method": "Results API used by the lottery's site",
     "limitation": "Two-year rolling window; earlier history not yet sourced."
    },
-   "sha256": "3444211c4a0bf05e1db1e77de52a5314c443f2778493bcc23fc04825a9a9e44d"
+   "sha256": "aee00166101c3820264fb473a675e386ec196a07fe06000e0274b580184f7981"
   },
   {
    "id": "wa-pick3",
    "name": "Washington Daily Game",
    "url": "https://draw-data.com/wa-pick3",
-   "records": 375,
+   "records": 377,
    "first": "2025-12-21",
-   "last": "2026-12-30",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 375,
+     "records": 377,
      "first": "2025-12-21",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -399,33 +399,33 @@
     "method": "Past-drawings page",
     "limitation": "About 180 days available; history grows forward from Dec 2025."
    },
-   "sha256": "9ecec6c5ef3c15cde5e87d2bf7be833d864620a636394b6a034e1b5d996d4658"
+   "sha256": "db410afe60e51b6a8369707357f3d351fe74e10767d95c782633777b4f2eb805"
   },
   {
    "id": "ga-pick3",
    "name": "Georgia Cash 3",
    "url": "https://draw-data.com/ga-pick3",
-   "records": 25800,
+   "records": 25804,
    "first": "1993-08-10",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 12197,
+     "records": 12198,
      "first": "1993-08-10",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 9994,
+     "records": 9995,
      "first": "1998-01-12",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "night",
-     "records": 3609,
+     "records": 3611,
      "first": "2017-02-12",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -434,33 +434,33 @@
     "method": "Public Winning Numbers page, read in a headless browser (Sept 2026 onward); older history from the lottery's former public API",
     "limitation": null
    },
-   "sha256": "4c4435b4575369f1fb78b0140d7affa2ebba9df2c0aa45987a1b219d28ee6dd0"
+   "sha256": "22fbca2bd96c5b1f3b1cd909e3604fbc746daa677719e0b79dfebbdf0f0a6ec1"
   },
   {
    "id": "ga-pick4",
    "name": "Georgia Cash 4",
    "url": "https://draw-data.com/ga-pick4",
-   "records": 23505,
+   "records": 23509,
    "first": "1997-04-06",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 10862,
+     "records": 10863,
      "first": "1997-04-06",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 9034,
+     "records": 9035,
      "first": "2001-02-05",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "night",
-     "records": 3609,
+     "records": 3611,
      "first": "2017-02-12",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -469,27 +469,27 @@
     "method": "Public Winning Numbers page, read in a headless browser (Sept 2026 onward); older history from the lottery's former public API",
     "limitation": null
    },
-   "sha256": "d20738bc4285a383f7a30b4aaea18107b41c45013ea518486e68918bf5b3806d"
+   "sha256": "88f193ee4a1835690228e502c183bd58e87cbf2d5d3c50d6ed1bdad2d5c3ac06"
   },
   {
    "id": "mi-pick3",
    "name": "Michigan Daily 3",
    "url": "https://draw-data.com/mi-pick3",
-   "records": 20658,
+   "records": 20660,
    "first": "1998-01-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 10329,
+     "records": 10330,
      "first": "1998-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 10329,
+     "records": 10330,
      "first": "1998-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -498,27 +498,27 @@
     "method": "Public results API (monthly chunks)",
     "limitation": null
    },
-   "sha256": "bdf50bcaa02ab5dd4f56156c0f126a7fbdadeae099b04a7686a319e269e2aa95"
+   "sha256": "471d4645e44c0dc2753bdb0742acc396d78212e3fa040fa110bc555471ebe815"
   },
   {
    "id": "mi-pick4",
    "name": "Michigan Daily 4",
    "url": "https://draw-data.com/mi-pick4",
-   "records": 20658,
+   "records": 20660,
    "first": "1998-01-01",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 10329,
+     "records": 10330,
      "first": "1998-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 10329,
+     "records": 10330,
      "first": "1998-01-01",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -527,27 +527,27 @@
     "method": "Public results API (monthly chunks)",
     "limitation": null
    },
-   "sha256": "36195637d025e7dfd0c8f1a52a3a549cdd80e3fd92f815d49fa7e39a07b54a8e"
+   "sha256": "5b3e616def1ea3df80a94f2e204faa38ab66702f8a0c618c4b0a0c23bd00ace2"
   },
   {
    "id": "ny-pick3",
    "name": "New York Numbers",
    "url": "https://draw-data.com/ny-pick3",
-   "records": 25993,
+   "records": 25997,
    "first": "1980-09-02",
-   "last": "2026-12-30",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 16843,
+     "records": 16845,
      "first": "1980-09-02",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 9150,
+     "records": 9152,
      "first": "2001-12-02",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -556,27 +556,27 @@
     "method": "Socrata open-data API",
     "limitation": null
    },
-   "sha256": "94dbf5be8319f2e94182b4670d81522dbe48746a59d4128b03ca9b1fc94c4672"
+   "sha256": "d4465273b5fbef2020eff7d41e9497d9625a4d63ba2fedfc536ee1d9d543266a"
   },
   {
    "id": "ny-pick4",
    "name": "New York Win 4",
    "url": "https://draw-data.com/ny-pick4",
-   "records": 25170,
+   "records": 25174,
    "first": "1981-07-21",
-   "last": "2026-12-30",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 16020,
+     "records": 16022,
      "first": "1981-07-21",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 9150,
+     "records": 9152,
      "first": "2001-12-02",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -585,27 +585,27 @@
     "method": "Socrata open-data API",
     "limitation": null
    },
-   "sha256": "45cb7e546b9af631745514699d506a8e56ff5b7a041e80164900df2aed58be8e"
+   "sha256": "ef42f15a57f97861e401e9bff16cc25aa1c976c5b7415deeb47d29c6981e1309"
   },
   {
    "id": "ca-pick3",
    "name": "California Daily 3",
    "url": "https://draw-data.com/ca-pick3",
-   "records": 638,
+   "records": 640,
    "first": "2026-02-16",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 319,
+     "records": 320,
      "first": "2026-02-16",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 319,
+     "records": 320,
      "first": "2026-02-16",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -614,21 +614,21 @@
     "method": "Public results API",
     "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
    },
-   "sha256": "31127762621b8dae44847de185d9e443b989c138e3a7892b7674c42c3f07fb2b"
+   "sha256": "7bc9a81c7024cb7b613abcfa0d92fff075409873732f7c2940183366394bdf70"
   },
   {
    "id": "ca-pick4",
    "name": "California Daily 4",
    "url": "https://draw-data.com/ca-pick4",
-   "records": 320,
+   "records": 321,
    "first": "2026-02-15",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 320,
+     "records": 321,
      "first": "2026-02-15",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -637,27 +637,27 @@
     "method": "Public results API",
     "limitation": "Serves roughly the last six months only; history grows forward from our first collection (Feb 2026)."
    },
-   "sha256": "d5bf901a18f88477c4d5238b22db4b9a25a870f560fc8378d54f9f416ded6fea"
+   "sha256": "adba2adddc9ba953713d0ea8248b8491fb6363142e5e28af15e49ed5ffba2ec3"
   },
   {
    "id": "ma-pick4",
    "name": "Massachusetts The Numbers Game",
    "url": "https://draw-data.com/ma-pick4",
-   "records": 24589,
+   "records": 24592,
    "first": "1976-04-10",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 17809,
+     "records": 17811,
      "first": "1976-04-10",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 6780,
+     "records": 6781,
      "first": "2008-06-09",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -666,27 +666,27 @@
     "method": "Public draw-results API",
     "limitation": null
    },
-   "sha256": "debc597bfc3f01d6df842cec384bce65550e73efe9109aa9026b242077fdfebb"
+   "sha256": "5d2e3fa81281e43ea8356061a09d6a7feea5a9d668da09ee8e92447a36db61bb"
   },
   {
    "id": "co-pick3",
    "name": "Colorado Pick 3",
    "url": "https://draw-data.com/co-pick3",
-   "records": 8687,
+   "records": 8689,
    "first": "2013-04-28",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "evening",
-     "records": 4982,
+     "records": 4983,
      "first": "2013-04-28",
-     "last": "2026-12-30"
+     "last": "2027-01-01"
     },
     {
      "stream": "midday",
-     "records": 3705,
+     "records": 3706,
      "first": "2016-10-30",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -695,27 +695,27 @@
     "method": "Monthly drawing archive pages",
     "limitation": null
    },
-   "sha256": "f8731bcf29aebba996fc3b80ed83b6fe0ed9a0c5cce58cb3db1acfd10d8040d3"
+   "sha256": "ddf7748b0744bac91cced56447ea9f8c8871f15b73395ba42f3eb1c368f3d982"
   },
   {
    "id": "md-pick3",
    "name": "Maryland Pick 3",
    "url": "https://draw-data.com/md-pick3",
-   "records": 642,
+   "records": 644,
    "first": "2026-02-14",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 321,
+     "records": 322,
      "first": "2026-02-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 321,
+     "records": 322,
      "first": "2026-02-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -724,27 +724,27 @@
     "method": "Winning-numbers pages",
     "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
    },
-   "sha256": "e30a11e16df25f0aa34944ab107a63cbe04123a47ba9411ec7f467acbca0ea62"
+   "sha256": "4c9b6afd7150ef71707e244faf544ea2e04e38888c1c7db115074667627d5b60"
   },
   {
    "id": "md-pick4",
    "name": "Maryland Pick 4",
    "url": "https://draw-data.com/md-pick4",
-   "records": 642,
+   "records": 644,
    "first": "2026-02-14",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "midday",
-     "records": 321,
+     "records": 322,
      "first": "2026-02-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     },
     {
      "stream": "evening",
-     "records": 321,
+     "records": 322,
      "first": "2026-02-14",
-     "last": "2026-12-31"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -753,7 +753,7 @@
     "method": "Winning-numbers pages",
     "limitation": "Roughly seven-month rolling window; history grows forward from Feb 2026."
    },
-   "sha256": "014bb7ff944e78d3d157123c0ec5d142d446a98334d6d02d737a5e167abcabc9"
+   "sha256": "ee916607c4c4edbb7aeb8e825879b13873bb9c127b3eedd22e0672ad1bfb4701"
   },
   {
    "id": "powerball",
@@ -782,15 +782,15 @@
    "id": "megamillions",
    "name": "Mega Millions",
    "url": "https://draw-data.com/megamillions",
-   "records": 2570,
+   "records": 2571,
    "first": "2002-05-17",
-   "last": "2026-12-29",
+   "last": "2027-01-01",
    "streams": [
     {
      "stream": "draw",
-     "records": 2570,
+     "records": 2571,
      "first": "2002-05-17",
-     "last": "2026-12-29"
+     "last": "2027-01-01"
     }
    ],
    "source": {
@@ -799,7 +799,7 @@
     "method": "Socrata open-data API",
     "limitation": "Feed begins May 2002, after the game's 1996 launch as The Big Game."
    },
-   "sha256": "69e154f6aa23dd1f594c46531b8c3b7d877c7e6f4669e07a128b886dd27d2cc4"
+   "sha256": "06efc93494b4b05368f0a0c82b29c913a8c76938df8bd6110fa43e4a3def22f1"
   }
  ]
 }
