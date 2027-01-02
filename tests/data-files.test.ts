@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { decodeDrawFile } from "../lib/draw-codec";
-import { gameDatasetJsonLd, pageDatasetJsonLd } from "../lib/seo/dataset";
+import { DATA_NOTICE, gameDatasetJsonLd, pageDatasetJsonLd } from "../lib/seo/dataset";
 import { ALL_GAMES } from "../lib/types";
 
 const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -32,7 +32,18 @@ test("public manifest matches the published datasets", () => {
 });
 
 test("structured data claims no licence we can't grant", () => {
-  const all = JSON.stringify([gameDatasetJsonLd("fl-pick3"), pageDatasetJsonLd({ game: "wa-pick3", path: "/wa-pick3/results", sliceName: "results", description: "x" })]);
-  assert.doesNotMatch(all, /publicdomain|public.domain|"license"/i);
-  assert.match(all, /research#rights/);
+  const sets = [
+    gameDatasetJsonLd("fl-pick3"),
+    pageDatasetJsonLd({ game: "wa-pick3", path: "/wa-pick3/results", sliceName: "results", description: "x" }),
+  ];
+  assert.doesNotMatch(JSON.stringify(sets), /publicdomain|public.domain|creativecommons|CC0|opendatacommons/i);
+  // Google asks for `license`; the only one we may name is our own notice.
+  for (const s of sets) {
+    assert.equal(s.license["@type"], "CreativeWork");
+    assert.equal(s.license.url, "https://draw-data.com/research#rights");
+    assert.ok(s.license.name.includes(DATA_NOTICE.version));
+  }
+  const page = readFileSync("app/research/page.tsx", "utf8");
+  assert.match(page, /id="rights"/);
+  assert.match(page, /DATA_NOTICE\.version/);
 });

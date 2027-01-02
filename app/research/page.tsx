@@ -5,6 +5,7 @@ import corrections from "@/data/corrections.json";
 import randomness from "@/lib/data/randomness.json";
 import quality from "@/lib/data/quality.json";
 import { DATA_DICTIONARY } from "@/lib/research/dictionary";
+import { DATA_NOTICE } from "@/lib/seo/dataset";
 
 export const metadata: Metadata = {
   title: "Research, Methods & Data Dictionary",
@@ -118,6 +119,9 @@ export default function ResearchPage() {
           Each lottery publishes its results under its own terms, and some restrict reuse. DrawData doesn&rsquo;t offer
           bulk downloads and can&rsquo;t license the underlying results; for reuse, go to the lottery named in the source
           manifest. If a figure here differs from the lottery&rsquo;s, the lottery&rsquo;s is the official one.
+        </p>
+        <p className="mt-2 text-small text-fg-secondary leading-body">
+          {DATA_NOTICE.name}, version {DATA_NOTICE.version}, {DATA_NOTICE.date}.
         </p>
         <p className="mt-3 text-small text-fg-secondary leading-body">
           To cite: DrawData, &ldquo;Historical draw archive&rdquo;, version{" "}

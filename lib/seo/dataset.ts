@@ -96,10 +96,27 @@ export function gameDatasetDescription(game: Game): string {
 }
 
 /**
- * No `license` is declared: results are published by each lottery under its
- * own terms (two of the reviewed ones restrict reuse), so DrawData can't grant
- * one. `usageInfo` points at the rights note instead.
+ * Results are published by each lottery under its own terms (two of the
+ * reviewed ones restrict reuse), so DrawData can't grant an open licence.
+ * Google still asks for `license` and accepts a custom document, so this names
+ * our own data-use notice, which says exactly that. Never swap in a Creative
+ * Commons or public-domain URL. Google wants the value to identify a specific
+ * version: bump version and date whenever the notice's meaning changes.
  */
+export const DATA_NOTICE = {
+  name: "DrawData data-use notice",
+  version: "1.0",
+  date: "2027-01-02",
+  url: `${BASE}/research#rights`,
+} as const;
+
+const dataNoticeJsonLd = () => ({
+  "@type": "CreativeWork",
+  name: `${DATA_NOTICE.name}, version ${DATA_NOTICE.version}`,
+  version: DATA_NOTICE.version,
+  datePublished: DATA_NOTICE.date,
+  url: DATA_NOTICE.url,
+});
 
 /**
  * The single whole-history Dataset for a game. No `distribution` is declared:
@@ -126,7 +143,8 @@ export function gameDatasetJsonLd(game: Game) {
     ],
     creator: { "@id": `${BASE}/#org` },
     publisher: { "@id": `${BASE}/#org` },
-    usageInfo: `${BASE}/research#rights`,
+    license: dataNoticeJsonLd(),
+    usageInfo: DATA_NOTICE.url,
     isAccessibleForFree: true,
     dateModified: dataModified(),
     // Only real values — never a placeholder date range or row count.
@@ -170,7 +188,8 @@ export function pageDatasetJsonLd(input: DatasetInput) {
     isPartOf: { "@id": gameDatasetId(game) },
     creator: { "@type": "Organization", name: "DrawData", url: BASE },
     publisher: { "@type": "Organization", name: "DrawData", url: BASE },
-    usageInfo: `${BASE}/research#rights`,
+    license: dataNoticeJsonLd(),
+    usageInfo: DATA_NOTICE.url,
     isAccessibleForFree: true,
     dateModified: dataModified(),
     ...(coverage ? { temporalCoverage: coverage } : {}),
